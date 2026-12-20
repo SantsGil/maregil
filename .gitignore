@@ -1,0 +1,10 @@
+# Originais extraídos ou brutos: ficam fora do repositório (guarde o backup em nuvem ou HD)
+originais/
+
+# Temporários
+__pycache__/
+*.pyc
+.DS_Store
+Thumbs.db
+node_modules/
+.netlify/

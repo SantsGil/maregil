@@ -1,0 +1,110 @@
+[
+  {
+    "id": "voz-sem-alvo",
+    "categoria": "tech",
+    "selo": "TECH & DADOS · ESPOCC 2026",
+    "meta": "OBSERVATÓRIO DE FAVELAS // GT DADOS E NARRATIVA",
+    "titulo": "Campanha Voz Sem Alvo — Site & Analytics",
+    "descricao": "Desenvolvimento do site interativo da campanha e estruturação de painel analítico de acessos, perfil de visitantes e engajamento para comunicação popular na Maré.",
+    "tags": [
+      "HTML/CSS/JS",
+      "Analytics",
+      "Storytelling de Dados",
+      "ESPOCC"
+    ],
+    "destaques": [
+      "Arquitetura da plataforma web interativa integrando páginas institucionais, equipe e narrativa com game.",
+      "Monitoramento de métricas de acesso por região, período e dispositivo com geração de relatórios visuais.",
+      "Construção colaborativa unindo comunicação crítica de favela e infraestrutura digital."
+    ],
+    "url": "https://espocc.org.br/vozsemalvo",
+    "url_rotulo": "Acessar site da campanha",
+    "foto_ref": "voz-tela",
+    "foto_alt": "Tela de notebook exibindo o site da campanha Voz Sem Alvo, com título em letras laranja sobre fundo escuro.",
+    "arte": "assets/img/projetos/voz-sem-alvo.svg"
+  },
+  {
+    "id": "olhares-negros",
+    "categoria": "foto",
+    "selo": "FOTOGRAFIA DOCUMENTAL · MARÉ",
+    "meta": "CASA PRETA DA MARÉ // PROJETO OLHARES NEGROS",
+    "titulo": "Olhares Negros — Fotografia de Território",
+    "descricao": "Série fotográfica documental produzida via mobile retratando o cotidiano, a arquitetura e a potência cultural do Complexo da Maré, com participação em exposição artística.",
+    "tags": [
+      "Fotografia Mobile",
+      "Documental",
+      "Exposição",
+      "Maré"
+    ],
+    "destaques": [
+      "Formação prática em fotografia com smartphone pela Casa Preta da Maré (Projeto Olhares Negros).",
+      "Curadoria e exibição de fotografias autorais em mostra artística em agosto de 2026.",
+      "Olhar focado em contraste, memória urbana e protagonismo periférico."
+    ],
+    "foto_ref": "olhares-silhueta",
+    "foto_alt": "Silhueta de um menino em contraluz diante de uma janela com grades de desenho geométrico.",
+    "arte": "assets/img/projetos/olhares-negros.svg"
+  },
+  {
+    "id": "rota-do-samba",
+    "categoria": "foto",
+    "selo": "COBERTURA CULTURAL · SUBÚRBIO RJ",
+    "meta": "OSWALDO CRUZ — MADUREIRA // GUIADAS SUBURBANAS",
+    "titulo": "Rota do Samba — Registro Fotográfico",
+    "descricao": "Documentação visual do circuito cultural a pé entre Oswaldo Cruz e Madureira, capturando encontros, tradições do samba e paisagens históricas da Zona Norte carioca.",
+    "tags": [
+      "Cultura Carioca",
+      "Fotojornalismo",
+      "Zona Norte",
+      "Arquivo Visual"
+    ],
+    "destaques": [
+      "Cobertura documental durante o roteiro cultural promovido pelas Guiadas Suburbanas.",
+      "Registro de arquitetura suburbana, rodas de samba e narrativas de memória negra no Rio de Janeiro.",
+      "Portfólio selecionado também para submissão ao curso Imagens do Povo (Observatório de Favelas)."
+    ],
+    "foto_ref": "rota-candeia",
+    "foto_alt": "Grupo de participantes do roteiro Rota do Samba observando um mural colorido dedicado ao sambista Candeia.",
+    "arte": "assets/img/projetos/rota-do-samba.svg"
+  },
+  {
+    "id": "teto-brasil",
+    "categoria": "social",
+    "selo": "VOLUNTARIADO · DESDE 2016",
+    "meta": "TETO BRASIL // RJ · PR · MG",
+    "titulo": "TETO Brasil — Construção, ECO e Logística",
+    "descricao": "Mais de uma década de atuação voluntária em lideranças de construção emergencial, pesquisas socioeconômicas comunitárias (ECO) e coordenação da Coleta TETO.",
+    "tags": [
+      "Liderança",
+      "Pesquisa ECO",
+      "Logística",
+      "Impacto Social"
+    ],
+    "destaques": [
+      "Atuação em construções emergenciais no Quilombo da Gamboa, Jardim Gramacho, Duque de Caxias, Paraná e Minas Gerais.",
+      "Liderança de equipes em campo para levantamentos socioeconômicos (ECO) e mapeamento comunitário.",
+      "Coordenação de mobilização e captação de recursos (Coleta TETO) com foco em trabalho em equipe."
+    ],
+    "arte": "assets/img/projetos/teto-brasil.svg"
+  },
+  {
+    "id": "dashboards-bi",
+    "categoria": "tech",
+    "selo": "BI & OPERAÇÕES · CORPORATIVO",
+    "meta": "STONE CO. · SERVIER · BLU PAGAMENTOS",
+    "titulo": "Dashboards de KPIs, SQL e Otimização Operacional",
+    "descricao": "Construção de painéis gerenciais em Excel/CSV e Google Data Studio, consultas SQL em antifraude e análise de dados aplicada à redução de custos de frota e SLAs.",
+    "tags": [
+      "SQL",
+      "Data Studio",
+      "Excel",
+      "KPIs & SLA"
+    ],
+    "destaques": [
+      "Análise de dados de atendimento e métricas de CSAT, SLA e TMA na Stone Co. usando Excel e Google Data Studio.",
+      "Investigação de logs, bugs e consultas SQL no time de Antifraude de Conta Digital na Blu Pagamentos.",
+      "Estudo de dados operacionais de transporte corporativo na Servier gerando redução de custos e inclusão de estagiários."
+    ],
+    "arte": "assets/img/projetos/dashboards-bi.svg"
+  }
+]

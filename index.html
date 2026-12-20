@@ -1,0 +1,828 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Gil Santana · Portfólio Cyberfavela</title>
+<meta name="claude:search" content="Portfólio pessoal de uma página de Gil Santana, analista de sistemas nascido no Complexo da Maré, no Rio de Janeiro. Reúne projetos de tecnologia e dados, fotografias, competências, trajetória, autobiografia e um painel resumido da campanha Voz Sem Alvo. Ao fundo, uma arte cósmica em espiral animada com símbolos Adinkra, quatro cores de fundo e ajustes de acessibilidade. Lembra um currículo interativo ou site de portfólio.">
+<meta name="description" content="Gil Santana, analista de sistemas da Maré (RJ): suporte técnico, dados e BI, e fotografia documental. Projetos, fotos, trajetória e contato.">
+<meta name="theme-color" content="#16364B">
+<link rel="canonical" href="https://maregil.netlify.app/">
+<link rel="icon" href="assets/icons/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="assets/icons/favicon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="assets/icons/apple-touch-icon.png">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Gil Santana · Portfólio">
+<meta property="og:locale" content="pt_BR">
+<meta property="og:title" content="Gil Santana · Portfólio Cyberfavela">
+<meta property="og:description" content="Gil Santana, analista de sistemas da Maré (RJ): suporte técnico, dados e BI, e fotografia documental. Projetos, fotos, trajetória e contato.">
+<meta property="og:url" content="https://maregil.netlify.app/">
+<meta property="og:image" content="https://maregil.netlify.app/assets/img/perfil/og-cover.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Topo do portfólio: o nome Gil Santana ao lado do círculo Ouroboros com o símbolo Sankofa, sobre fundo azul noturno.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Gil Santana · Portfólio Cyberfavela">
+<meta name="twitter:description" content="Gil Santana, analista de sistemas da Maré (RJ): suporte técnico, dados e BI, e fotografia documental. Projetos, fotos, trajetória e contato.">
+<meta name="twitter:image" content="https://maregil.netlify.app/assets/img/perfil/og-cover.jpg">
+<meta name="twitter:image:alt" content="Topo do portfólio: o nome Gil Santana ao lado do círculo Ouroboros com o símbolo Sankofa, sobre fundo azul noturno.">
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@graph": [
+  {
+   "@type": "Person",
+   "@id": "https://maregil.netlify.app/#gil",
+   "name": "Gil Santana",
+   "url": "https://maregil.netlify.app/",
+   "image": "https://maregil.netlify.app/assets/img/perfil/gil-perfil.webp",
+   "jobTitle": "Analista de Sistemas",
+   "description": "Analista de sistemas, suporte técnico e dados, e fotógrafo documental do Complexo da Maré.",
+   "address": {
+    "@type": "PostalAddress",
+    "addressLocality": "Rio de Janeiro",
+    "addressRegion": "RJ",
+    "addressCountry": "BR"
+   },
+   "alumniOf": [
+    {
+     "@type": "CollegeOrUniversity",
+     "name": "Universidade Veiga de Almeida"
+    }
+   ],
+   "knowsAbout": [
+    "Análise de Sistemas",
+    "Suporte Técnico",
+    "Análise de Dados",
+    "SQL",
+    "Business Intelligence",
+    "Fotografia Documental",
+    "Comunicação Popular"
+   ],
+   "sameAs": [
+    "https://www.linkedin.com/in/gilsants/",
+    "https://github.com/SantsGil",
+    "https://www.instagram.com/maregil_"
+   ]
+  },
+  {
+   "@type": "CreativeWork",
+   "name": "Campanha Voz Sem Alvo: site e painel de acessos",
+   "url": "https://espocc.org.br/vozsemalvo",
+   "creator": {
+    "@id": "https://maregil.netlify.app/#gil"
+   },
+   "publisher": {
+    "@type": "Organization",
+    "name": "ESPOCC · Observatório de Favelas"
+   }
+  }
+ ]
+}
+</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Space+Grotesk:wght@500;700&family=JetBrains+Mono:wght@400;500;700&display=swap">
+<noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Space+Grotesk:wght@500;700&family=JetBrains+Mono:wght@400;500;700&display=swap"></noscript>
+<link rel="stylesheet" href="css/tokens.css">
+<link rel="stylesheet" href="css/base.css">
+<link rel="stylesheet" href="css/components.css">
+<link rel="stylesheet" href="css/sections.css">
+</head>
+<body>
+<script src="js/tema-inicial.js"></script>
+<!-- Atalhos de acessibilidade (padrão eMAG / Guia de Boas Práticas do Governo Federal) -->
+<nav class="skip-links" aria-label="Atalhos de acessibilidade">
+  <a class="skip-link" href="#conteudo" accesskey="1">Ir para o conteúdo <span aria-hidden="true">[1]</span></a>
+  <a class="skip-link" href="#brandNav" accesskey="2" id="skipMenu">Ir para o menu <span aria-hidden="true">[2]</span></a>
+  <a class="skip-link" href="#fim" accesskey="4">Ir para o rodapé <span aria-hidden="true">[4]</span></a>
+</nav>
+
+<!-- Abertura cinematográfica: Ignição Solar, Ciclo Ouroboros, Espiral 3D e Retorno -->
+<div id="introOverlay" class="intro-overlay">
+  <p id="introPhaseLabel" class="intro-phase">Daqui pra frente tudo é futuro...</p>
+  <button id="btnSkipIntro" type="button" class="intro-skip">Pular abertura <span aria-hidden="true">→</span></button>
+</div>
+
+<!-- Camada fixa da arte: órbita cósmica e hélice Sankofa controladas pelo scroll -->
+<div class="cosmic-layer" aria-hidden="true">
+  <canvas id="cosmicHelixCanvas"></canvas>
+  <div class="cosmic-vignette"></div>
+</div>
+
+
+<!-- Cabeçalho fixo: o nome abre o menu de navegação; à direita ficam arte e acessibilidade -->
+<header class="site-header" id="topo">
+  <div class="brand-nav" id="brandNav">
+    <button type="button" class="brand-pill glass" id="brandMenuBtn" aria-expanded="false" aria-controls="brandMenu">
+      <span class="mandala-emblem odo-emblem" aria-hidden="true"><svg class="odo-svg" viewBox="0 0 100 100" aria-hidden="true" focusable="false"><defs><mask id="odoMandalaA" maskUnits="userSpaceOnUse" x="0" y="0" width="100" height="100"><image href="assets/icons/mandala-camada-a.png" x="0.5" y="0.5" width="99" height="99"/></mask><mask id="odoMandalaB" maskUnits="userSpaceOnUse" x="0" y="0" width="100" height="100"><image href="assets/icons/mandala-camada-b.png" x="0.5" y="0.5" width="99" height="99"/></mask><mask id="odoMandalaC" maskUnits="userSpaceOnUse" x="0" y="0" width="100" height="100"><image href="assets/icons/mandala-camada-c.png" x="0.5" y="0.5" width="99" height="99"/></mask></defs><g class="odo-spin-ring"><circle cx="50" cy="50" r="49.5" fill="var(--mandala-base)"/><rect width="100" height="100" fill="var(--mandala-a)" mask="url(#odoMandalaA)"/><rect width="100" height="100" fill="var(--mandala-b)" mask="url(#odoMandalaB)"/><rect width="100" height="100" fill="var(--mandala-c)" mask="url(#odoMandalaC)"/></g><g class="odo-spin-core"><circle cx="50" cy="50" r="30.6" fill="none" stroke="var(--odo-ring)" stroke-width="1.8"/><circle cx="50" cy="50" r="29.7" fill="var(--odo-disc)"/><g fill="none" stroke="var(--odo-ink)" stroke-width="3.4" transform="translate(50 51.5) scale(.87) translate(-50 -51.5)" stroke-linecap="round" stroke-linejoin="round"><path d="M44 34.2A6 6 0 0 1 56 34.2"/><path d="M42.6 34.8H57.4"/><path d="M50 36.2C38.5 38.2 33.4 47.6 38 55.6C40.8 60.6 45.6 63.6 50 67.8C54.4 63.6 59.2 60.6 62 55.6C66.6 47.6 61.5 38.2 50 36.2Z"/><path d="M50 36.4V67.6"/><path d="M50 47.6C45.2 47.6 42.2 44.6 43.1 41.6C43.9 39 47.4 39.2 47.2 41.8"/><path d="M50 47.6C54.8 47.6 57.8 44.6 56.9 41.6C56.1 39 52.6 39.2 52.8 41.8"/><path d="M50 67.8C46.4 70.8 40.6 71.8 39.4 68.9C38.4 66.4 41.6 65.2 42.7 67.3"/><path d="M50 67.8C53.6 70.8 59.4 71.8 60.6 68.9C61.6 66.4 58.4 65.2 57.3 67.3"/></g></g></svg></span>
+      <span class="brand-name">Gil Santana</span>
+      <span class="sr-only">, menu de navegação</span>
+      <span class="tri-dots" aria-hidden="true"><span></span><span></span><span></span></span>
+      <span class="brand-current" aria-hidden="true"><span class="brand-current-num" id="brandCurrentNum">00</span><span class="brand-current-name" id="brandCurrentName">Início</span></span>
+      <svg class="brand-chevron" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M2.5 4.5 6 8l3.5-3.5"/></svg>
+      <span class="brand-progress" aria-hidden="true"><span id="sideScrollBar"></span></span>
+    </button>
+    <nav class="brand-menu glass" id="brandMenu" aria-label="Navegação principal">
+      <p class="brand-menu-title" aria-hidden="true">Começo · Meio · Começo</p>
+      <ul class="brand-menu-list">
+        <li><a href="#inicio" data-section="inicio" data-num="00" data-name="Início" class="nav-pill active"><span class="nav-dot" aria-hidden="true"></span><span class="nav-line" aria-hidden="true"></span><span class="nav-text"><span class="nav-num" aria-hidden="true">00 ·</span> Início</span></a></li>
+        <li><a href="#sobre" data-section="sobre" data-num="01" data-name="Sobre" class="nav-pill"><span class="nav-dot" aria-hidden="true"></span><span class="nav-line" aria-hidden="true"></span><span class="nav-text"><span class="nav-num" aria-hidden="true">01 ·</span> Sobre</span></a></li>
+        <li><a href="#galeria" data-section="galeria" data-num="02" data-name="Projetos" class="nav-pill"><span class="nav-dot" aria-hidden="true"></span><span class="nav-line" aria-hidden="true"></span><span class="nav-text"><span class="nav-num" aria-hidden="true">02 ·</span> Projetos</span></a></li>
+        <li><a href="#fotografias" data-section="fotografias" data-num="03" data-name="Fotografias" class="nav-pill"><span class="nav-dot" aria-hidden="true"></span><span class="nav-line" aria-hidden="true"></span><span class="nav-text"><span class="nav-num" aria-hidden="true">03 ·</span> Fotografias</span></a></li>
+        <li><a href="#competencias" data-section="competencias" data-num="04" data-name="Competências" class="nav-pill"><span class="nav-dot" aria-hidden="true"></span><span class="nav-line" aria-hidden="true"></span><span class="nav-text"><span class="nav-num" aria-hidden="true">04 ·</span> Competências</span></a></li>
+        <li><a href="#atuacao" data-section="atuacao" data-num="05" data-name="Trajetória" class="nav-pill"><span class="nav-dot" aria-hidden="true"></span><span class="nav-line" aria-hidden="true"></span><span class="nav-text"><span class="nav-num" aria-hidden="true">05 ·</span> Trajetória</span></a></li>
+        <li><a href="#autobiografia" data-section="autobiografia" data-num="06" data-name="Autobiografia" class="nav-pill"><span class="nav-dot" aria-hidden="true"></span><span class="nav-line" aria-hidden="true"></span><span class="nav-text"><span class="nav-num" aria-hidden="true">06 ·</span> Autobiografia</span></a></li>
+        <li><a href="#acessibilidade" data-section="acessibilidade" data-num="07" data-name="Acessibilidade" class="nav-pill"><span class="nav-dot" aria-hidden="true"></span><span class="nav-line" aria-hidden="true"></span><span class="nav-text"><span class="nav-num" aria-hidden="true">07 ·</span> Acessibilidade</span></a></li>
+<li><a href="#feedback" data-section="feedback" data-num="08" data-name="Feedback" class="nav-pill"><span class="nav-dot" aria-hidden="true"></span><span class="nav-line" aria-hidden="true"></span><span class="nav-text"><span class="nav-num" aria-hidden="true">08 ·</span> Feedback</span></a></li>
+      </ul>
+      <div class="brand-menu-track" aria-hidden="true"><span id="menuScrollBar"></span></div>
+    </nav>
+  </div>
+
+  <div class="hud-tools">
+    <button type="button" id="btnArtOnly" class="hud-chip glass" aria-pressed="false" title="Esmaecer o conteúdo para contemplar a arte">
+      <svg class="chip-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M2.5 12s3.5-6.5 9.5-6.5 9.5 6.5 9.5 6.5-3.5 6.5-9.5 6.5S2.5 12 2.5 12z"/><circle cx="12" cy="12" r="3"/></svg>
+      <span class="chip-label" id="artOnlyLabel">Ver só arte</span>
+    </button>
+
+    <button type="button" id="btnReplayIntro" class="hud-chip glass" title="Rever a abertura">
+      <span aria-hidden="true">↻</span>
+      <span class="chip-label">Abertura<span class="sr-only">: rever a abertura cósmica</span></span>
+    </button>
+
+    <button type="button" id="btnA11y" class="hud-chip glass" aria-expanded="false" aria-controls="a11yPanel">
+      <span class="chip-aa" aria-hidden="true">Aa</span>
+      <span class="chip-label">Ajustes<span class="sr-only"> de acessibilidade</span></span>
+    </button>
+  </div>
+
+  <!-- Painel de acessibilidade (Guia de Boas Práticas: tamanho de fonte, alto contraste, pausar animações) -->
+  <section class="a11y-bar glass" id="a11yPanel" aria-label="Ajustes de acessibilidade, cor de fundo e cursor" hidden>
+    <div class="a11y-bar-inner">
+      <div class="a11y-group">
+        <span class="a11y-label" aria-hidden="true">Acessibilidade</span>
+        <div class="a11y-actions">
+          <button type="button" class="a11y-btn" id="fontDown" aria-label="Diminuir tamanho do texto">A−</button>
+          <button type="button" class="a11y-btn" id="fontUp" aria-label="Aumentar tamanho do texto">A+</button>
+          <button type="button" class="a11y-btn" id="contrastBtn" aria-pressed="false">Alto contraste</button>
+          <button type="button" class="a11y-btn" id="animBtn" aria-pressed="false">Pausar animações</button>
+        </div>
+      </div>
+      <div class="cursor-switcher" role="group" aria-label="Temática do cursor">
+        <span class="a11y-label" aria-hidden="true">Cursor</span>
+        <div class="a11y-actions">
+          <button type="button" class="a11y-btn cursor-opt" data-cursor-opt="future" aria-pressed="true">Future</button>
+          <button type="button" class="a11y-btn cursor-opt" data-cursor-opt="rgb" aria-pressed="false">RGB</button>
+          <button type="button" class="a11y-btn cursor-opt" data-cursor-opt="sistema" aria-pressed="false">Padrão</button>
+        </div>
+      </div>
+      <div class="a11y-group theme-group" role="group" aria-label="Cor de fundo do site">
+        <span class="a11y-label" aria-hidden="true">Cor de fundo</span>
+        <div class="a11y-actions">
+          <button type="button" class="theme-btn" data-theme="agua" aria-pressed="true" title="Água (#193F57)"><span class="theme-swatch" style="background:#193F57" aria-hidden="true"></span><span class="theme-name">Água</span></button>
+          <button type="button" class="theme-btn" data-theme="caatinga" aria-pressed="false" title="Caatinga (#404E1F)"><span class="theme-swatch" style="background:#404E1F" aria-hidden="true"></span><span class="theme-name">Caatinga</span></button>
+          <button type="button" class="theme-btn" data-theme="terra" aria-pressed="false" title="Terra (#783B19)"><span class="theme-swatch" style="background:#783B19" aria-hidden="true"></span><span class="theme-name">Terra</span></button>
+          <button type="button" class="theme-btn" data-theme="palha" aria-pressed="false" title="Palha (#EDE7D9)"><span class="theme-swatch is-light" style="background:#EDE7D9" aria-hidden="true"></span><span class="theme-name">Palha</span></button>
+        </div>
+      </div>
+      <div class="a11y-group a11y-links">
+        <span class="a11y-label" aria-hidden="true">Saiba mais</span>
+        <div class="a11y-actions">
+          <a class="a11y-btn a11y-link" href="#acessibilidade">Como este site é acessível</a>
+          <a class="a11y-btn a11y-link" href="https://www.gov.br/governodigital/pt-br/acessibilidade-e-usuario/acessibilidade-digital/guiaboaspraaticasparaacessibilidadedigital.pdf" target="_blank" rel="noopener noreferrer">Guia de acessibilidade gov.br <span aria-hidden="true">↗</span><span class="sr-only"> (PDF, abre em nova aba)</span></a>
+        </div>
+      </div>
+      <span class="sr-only" id="a11yStatus" role="status" aria-live="polite"></span>
+    </div>
+  </section>
+</header>
+
+<main id="conteudo" tabindex="-1">
+  <!-- 00 // Início: a arte começa afastada e se expande com o scroll -->
+  <section class="hero" id="inicio" aria-label="Apresentação">
+    <div class="hero-inner">
+      <div class="hero-hud-top intro-reveal intro-delay-1">
+        <div class="kicker"><span class="kicker-dot" aria-hidden="true"></span>COMPLEXO DA MARÉ · RIO DE JANEIRO</div>
+        <div class="hero-coords" aria-hidden="true">LAT -22.858 · LON -43.243 // NODE RJ-021</div>
+      </div>
+      <h1 class="glitch intro-reveal intro-delay-2">Gil Santana<em class="h1-dot" aria-hidden="true">.</em></h1>
+      <p class="roles intro-reveal intro-delay-3">Analista de Sistemas, Dados e Experiência do Cliente. Conecto tecnologia, indicadores operacionais e comunicação popular para transformar realidades de território e negócios.</p>
+      <div class="hero-actions intro-reveal intro-delay-4">
+        <a href="#galeria" class="cyber-btn primary">Explorar Projetos &amp; Fotos <span aria-hidden="true">↓</span></a>
+        <a href="#atuacao" class="cyber-btn secondary">Ver Trajetória</a>
+      </div>
+      <div class="hero-meta intro-reveal intro-delay-4">
+        <span>Analista de sistemas e graduando em Pós de Gestão de TI</span>
+      </div>
+    </div>
+    <div class="scroll-cue intro-reveal intro-delay-5" aria-hidden="true">
+      <span class="scroll-mouse"><span></span></span>
+      <span>Role para expandir a órbita · começo, meio e começo</span>
+    </div>
+  </section>
+
+  <!-- Divisória Cyberfavela 01 -->
+  <div class="cyber-divider" aria-hidden="true">
+    <div class="wire-track"><span class="wire"></span><span class="wire wire-b"></span></div>
+    <div class="divider-node">
+      <svg viewBox="0 0 28 18" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M14 1v9M14 10c-2 2-5 3-8 7M14 10c2 2 5 3 8 7M14 10v7M10 4c2 1.2 6 1.2 8 0"/></svg>
+      <span>ÓRBITA 01 // <strong>RAIZ</strong> <em>de onde venho</em></span>
+    </div>
+    <div class="wire-track"><span class="wire wire-b"></span><span class="wire"></span></div>
+  </div>
+
+  <!-- Sobre -->
+  <section class="section reveal" id="sobre" aria-labelledby="h-sobre">
+    <div class="section-head">
+      <h2 id="h-sobre">Sobre</h2>
+      <span class="section-tag" aria-hidden="true">01 // Dossiê de Perfil</span>
+    </div>
+    <div class="sobre-grid">
+      <figure class="foto">
+        <img src="assets/img/perfil/gil-perfil.webp" width="720" height="960" loading="lazy" decoding="async" alt="Retrato de Gil Santana, sorrindo, com barba cheia e cabelo cacheado">
+        <figcaption aria-hidden="true"><span>ID: GIL-SANTANA</span><span>RJ · MARÉ</span></figcaption>
+      </figure>
+      <div>
+        <p>Sou Gil Santana, nascido e criado no Complexo da Maré, no Rio de Janeiro. Graduado em Análise e Desenvolvimento de Sistemas (ADS) pela Universidade Veiga de Almeida (UVA) e pós-graduando em Gestão de TI, acumulo mais de 14 anos de experiência profissional integrando suporte técnico, experiência do cliente (CX), logística, operações administrativas e análise de dados.</p>
+        <p>Atuo na interseção entre tecnologia e impacto social: como voluntário de longa data no TETO Brasil desde 2016, fotógrafo documental formado pelo Projeto Olhares Negros (Casa Preta da Maré) e comunicador popular na ESPOCC (Observatório de Favelas), construo pontes entre dados, sistemas e narrativas de território.</p>
+        <dl class="props">
+          <dt>Nome</dt><dd>Gil Santana</dd>
+          <dt>Base</dt><dd>Complexo da Maré · Rio de Janeiro, RJ</dd>
+          <dt>Formação</dt><dd>ADS (UVA) · MBA em Gestão de TI (em curso)</dd>
+          <dt>Foco</dt><dd>Sistemas, Dados, Suporte/CX e Comunicação Popular</dd>
+          <dt>Idiomas</dt><dd>Português (Nativo), Inglês (Intermediário - CLAC/UFRJ), Francês (Básico)</dd>
+          <dt>Contato</dt><dd><span data-contato="telefone">telefone no rodapé</span> · <a data-contato="email" href="#fim">gilsantoseng (arroba) gmail (ponto) com</a></dd>
+        </dl>
+      </div>
+    </div>
+  </section>
+
+  <!-- Divisória Cyberfavela 02 -->
+  <div class="cyber-divider" aria-hidden="true">
+    <div class="wire-track"><span class="wire"></span><span class="wire wire-b"></span></div>
+    <div class="divider-node">
+      <svg viewBox="0 0 28 18" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M14 1v5M14 12v5M5 9h5M18 9h5M8.5 3.5l2.5 2.5M19.5 3.5 17 6M8.5 14.5l2.5-2.5M19.5 14.5 17 12"/></svg>
+      <span>ÓRBITA 02 // <strong>CRIAÇÃO</strong> <em>o que faço</em></span>
+    </div>
+    <div class="wire-track"><span class="wire wire-b"></span><span class="wire"></span></div>
+  </div>
+
+  <!-- NOVA SEÇÃO: Carrossel Interativo para Fotos & Projetos -->
+  <section class="section reveal" id="galeria" aria-labelledby="h-gal">
+    <div class="section-head">
+      <h2 id="h-gal">Projetos e Olhares</h2>
+      <span class="section-tag" aria-hidden="true">02 // Projetos</span>
+    </div>
+
+    <div class="carousel-toolbar">
+      <div class="filter-group" role="group" aria-label="Filtrar projetos e fotografias">
+        <button type="button" class="filter-btn" data-filter="todos" aria-pressed="true">Todos</button>
+        <button type="button" class="filter-btn" data-filter="tech" aria-pressed="false">Tech &amp; Dados</button>
+        <button type="button" class="filter-btn" data-filter="foto" aria-pressed="false">Fotografia</button>
+        <button type="button" class="filter-btn" data-filter="social" aria-pressed="false">Impacto Social</button>
+      </div>
+      <div class="carousel-hud-status">
+        <span>SLIDE <span class="carousel-counter" id="slideCounter">01 / 05</span></span>
+        <button type="button" class="autoplay-btn" id="autoplayBtn">Ativar rotação automática</button>
+      </div>
+    </div>
+
+    <span class="sr-only" id="galStatus" role="status" aria-live="polite"></span>
+    <section class="carousel-stage" id="carouselStage" tabindex="0" aria-roledescription="carrossel" aria-label="Projetos de Gil Santana. Use as setas esquerda e direita para trocar de slide.">
+      <div class="carousel-track" id="carouselTrack" aria-live="polite"></div>
+    </section>
+
+    <div class="carousel-controls">
+      <button type="button" class="ctrl-btn" id="prevSlide" aria-label="Slide anterior"><span aria-hidden="true">←</span> Anterior</button>
+      <div class="carousel-dots" id="carouselDots" role="group" aria-label="Selecionar slide"></div>
+      <button type="button" class="ctrl-btn" id="nextSlide" aria-label="Próximo slide">Próximo <span aria-hidden="true">→</span></button>
+    </div>
+
+    <!-- Painel de monitoramento da campanha Voz Sem Alvo (resumo + link para o painel completo) -->
+    <article class="vsa-panel" aria-labelledby="vsa-title">
+      <div class="vsa-head">
+        <div>
+          <p class="vsa-kicker">Tech &amp; Dados · ESPOCC 2026 · Trilha de Tecnologia</p>
+          <h3 id="vsa-title">Painel de Acessos · Campanha Voz Sem Alvo</h3>
+          <p class="vsa-lead">Desenvolvi este painel para a trilha de tecnologia da ESPOCC analisar os dados do Google Analytics e entender os impactos da campanha: quem chegou, de onde, por quais canais e o que ainda falta medir.</p>
+        </div>
+        <span class="vsa-period"><span class="sr-only">Período analisado: </span>21/10 a 17/11/2026</span>
+      </div>
+
+      <dl class="vsa-kpis">
+        <div class="vsa-kpi"><dt>Pessoas alcançadas</dt><dd><strong>62</strong><span>56 humanas, com 6 robôs de prévia de link filtrados</span></dd></div>
+        <div class="vsa-kpi"><dt>No estado do RJ</dt><dd><strong>72%</strong><span>do público humano, 57% na capital</span></dd></div>
+        <div class="vsa-kpi"><dt>Chegaram por link direto</dt><dd><strong>71%</strong><span>compartilhado por WhatsApp, grupos e QR Code</span></dd></div>
+        <div class="vsa-kpi"><dt>Retornos</dt><dd><strong>16</strong><span>visitas de quem voltou em outro dia</span></dd></div>
+      </dl>
+
+      <div class="vsa-chart">
+        <p class="vsa-chart-title">Acessos por dia desde o lançamento</p>
+        <svg class="vsa-svg" viewBox="0 0 283 64" preserveAspectRatio="none" role="img" aria-label="Acessos por dia de 04/11 a 17/11 de 2026, com pico de 13 pessoas em 14/11 (10 na primeira visita e 3 retornos)."><g><title>04/11: 6 na primeira visita, 0 retornos</title><rect class="vsa-new" x="3" y="36.2" width="14" height="25.8" rx="2"/></g><g><title>05/11: 9 na primeira visita, 1 retorno</title><rect class="vsa-new" x="23" y="23.2" width="14" height="38.8" rx="2"/><rect class="vsa-ret" x="23" y="17.9" width="14" height="4.3" rx="2"/></g><g><title>06/11: 5 na primeira visita, 1 retorno</title><rect class="vsa-new" x="43" y="40.5" width="14" height="21.5" rx="2"/><rect class="vsa-ret" x="43" y="35.2" width="14" height="4.3" rx="2"/></g><g><title>07/11: 0 na primeira visita, 0 retornos</title><rect class="vsa-zero" x="63" y="60.5" width="14" height="1.5" rx="0.75"/></g><g><title>08/11: 4 na primeira visita, 1 retorno</title><rect class="vsa-new" x="83" y="44.8" width="14" height="17.2" rx="2"/><rect class="vsa-ret" x="83" y="39.5" width="14" height="4.3" rx="2"/></g><g><title>09/11: 1 na primeira visita, 1 retorno</title><rect class="vsa-new" x="103" y="57.7" width="14" height="4.3" rx="2"/><rect class="vsa-ret" x="103" y="52.4" width="14" height="4.3" rx="2"/></g><g><title>10/11: 3 na primeira visita, 2 retornos</title><rect class="vsa-new" x="123" y="49.1" width="14" height="12.9" rx="2"/><rect class="vsa-ret" x="123" y="39.5" width="14" height="8.6" rx="2"/></g><g><title>11/11: 2 na primeira visita, 1 retorno</title><rect class="vsa-new" x="143" y="53.4" width="14" height="8.6" rx="2"/><rect class="vsa-ret" x="143" y="48.1" width="14" height="4.3" rx="2"/></g><g><title>12/11: 2 na primeira visita, 3 retornos</title><rect class="vsa-new" x="163" y="53.4" width="14" height="8.6" rx="2"/><rect class="vsa-ret" x="163" y="39.5" width="14" height="12.9" rx="2"/></g><g><title>13/11: 5 na primeira visita, 1 retorno</title><rect class="vsa-new" x="183" y="40.5" width="14" height="21.5" rx="2"/><rect class="vsa-ret" x="183" y="35.2" width="14" height="4.3" rx="2"/></g><g><title>14/11: 10 na primeira visita, 3 retornos</title><rect class="vsa-new" x="203" y="18.9" width="14" height="43.1" rx="2"/><rect class="vsa-ret" x="203" y="5.0" width="14" height="12.9" rx="2"/></g><g><title>15/11: 8 na primeira visita, 0 retornos</title><rect class="vsa-new" x="223" y="27.5" width="14" height="34.5" rx="2"/></g><g><title>16/11: 5 na primeira visita, 2 retornos</title><rect class="vsa-new" x="243" y="40.5" width="14" height="21.5" rx="2"/><rect class="vsa-ret" x="243" y="30.8" width="14" height="8.6" rx="2"/></g><g><title>17/11: 2 na primeira visita, 0 retornos</title><rect class="vsa-new" x="263" y="53.4" width="14" height="8.6" rx="2"/></g></svg>
+        <div class="vsa-axis" aria-hidden="true"><span>04/11</span><span class="vsa-axis-peak">pico em 14/11 · 13 pessoas</span><span>17/11</span></div>
+        <div class="vsa-legend" aria-hidden="true"><span><i class="vsa-key vsa-key-new"></i>Primeira visita</span><span><i class="vsa-key vsa-key-ret"></i>Retorno</span></div>
+      </div>
+
+      <div class="vsa-foot">
+        <p>13 dimensões de medição mapeadas: <strong>6 já disponíveis</strong> e <strong>7 em instrumentação</strong>, como horário de pico, dispositivos e o funil dentro do game.</p>
+        <a class="cyber-btn primary vsa-cta" href="painel-voz-sem-alvo.html" target="_blank" rel="noopener">Abrir painel completo <span aria-hidden="true">↗</span><span class="sr-only"> (abre em nova aba)</span></a>
+      </div>
+    </article>
+  </section>
+
+  <!-- Divisória Cyberfavela · Fotografias -->
+  <div class="cyber-divider" aria-hidden="true">
+    <div class="wire-track"><span class="wire"></span><span class="wire wire-b"></span></div>
+    <div class="divider-node">
+      <svg viewBox="0 0 28 18" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M2 9s4.5-7 12-7 12 7 12 7-4.5 7-12 7S2 9 2 9z"/><circle cx="14" cy="9" r="3"/></svg>
+      <span>ÓRBITA 03 // <strong>OLHAR</strong> <em>como vejo</em></span>
+    </div>
+    <div class="wire-track"><span class="wire wire-b"></span><span class="wire"></span></div>
+  </div>
+
+  <!-- Fotografias -->
+  <section class="section reveal" id="fotografias" aria-labelledby="h-fotos">
+    <span class="sr-only" id="seriesLive" role="status" aria-live="polite"></span>
+    <div class="section-head">
+      <h2 id="h-fotos">Fotografias</h2>
+      <span class="section-tag" aria-hidden="true">03 // Arquivo Visual</span>
+    </div>
+    <p class="gal-intro" id="galIntro">Cinco temas fotográficos. Escolha um banner para abrir a página do tema, com todas as fotos e zoom.</p>
+    <noscript><p class="gal-intro">As fotos dos álbuns aparecem com o JavaScript ativado.</p></noscript>
+  </section>
+
+  <!-- Divisória Cyberfavela 03 -->
+  <div class="cyber-divider" aria-hidden="true">
+    <div class="wire-track"><span class="wire"></span><span class="wire wire-b"></span></div>
+    <div class="divider-node">
+      <svg viewBox="0 0 28 18" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M14 4v13M14 4C11 2 6 2 3 3v12c3-1 8-1 11 2M14 4c3-2 8-2 11-1v12c-3-1-8-1-11 2"/></svg>
+      <span>ÓRBITA 04 // <strong>SABERES</strong> <em>o que sei</em></span>
+    </div>
+    <div class="wire-track"><span class="wire wire-b"></span><span class="wire"></span></div>
+  </div>
+
+  <!-- Competências e formação -->
+  <div class="adinkra-interlude" aria-hidden="true"><span class="adinkra-seal glyph-aya" aria-hidden="true"><span class="adinkra-glyph"></span></span></div>
+
+  <section class="section reveal" id="competencias" aria-labelledby="h-comp">
+    <div class="section-head">
+      <h2 id="h-comp">Competências e Formação</h2>
+      <span class="section-tag" aria-hidden="true">04 // Arsenal Técnico</span>
+    </div>
+    <div class="tabs" role="tablist" aria-label="Competências e formação">
+      <button type="button" role="tab" id="t-comp" aria-selected="true" aria-controls="p-comp">Competências Técnicas</button>
+      <button type="button" role="tab" id="t-form" aria-selected="false" aria-controls="p-form" tabindex="-1">Formação Acadêmica</button>
+    </div>
+    <div class="tabpanel" role="tabpanel" id="p-comp" aria-labelledby="t-comp" tabindex="0">
+      <ul class="skills" id="listaCompetencias"></ul>
+    </div>
+    <div class="tabpanel" role="tabpanel" id="p-form" aria-labelledby="t-form" tabindex="0" hidden>
+      <ul class="formacao" id="listaFormacao"></ul>
+    </div>
+  </section>
+
+  <!-- Divisória Cyberfavela 04 -->
+  <div class="cyber-divider" aria-hidden="true">
+    <div class="wire-track"><span class="wire"></span><span class="wire wire-b"></span></div>
+    <div class="divider-node">
+      <svg viewBox="0 0 28 18" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M14 9.5a1.5 1.5 0 1 1 1.5-1.5 3.5 3.5 0 1 1-4.8 3.3A5.5 5.5 0 1 1 20 5.2"/><path d="M20 1.5v4h-4"/></svg>
+      <span>ÓRBITA 05 // <strong>CAMINHOS</strong> <em>por onde andei</em></span>
+    </div>
+    <div class="wire-track"><span class="wire wire-b"></span><span class="wire"></span></div>
+  </div>
+
+  <!-- Trajetória, atuação social e experiências -->
+  <section class="section reveal" id="atuacao" aria-labelledby="h-atu">
+    <div class="section-head">
+      <h2 id="h-atu">Trajetória e Atuação</h2>
+      <span class="section-tag" aria-hidden="true">05 // Experiências &amp; Impacto</span>
+    </div>
+    <div class="explorer">
+      <div class="tree" role="tablist" aria-orientation="vertical" aria-label="Experiências e atuação social" id="tree"></div>
+      <div class="detail" role="tabpanel" id="detail" tabindex="0"></div>
+    </div>
+
+    <!-- Registros em campo: Construção Emergencial TETO Brasil -->
+    <div class="teto-showcase" id="teto-campo">
+      <div class="teto-head">
+        <h3>Em Campo · Construção Emergencial TETO Brasil</h3>
+        <span class="section-tag" aria-hidden="true">VOLUNTARIADO // 07 REGISTROS</span>
+      </div>
+      <p class="teto-intro">Registros da minha última participação na construção de moradia emergencial com a equipe do TETO Brasil — do preparo do terreno à cobertura final e roda de partilha com a família. Clique em qualquer foto para ampliar.</p>
+      <ul class="teto-grid" id="tetoGrid" role="list"></ul>
+    </div>
+  </section>
+
+  <!-- Divisória Cyberfavela 05 -->
+  <div class="cyber-divider" aria-hidden="true">
+    <div class="wire-track"><span class="wire"></span><span class="wire wire-b"></span></div>
+    <div class="divider-node">
+      <svg viewBox="0 0 28 18" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M22 9a8 8 0 1 1-2.6-5.9"/><path d="M20 1v3.5h-3.5"/><circle cx="14" cy="9" r="1.6"/></svg>
+      <span>ÓRBITA 06 // <strong>RETORNO</strong> <em>começo, meio e começo</em></span>
+    </div>
+    <div class="wire-track"><span class="wire wire-b"></span><span class="wire"></span></div>
+  </div>
+
+  <!-- Autobiografia -->
+  <section class="section reveal" id="autobiografia" aria-labelledby="h-auto">
+    <div class="section-head">
+      <h2 id="h-auto">Autobiografia</h2>
+      <span class="section-tag" aria-hidden="true">06 // Manifesto</span>
+    </div>
+    <div class="carta">
+      <div class="dateline"><span>TRAJETÓRIA &amp; VIVÊNCIAS</span><span>CAMINHOS PERCORRIDOS · DA MARÉ PARA O MUNDO</span></div>
+      <p>Nascido e criado no Complexo da Maré, entre a Vila do Pinheiro e a Nova Holanda, aprendi cedo que movimento é sinônimo de sobrevivência e construção coletiva. Ao longo de mais de 14 anos de trajetória profissional, transitei por operações logísticas, gestão de frotas, relacionamento com o cliente e desenvolvimento de sistemas — sempre buscando entender como processos e dados funcionam por dentro.</p>
+      <p>Graduar-me em Análise e Desenvolvimento de Sistemas pela UVA e seguir para a pós-graduação em Gestão de TI foi a materialização de uma caminhada persistente. Seja investigando logs e queries SQL numa fintech, reduzindo custos operacionais na indústria farmacêutica ou estruturando dashboards de atendimento, encaro cada sistema como uma ferramenta para resolver problemas reais de pessoas reais.</p>
+      <p>Fora do ambiente corporativo, meu compromisso permanece ancorado no território. Desde 2016 atuo como voluntário no TETO Brasil em construções emergenciais, levantamentos socioeconômicos e logística comunitária. Na Casa Preta da Maré e na ESPOCC do Observatório de Favelas, uno fotografia documental, tecnologia e análise de dados para fortalecer narrativas periféricas.</p>
+      <p>Este portfólio nasce dessa síntese: a precisão técnica dos sistemas aliada à estética direta, contrastada e sem rodeios de quem constrói o próprio caminho em movimento.</p>
+      <p class="assina">Gil Santana</p>
+    </div>
+
+    <!-- Universo Cultural: acesso discreto, o conteúdo abre num painel lateral -->
+    <div class="universo-porta" id="gostos-referencias">
+      <div class="porta-sprite" aria-hidden="true"><div class="sprite sprite-samurai" style="--n:24;--steps:23;--fw:150;--fh:220;--dur:2.88s"></div></div>
+      <div class="porta-texto">
+        <span class="porta-kicker">Bastidores</span>
+        <h3 class="porta-titulo">Universo Cultural, Gostos &amp; Desejos</h3>
+        <div class="porta-ticker" aria-hidden="true"><div class="porta-ticker-track"><span>Afro Samurai</span><span>Racionais MC's</span><span>Torto Arado</span><span>Shikamaru Nara</span><span>Luedji Luna</span><span>Lineage II</span><span>Todo Mundo Odeia o Chris</span><span>Djavan</span><span>Quarto de Despejo</span><span>Flamengo</span><span>Primal</span><span>Dona Ivone Lara</span><span>Pedagogia do Oprimido</span><span>Super Choque</span><span>Emicida</span><span>Tatame</span><span>Afro Samurai</span><span>Racionais MC's</span><span>Torto Arado</span><span>Shikamaru Nara</span><span>Luedji Luna</span><span>Lineage II</span><span>Todo Mundo Odeia o Chris</span><span>Djavan</span><span>Quarto de Despejo</span><span>Flamengo</span><span>Primal</span><span>Dona Ivone Lara</span><span>Pedagogia do Oprimido</span><span>Super Choque</span><span>Emicida</span><span>Tatame</span></div></div>
+      </div>
+      <button type="button" class="porta-btn" id="universoAbrir" aria-haspopup="dialog" aria-controls="universoPainel" aria-expanded="false">Explorar<span class="sr-only"> o universo cultural, gostos e desejos</span> <span aria-hidden="true">→</span></button>
+    </div>
+  </section>
+  <!-- Acessibilidade -->
+  <section class="section reveal" id="acessibilidade" aria-labelledby="h-acess">
+    <div class="section-head">
+      <h2 id="h-acess">Acessibilidade</h2>
+      <span class="section-tag" aria-hidden="true">07 // Acesso para todos</span>
+    </div>
+    <div class="a11y-doc">
+      <p>Acredito que tecnologia e comunicação só cumprem seu papel quando qualquer pessoa consegue navegar com conforto e autonomia. Por isso, este portfólio foi pensado para se adaptar a diferentes formas de leitura e uso.</p>
+      <h3>Como ajustar a página</h3>
+      <ul>
+        <li><strong>Ajustes de leitura:</strong> no botão <strong>Aa Ajustes</strong>, no topo da página, você aumenta ou diminui o texto, ativa o alto contraste, pausa as animações e escolhe a cor de fundo e o cursor. As escolhas ficam salvas neste navegador.</li>
+        <li><strong>Menu:</strong> fica no nome <strong>Gil Santana</strong>, no canto superior esquerdo. Ele abre ao passar o mouse, ao tocar ou com <kbd>Enter</kbd>, e mostra em qual seção você está.</li>
+        <li><strong>Ver só arte:</strong> esmaece o conteúdo para quem quer apenas contemplar a arte do fundo; o mesmo botão traz o conteúdo de volta. Na arte, o Sankofa do centro leva a um vídeo sobre Nêgo Bispo, referência do "começo, meio e começo" deste site; esse link também pode ser alcançado pelo teclado.</li>
+        <li><strong>Leitores de tela:</strong> todas as fotografias possuem descrição em texto, as seções seguem uma ordem clara de títulos e os links que abrem em nova aba avisam isso.</li>
+        <li><strong>Abertura:</strong> ao chegar, uma animação curta de cerca de dez segundos apresenta a arte e a leva até o lado do texto. Depois, a arte se abre em espiral quando você rola a página, ou após alguns segundos parada no topo, e volta ao círculo quando você retorna ao início. O botão Pausar animações, em Ajustes, deixa tudo parado. Você pode pular pelo botão "Pular abertura", apertando qualquer tecla ou rolando a página, e rever pelo botão <strong>↻ Abertura</strong>, no topo.</li>
+        <li><strong>Movimento reduzido:</strong> o site respeita a configuração de reduzir movimento do seu aparelho; a abertura não roda, a arte do fundo fica parada e o carrossel de projetos só gira se você ativar.</li>
+      </ul>
+      <h3>Atalhos de teclado</h3>
+      <ul>
+        <li><kbd>Alt</kbd> + <kbd>1</kbd>: ir para o conteúdo.</li>
+        <li><kbd>Alt</kbd> + <kbd>2</kbd>: ir para o menu.</li>
+        <li><kbd>Alt</kbd> + <kbd>4</kbd>: ir para o rodapé.</li>
+        <li>No Firefox, use <kbd>Alt</kbd> + <kbd>Shift</kbd> + número; no Mac, <kbd>Control</kbd> + <kbd>Option</kbd> + número.</li>
+        <li><kbd>Tab</kbd> e <kbd>Shift</kbd> + <kbd>Tab</kbd>: navegar entre links, seções e botões.</li>
+        <li><kbd>←</kbd> e <kbd>→</kbd>: alternar slides no carrossel de projetos e abas em Competências.</li>
+        <li><kbd>↑</kbd> e <kbd>↓</kbd>: explorar os itens em Trajetória e Atuação.</li>
+        <li><kbd>Esc</kbd>: fechar janelas de detalhes, fotos ampliadas, o menu e o painel de ajustes.</li>
+      </ul>
+      <h3>Referência</h3>
+      <p>Este portfólio segue as recomendações do <a href="https://www.gov.br/governodigital/pt-br/acessibilidade-e-usuario/acessibilidade-digital/guiaboaspraaticasparaacessibilidadedigital.pdf" target="_blank" rel="noopener noreferrer">Guia de Boas Práticas para Acessibilidade Digital<span class="sr-only"> (PDF do Governo Federal, abre em nova aba)</span></a>, do Governo Federal.</p>
+      <h3>Algo dificultou sua leitura?</h3>
+      <p>Acessibilidade é construção contínua. Se encontrar qualquer dificuldade ou tiver sugestões, envie um e-mail para <a data-contato="email" data-assunto="Acessibilidade e sugestões no portfólio" href="#fim">gilsantoseng (arroba) gmail (ponto) com</a>.</p>
+    </div>
+  </section>
+
+  <!-- Feedback (Netlify Forms): nota opcional, mensagem obrigatória, identificação opcional -->
+  <section class="section reveal" id="feedback" aria-labelledby="h-feedback">
+    <div class="section-head">
+      <h2 id="h-feedback">Feedback</h2>
+      <span class="section-tag" aria-hidden="true">08 // Sua leitura</span>
+    </div>
+    <p class="fb-intro">Sua opinião ajuda este portfólio a melhorar. Leva menos de um minuto.</p>
+    <form class="feedback-form" id="feedbackForm" name="feedback-portfolio" method="POST" action="/" data-netlify="true" netlify-honeypot="bot-field" data-clarity-mask="true" novalidate>
+      <input type="hidden" name="form-name" value="feedback-portfolio">
+      <p class="fb-isca"><label>Não preencha este campo: <input type="text" name="bot-field" tabindex="-1" autocomplete="off"></label></p>
+      <fieldset class="fb-nota">
+        <legend>Como foi a sua visita? <span class="fb-dica">De 1 a 5, opcional</span></legend>
+        <div class="fb-notas">
+          <input type="radio" id="nota1" name="nota" value="1"><label for="nota1"><span class="sr-only">Nota </span>1</label>
+          <input type="radio" id="nota2" name="nota" value="2"><label for="nota2"><span class="sr-only">Nota </span>2</label>
+          <input type="radio" id="nota3" name="nota" value="3"><label for="nota3"><span class="sr-only">Nota </span>3</label>
+          <input type="radio" id="nota4" name="nota" value="4"><label for="nota4"><span class="sr-only">Nota </span>4</label>
+          <input type="radio" id="nota5" name="nota" value="5"><label for="nota5"><span class="sr-only">Nota </span>5</label>
+        </div>
+      </fieldset>
+      <div class="fb-campo">
+        <label for="fbMensagem">O que mais chamou atenção ou o que pode melhorar? <span class="fb-dica">Obrigatório</span></label>
+        <textarea id="fbMensagem" name="mensagem" rows="4" maxlength="600" required aria-describedby="fbConta fbErro"></textarea>
+        <span class="fb-conta" id="fbConta">0 de 600 caracteres</span>
+        <span class="fb-erro" id="fbErro"></span>
+      </div>
+      <div class="fb-campo">
+        <label for="fbNome">Nome ou contato <span class="fb-dica">Opcional</span></label>
+        <input id="fbNome" name="nome" type="text" maxlength="120" autocomplete="name">
+      </div>
+      <button type="submit" class="cyber-btn primary fb-enviar" id="fbEnviar">Enviar feedback</button>
+      <p class="fb-status" id="fbStatus" role="status" aria-live="polite"></p>
+      <p class="fb-lgpd">Seu feedback é usado exclusivamente para melhorar este portfólio e não é compartilhado com terceiros. <button type="button" class="link-btn" data-abre-privacidade>Privacidade &amp; Cookies</button></p>
+    </form>
+  </section>
+</main>
+
+<!-- Modal / Lightbox de Detalhes do Carrossel -->
+<div class="modal-backdrop" id="modalBackdrop" hidden role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+  <div class="modal-card">
+    <div class="modal-head">
+      <div>
+        <div class="slide-meta" id="modalMeta"></div>
+        <h3 id="modalTitle">Detalhes do projeto</h3>
+      </div>
+      <button type="button" class="modal-close" id="modalClose">Fechar (Esc)</button>
+    </div>
+    <p id="modalDesc"></p>
+    <ul id="modalHighlights"></ul>
+    <ul class="slide-tags" id="modalTags" style="margin-top:16px"></ul>
+    <div class="modal-actions" id="modalActions" hidden></div>
+  </div>
+</div>
+
+<!-- Painel flutuante de zoom das fotografias -->
+<div class="lightbox-backdrop" id="photoLightbox" hidden role="dialog" aria-modal="true" aria-labelledby="lbTitle">
+  <div class="lightbox-panel">
+    <div class="lightbox-head">
+      <div class="lightbox-meta" id="lbMeta">FOTOGRAFIA</div>
+      <button type="button" class="modal-close" id="lbClose">Fechar (Esc)</button>
+    </div>
+    <div class="lightbox-stage">
+    </div>
+    <div class="lightbox-foot">
+      <div class="lightbox-info">
+        <h3 class="lightbox-title" id="lbTitle">Foto ampliada</h3>
+        <p class="lightbox-desc" id="lbDesc"></p>
+      </div>
+      <div class="lightbox-nav" id="lbNav">
+        <span class="gal-count" id="lbCount"></span>
+        <button type="button" class="gal-nav-btn" id="lbPrev" aria-label="Foto anterior">←</button>
+        <button type="button" class="gal-nav-btn" id="lbNext" aria-label="Próxima foto">→</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Rodapé com redes sociais -->
+<!-- Painel lateral do Universo Cultural (abre pelo botão Explorar, na Autobiografia) -->
+<div class="universo" id="universoPainel" hidden>
+  <div class="universo-fundo" data-universo-fechar></div>
+  <div class="universo-caixa" role="dialog" aria-modal="true" aria-labelledby="universoTitulo">
+    <div class="universo-topo">
+      <figure class="cultura-banner universo-banner" id="afroBanner">
+        <img src="assets/img/universo/afro-samurai.webp" width="1000" height="625" loading="lazy" decoding="async" alt="Ilustração de Afro Samurai em silhueta sombreada com faixas brancas ao vento diante de uma grande árvore e céu vermelho intenso.">
+        <button type="button" class="figura-abrir" id="afroBannerBtn" aria-label="Ampliar arte de referência: Afro Samurai"></button>
+        <figcaption><span class="banner-tag">INSPIRAÇÃO VISUAL // AFRO SAMURAI · SHIKAMARU NARA · PRIMAL</span></figcaption>
+      </figure>
+      <button type="button" class="universo-fechar" data-universo-fechar>Fechar <span aria-hidden="true">✕</span></button>
+      <div class="universo-topo-texto">
+        <span class="universo-kicker">Bastidores // Referências, gostos &amp; desejos</span>
+        <h2 id="universoTitulo">Universo Cultural</h2>
+        <p>Entre o alto contraste, a estratégia silenciosa e narrativas de resistência que moldam meu olhar estético e criativo.</p>
+      </div>
+    </div>
+    <div class="universo-abas" role="tablist" aria-label="Categorias do universo cultural">
+        <button type="button" role="tab" class="universo-aba" id="ua-pers" aria-controls="up-pers" aria-selected="true" tabindex="0">Personagens</button>
+        <button type="button" role="tab" class="universo-aba" id="ua-anim" aria-controls="up-anim" aria-selected="false" tabindex="-1">Animes</button>
+        <button type="button" role="tab" class="universo-aba" id="ua-telas" aria-controls="up-telas" aria-selected="false" tabindex="-1">Filmes &amp; séries</button>
+        <button type="button" role="tab" class="universo-aba" id="ua-musica" aria-controls="up-musica" aria-selected="false" tabindex="-1">Música</button>
+        <button type="button" role="tab" class="universo-aba" id="ua-jogos" aria-controls="up-jogos" aria-selected="false" tabindex="-1">Jogos</button>
+        <button type="button" role="tab" class="universo-aba" id="ua-livros" aria-controls="up-livros" aria-selected="false" tabindex="-1">Livros</button>
+        <button type="button" role="tab" class="universo-aba" id="ua-desejos" aria-controls="up-desejos" aria-selected="false" tabindex="-1">Desejos</button>
+    </div>
+    <div class="universo-corpo">
+        <section class="universo-aba-painel" role="tabpanel" id="up-pers" aria-labelledby="ua-pers" tabindex="0">
+          <p class="universo-intro">Cinco personagens em pixel art, um para cada gosto. Use as setas para passar os cartões.</p>
+          <ul class="avatar-deck universo-deck" id="universoDeck" role="list" tabindex="0" aria-label="Personagens favoritos">
+          <li><article class="avatar-card theme-samurai">
+            <div class="avatar-stage"><div class="sprite sprite-samurai" role="img" aria-label="Personagem em pixel art de samurai, com cabelo afro, faixa branca na testa e quimono cinza, que sai da postura parada, saca a espada e a ergue." style="--n:24;--steps:23;--fw:150;--fh:220;--dur:2.88s"></div></div>
+            <div class="avatar-info"><span class="cultura-card-code">01 // SAMURAI</span><h3>Afro Samurai</h3><p>Disciplina, silêncio e estilo: a inspiração que atravessa o alto contraste deste site.</p><ul class="cultura-tags"><li>Anime</li><li>Estética</li></ul></div>
+          </article></li>
+          <li><article class="avatar-card theme-ninja">
+            <div class="avatar-stage"><div class="sprite sprite-ninja" role="img" aria-label="Personagem em pixel art de ninja de colete verde e protetor de testa, que faz selos com as mãos em posição de combate." style="--n:18;--steps:17;--fw:110;--fh:220;--dur:2.43s"></div></div>
+            <div class="avatar-info"><span class="cultura-card-code">02 // NINJA</span><h3>Shikamaru Nara</h3><p>Estratégia, sombras e paciência: a paleta de cores do portfólio nasce daqui.</p><ul class="cultura-tags"><li>Naruto</li><li>Estratégia</li></ul></div>
+          </article></li>
+          <li><article class="avatar-card theme-jiujitsu">
+            <div class="avatar-stage"><div class="sprite sprite-jiujitsu" role="img" aria-label="Personagem em pixel art de óculos e barba, de quimono branco com faixa preta, que treina golpes e quedas de jiu-jitsu." style="--n:24;--steps:23;--fw:198;--fh:220;--dur:2.88s"></div></div>
+            <div class="avatar-info"><span class="cultura-card-code">03 // JIU-JITSU</span><h3>No tatame</h3><p>Treino, equilíbrio e evolução constante: movimento também é construção.</p><ul class="cultura-tags"><li>Treino</li><li>Equilíbrio</li></ul></div>
+          </article></li>
+          <li><article class="avatar-card theme-flamengo">
+            <div class="avatar-stage"><div class="sprite sprite-flamengo" role="img" aria-label="Personagem em pixel art de camisa rubro-negra, bermuda jeans e chinelo, que levanta um copo para comemorar." style="--n:8;--steps:7;--fw:108;--fh:220;--dur:1.75s"></div></div>
+            <div class="avatar-info"><span class="cultura-card-code">04 // MENGÃO</span><h3>Torcedor do Flamengo</h3><p>Camisa rubro-negra, boa companhia e comemoração: paixão que vem de casa.</p><ul class="cultura-tags"><li>Flamengo</li><li>Resenha</li></ul></div>
+          </article></li>
+          <li><article class="avatar-card theme-dev">
+            <div class="avatar-stage"><div class="sprite sprite-dev" role="img" aria-label="Quatro ângulos de um personagem em pixel art de capuz verde e fones de ouvido, digitando em um computador numa sala escura." style="--n:4;--steps:3;--fw:260;--fh:260;--dur:3.00s"></div></div>
+            <div class="avatar-info"><span class="cultura-card-code">05 // CÓDIGO &amp; PLAY</span><h3>Setup de análise e jogo</h3><p>Do código ao jogo: sistemas, dados e estratégia ao teclado.</p><ul class="cultura-tags"><li>Sistemas</li><li>Dados</li><li>Jogos</li></ul></div>
+          </article></li>
+          </ul>
+          <div class="universo-ctrl">
+            <button type="button" class="universo-nav" id="universoAnt" aria-label="Personagem anterior"><span aria-hidden="true">←</span></button>
+            <span class="universo-cont" id="universoCont" aria-live="polite">1 / 5</span>
+            <button type="button" class="universo-nav" id="universoProx" aria-label="Próximo personagem"><span aria-hidden="true">→</span></button>
+          </div>
+        </section>
+        <section class="universo-aba-painel" role="tabpanel" id="up-anim" aria-labelledby="ua-anim" tabindex="0" hidden>
+          <article class="cultura-card">
+          <span class="cultura-card-code">01 // ANIMAÇÃO &amp; ANIMES</span>
+          <h3>Desenhos &amp; Animes</h3>
+          <p>Estética marcante, estratégia, identidade negra e narrativas intensas que inspiram até a paleta deste site.</p>
+          <ul class="cultura-tags">
+            <li>Afro Samurai</li>
+            <li>Naruto (Shikamaru Nara)</li>
+            <li>Primal (Adult Swim)</li>
+            <li>Super Choque</li>
+          </ul>
+        </article>
+        </section>
+        <section class="universo-aba-painel" role="tabpanel" id="up-telas" aria-labelledby="ua-telas" tabindex="0" hidden>
+          <article class="cultura-card">
+          <span class="cultura-card-code">02 // TELAS &amp; NARRATIVAS</span>
+          <h3>Filmes &amp; Séries</h3>
+          <p>Comédia afiada, drama humano e histórias cotidianas com as quais me conecto.</p>
+          <ul class="cultura-tags">
+            <li>Todo Mundo Odeia o Chris</li>
+            <li>This Is Us</li>
+            <li>+ Adicionar filme/série</li>
+          </ul>
+        </article>
+        </section>
+        <section class="universo-aba-painel" role="tabpanel" id="up-musica" aria-labelledby="ua-musica" tabindex="0" hidden>
+          <article class="cultura-card">
+          <span class="cultura-card-code">03 // TRILHA SONORA</span>
+          <h3>Gostos Musicais</h3>
+          <p>Rap nacional, samba, MPB e soul: lírica afiada, vivência periférica e faixas de forte carga emocional.</p>
+          <ul class="cultura-tags">
+            <li>BK' (Castelos e Ruínas)</li>
+            <li>BK' (Líder em Movimento)</li>
+            <li>Racionais MC's</li>
+            <li>Mano Brown</li>
+            <li>Don L</li>
+            <li>FBC</li>
+            <li>Djonga</li>
+            <li>Emicida</li>
+            <li>Rashid</li>
+            <li>Rael</li>
+            <li>Sant</li>
+            <li>Beli Remour</li>
+            <li>Marcelo D2</li>
+            <li>Nação Zumbi</li>
+            <li>Gilberto Gil</li>
+            <li>Seu Jorge</li>
+            <li>Djavan</li>
+            <li>Stevie Wonder</li>
+            <li>Jorge Aragão</li>
+            <li>Luedji Luna</li>
+            <li>Liniker</li>
+            <li>Vanessa da Mata</li>
+            <li>Alcione</li>
+            <li>Dona Ivone Lara</li>
+          </ul>
+        </article>
+        </section>
+        <section class="universo-aba-painel" role="tabpanel" id="up-jogos" aria-labelledby="ua-jogos" tabindex="0" hidden>
+          <article class="cultura-card">
+          <span class="cultura-card-code">04 // PLAY &amp; ESTRATÉGIA</span>
+          <h3>Jogos (Vídeo-game &amp; Tabuleiros)</h3>
+          <p>Do grind clássico de MMORPG e nostalgia de consoles aos desafios táticos em mesa.</p>
+          <ul class="cultura-tags">
+            <li>Lineage II</li>
+            <li>Clássicos PS1 &amp; PS2</li>
+            <li>Jogos de Tabuleiro &amp; Estratégia</li>
+            <li>+ Adicionar jogo</li>
+          </ul>
+        </article>
+        </section>
+        <section class="universo-aba-painel" role="tabpanel" id="up-livros" aria-labelledby="ua-livros" tabindex="0" hidden>
+          <article class="cultura-card">
+          <span class="cultura-card-code">05 // BIBLIOTECA</span>
+          <h3>Leituras &amp; Livros</h3>
+          <p>Livros de cabeceira sobre tecnologia, cultura, território e memória.</p>
+          <ul class="cultura-tags cultura-livros">
+            <li><cite>Pele Negra, Máscaras Brancas</cite> <span class="cultura-autor">· Frantz Fanon</span></li>
+            <li><cite>Olhos d'Água</cite> <span class="cultura-autor">· Conceição Evaristo</span></li>
+            <li><cite>Torto Arado</cite> <span class="cultura-autor">· Itamar Vieira Junior</span></li>
+            <li><cite>A Terra Dá, a Terra Quer</cite> <span class="cultura-autor">· Nêgo Bispo</span></li>
+            <li><cite>Colonialismo de Dados</cite></li>
+            <li><cite>Pedagogia do Oprimido</cite> <span class="cultura-autor">· Paulo Freire</span></li>
+            <li><cite>A Arte da Guerra</cite> <span class="cultura-autor">· Sun Tzu</span></li>
+            <li><cite>Ecce Homo</cite> <span class="cultura-autor">· Friedrich Nietzsche</span></li>
+            <li><cite>Sobrevivendo no Inferno</cite> <span class="cultura-autor">· Racionais MC's</span></li>
+            <li><cite>Quarto de Despejo</cite> <span class="cultura-autor">· Carolina Maria de Jesus</span></li>
+          </ul>
+        </article>
+        </section>
+        <section class="universo-aba-painel" role="tabpanel" id="up-desejos" aria-labelledby="ua-desejos" tabindex="0" hidden>
+          <article class="cultura-card desejos">
+          <span class="cultura-card-code">06 // HORIZONTES &amp; DESEJOS</span>
+          <h3>Próximos Passos &amp; Vontades</h3>
+          <ul class="cultura-desejos-list">
+            <li><strong>Carreira em Tecnologia:</strong> consolidar atuação em Análise de Sistemas, Dados e Gestão de TI com impacto real.</li>
+            <li><strong>Olhar &amp; Território:</strong> ampliar séries fotográficas documentais e projetos de comunicação popular nascidos na Maré.</li>
+            <li><strong>Movimento &amp; Equilíbrio:</strong> seguir construindo com o TETO Brasil, evoluir nos treinos, viajar mais e cultivar projetos autorais.</li>
+          </ul>
+        </article>
+        </section>
+    </div>
+  </div>
+</div>
+
+<!-- Link na arte do fundo: o Sankofa (centro da órbita) leva ao vídeo sobre Nêgo Bispo -->
+<nav class="art-links" aria-label="Referência da arte do fundo">
+  <a class="art-link art-link-core" id="artLinkCore" href="https://www.youtube.com/watch?v=gLo9ZNdgJxw" target="_blank" rel="noopener noreferrer">
+    <span class="art-tip"><span class="art-tip-kicker">Sankofa · referência</span> <span>Nêgo Bispo em vídeo <span aria-hidden="true">↗</span></span></span>
+    <span class="sr-only"> (YouTube, abre em nova aba)</span>
+  </a>
+</nav>
+
+<footer class="footer" id="fim">
+  <div class="footer-seal" aria-hidden="true"><span class="adinkra-seal glyph-odo" aria-hidden="true"><span class="adinkra-glyph"></span></span></div>
+  <div class="footer-inner">
+    <div>
+      <h2 class="footer-title">Contato</h2>
+      <ul class="footer-contact-list">
+        <li>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="3" y="5" width="18" height="14" rx="2.5"/><path d="m4 7 8 6 8-6"/></svg>
+          <a data-contato="email" href="#fim">gilsantoseng (arroba) gmail (ponto) com</a>
+        </li>
+        <li>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 3.5h3.2l1.6 4.2-2.2 1.4a11 11 0 0 0 5.3 5.3l1.4-2.2 4.2 1.6V17a2.5 2.5 0 0 1-2.7 2.5C9.6 19 5 14.4 4.5 6.2A2.5 2.5 0 0 1 5 3.5z"/></svg>
+          <a data-contato="telefone" href="#fim">telefone disponível com JavaScript ativo</a>
+        </li>
+      </ul>
+      <p class="footer-a11y">
+        <a href="#acessibilidade">Como este site é acessível</a>
+        <span aria-hidden="true">·</span>
+        <a href="https://www.gov.br/governodigital/pt-br/acessibilidade-e-usuario/acessibilidade-digital/guiaboaspraaticasparaacessibilidadedigital.pdf" target="_blank" rel="noopener noreferrer">Guia de Boas Práticas para Acessibilidade Digital<span class="sr-only"> (PDF do Governo Federal, abre em nova aba)</span> <span aria-hidden="true">↗</span></a>
+      </p>
+      <p class="footer-privacidade"><button type="button" class="link-btn" data-abre-privacidade>Privacidade &amp; Cookies</button></p>
+      <a class="cycle-link" href="#inicio"><span aria-hidden="true">↑</span> Voltar ao começo · ciclo</a>
+    </div>
+
+    <nav class="socials" aria-label="Redes sociais">
+      <a href="https://www.instagram.com/maregil_" target="_blank" rel="noopener noreferrer">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="2.5" y="2.5" width="19" height="19" rx="5"/><circle cx="12" cy="12" r="4.5"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/></svg>
+        Instagram<span class="sr-only"> de Gil Santana (abre em nova aba)</span>
+      </a>
+      <a href="https://www.linkedin.com/in/gilsants/" target="_blank" rel="noopener noreferrer">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="2.5" y="2.5" width="19" height="19" rx="3"/><path d="M7.5 10.5v6.5M7.5 7.5v.5M11.5 17v-4a2.5 2.5 0 0 1 5 0v4M11.5 10.5V17"/></svg>
+        LinkedIn<span class="sr-only"> de Gil Santana (abre em nova aba)</span>
+      </a>
+      <a href="https://github.com/SantsGil" target="_blank" rel="noopener noreferrer">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M9 19c-4.5 1.5-4.5-2.5-6-3m12 5v-3.5c0-1 .1-1.4-.5-2 2.8-.3 5.5-1.4 5.5-6a4.6 4.6 0 0 0-1.3-3.2 4.2 4.2 0 0 0-.1-3.2s-1.1-.3-3.5 1.3a12.3 12.3 0 0 0-6.2 0C6.5 2.8 5.4 3.1 5.4 3.1a4.2 4.2 0 0 0-.1 3.2A4.6 4.6 0 0 0 4 9.5c0 4.6 2.7 5.7 5.5 6-.6.6-.6 1.2-.5 2V21"/></svg>
+        GitHub<span class="sr-only"> de Gil Santana (abre em nova aba)</span>
+      </a>
+      <a data-contato="whatsapp" href="#fim" target="_blank" rel="noopener noreferrer">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.5 20.5l1.3-4.6A8.7 8.7 0 1 1 8.2 19.3z"/><path d="M9 8.5c.2-.5.6-.5.9-.4.3.6.6 1.3.8 1.8-.2.5-.6.8-.8 1 .6 1.2 1.6 2.1 2.9 2.7.3-.3.6-.8 1-.9.6.2 1.2.5 1.7.9 0 .5-.2 1.1-.7 1.4-.9.5-2.2.2-3.4-.5-1.5-.9-2.8-2.3-3.5-3.9-.4-.9-.4-1.6.1-2.1z"/></svg>
+        WhatsApp<span class="sr-only"> de Gil Santana (abre em nova aba)</span>
+      </a>
+      <a href="https://open.spotify.com/user/gilhope?si=11985a573c904873" target="_blank" rel="noopener noreferrer">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="12" cy="12" r="9.5"/><path d="M7.5 9.8c3.2-1 6.8-.8 9.6.6M8.3 13c2.6-.8 5.5-.6 7.8.6M9.2 16c2-.6 4.3-.4 6 .5"/></svg>
+        Spotify<span class="sr-only"> de Gil Santana (abre em nova aba)</span>
+      </a>
+    </nav>
+  </div>
+</footer>
+
+<button type="button" class="up" id="up" aria-label="Voltar ao topo da página">
+  <svg viewBox="0 0 14 14" aria-hidden="true"><path d="M7 2l6 8H1z" fill="currentColor"/></svg>Topo
+</button>
+<!-- Aviso de privacidade: aparece só quando há ferramenta de métricas configurada e ainda não há escolha -->
+<section class="consentimento" id="consentBanner" aria-label="Aviso de privacidade" hidden>
+  <p class="consent-texto">Posso medir de forma anônima como este portfólio é usado (rolagem, cliques e tempo de visita) para melhorá-lo? Nada é carregado sem o seu aceite.</p>
+  <div class="consent-acoes">
+    <button type="button" class="consent-btn" id="consentAceitar">Aceitar métricas</button>
+    <button type="button" class="consent-btn" id="consentEssenciais">Apenas essenciais</button>
+    <button type="button" class="link-btn" data-abre-privacidade>Privacidade &amp; Cookies</button>
+  </div>
+</section>
+
+<!-- Privacidade & Cookies (LGPD, Lei nº 13.709/2018) -->
+<div class="privacidade-fundo" id="privacidadeModal" hidden role="dialog" aria-modal="true" aria-labelledby="privTitulo">
+  <div class="privacidade-caixa">
+    <div class="privacidade-topo">
+      <h2 id="privTitulo">Privacidade &amp; Cookies</h2>
+      <button type="button" class="modal-close" id="privFechar">Fechar (Esc)</button>
+    </div>
+    <div class="privacidade-corpo">
+      <p>Este portfólio é mantido por <strong>Gil Santana</strong>, responsável pelo tratamento dos dados descritos aqui. Nenhum dado é vendido ou usado para anúncios.</p>
+      <h3>O que fica só no seu navegador</h3>
+      <p>Suas escolhas de cor de fundo, tamanho do texto, contraste, animações, cursor e esta escolha de privacidade ficam salvas no próprio navegador (localStorage). Elas não saem do seu aparelho e você pode apagá-las limpando os dados do site.</p>
+      <h3>Feedback</h3>
+      <p>Quando você envia o formulário de feedback, a nota, a mensagem e, se você quiser, seu nome ou contato são guardados pelo Netlify Forms, serviço de hospedagem deste site. Servem apenas para melhorar o portfólio e são apagados em até 12 meses.</p>
+      <h3>Métricas de uso (só com o seu aceite)</h3>
+      <p>Se você aceitar, duas ferramentas passam a medir o uso de forma anônima: o <strong>Google Analytics 4</strong> (tempo de visita, origem do acesso, tipo de aparelho e ações como trocar a cor de fundo ou abrir um projeto) e o <strong>Microsoft Clarity</strong> (mapas de calor de cliques e rolagem e gravações anônimas da navegação, com textos digitados mascarados). Sem o seu aceite, nenhuma delas é carregada.</p>
+      <p id="privFerramentas" class="priv-aviso"></p>
+      <h3>Seus direitos</h3>
+      <p>Você pode mudar ou revogar sua escolha a qualquer momento nos botões abaixo. Para pedir acesso ou exclusão de um feedback enviado, escreva para <a data-contato="email" data-assunto="Privacidade: pedido sobre meus dados" href="#fim">gilsantoseng (arroba) gmail (ponto) com</a>.</p>
+      <p class="priv-status" id="privStatus" role="status"></p>
+      <div class="priv-acoes">
+        <button type="button" class="consent-btn" id="privAceitar">Aceitar métricas</button>
+        <button type="button" class="consent-btn" id="privEssenciais">Apenas essenciais</button>
+      </div>
+      <p class="priv-versao">Política versão 1 · dezembro de 2026.</p>
+    </div>
+  </div>
+</div>
+
+<script type="module" src="js/main.js"></script>
+</body>
+</html>

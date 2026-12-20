@@ -1,0 +1,2575 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#14100E" />
+  <meta name="format-detection" content="telephone=no, date=no, address=no" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <title>Voz Sem Alvo — Reinventando a Política · Painel de Acessos | ESPOCC</title>
+  <!-- Google Fonts: Archivo Black, Archivo, Space Mono -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Archivo:ital,wght@0,400;0,600;0,700;0,800;1,400&family=Space+Mono:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet" />
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Plotly.js v2.35.2 -->
+  <script src="https://cdn.plot.ly/plotly-2.35.2.min.js"></script>
+  <script>
+    // Ajuste automático dos gráficos Plotly para celular (Android e iOS)
+    (function () {
+      if (!window.Plotly) return;
+      var telaPequena = window.matchMedia('(max-width: 640px)');
+      var toque = window.matchMedia('(hover: none), (pointer: coarse)');
+
+      function quebrar(texto, limite) {
+        var s = String(texto);
+        if (s.length <= limite) return s;
+        var linhas = [], atual = '';
+        s.split(' ').forEach(function (p) {
+          var tentativa = atual ? atual + ' ' + p : p;
+          if (tentativa.length > limite && atual) { linhas.push(atual); atual = p; }
+          else atual = tentativa;
+        });
+        if (atual) linhas.push(atual);
+        return linhas.join('<br>');
+      }
+      function clonar(o) {
+        try { return structuredClone(o); } catch (e) { return JSON.parse(JSON.stringify(o)); }
+      }
+      function fonteMenor(f, max) {
+        f = Object.assign({}, f || {});
+        f.size = Math.min(f.size || 12, max);
+        return f;
+      }
+
+      function adaptar(alvo, data, layout, config) {
+        var el = typeof alvo === 'string' ? document.getElementById(alvo) : alvo;
+        config = Object.assign({}, config || {});
+        if (toque.matches) { config.scrollZoom = false; }
+
+        if (!telaPequena.matches) {
+          if (el && el.dataset.alturaCelular) { el.style.height = ''; delete el.dataset.alturaCelular; }
+          return { data: data, layout: layout, config: config };
+        }
+
+        layout = clonar(layout || {});
+        data = (data || []).map(function (tr) { return Object.assign({}, tr); });
+        config.displayModeBar = false;
+        config.scrollZoom = false;
+        config.responsive = true;
+
+        // Sem arrastar para dar zoom: o dedo rola a página
+        layout.dragmode = false;
+        var m = layout.margin || {};
+        layout.margin = {
+          t: Math.min(m.t == null ? 28 : m.t, 30),
+          r: Math.min(m.r == null ? 12 : m.r, 12),
+          b: Math.min(m.b == null ? 40 : m.b, 40),
+          l: Math.min(m.l == null ? 36 : m.l, 36),
+          pad: 0
+        };
+        ['xaxis', 'yaxis'].forEach(function (k) {
+          var eixo = Object.assign({}, layout[k] || {});
+          eixo.fixedrange = true;
+          eixo.automargin = true;
+          eixo.tickfont = fonteMenor(eixo.tickfont, 10);
+          if (eixo.title) {
+            var titulo = typeof eixo.title === 'string' ? { text: eixo.title } : Object.assign({}, eixo.title);
+            titulo.font = fonteMenor(titulo.font, 11);
+            eixo.title = titulo;
+          }
+          layout[k] = eixo;
+        });
+
+        // Barras horizontais: rótulos quebrados em linhas e altura conforme a quantidade
+        var horizontal = data.find(function (tr) { return tr.type === 'bar' && tr.orientation === 'h' && Array.isArray(tr.y); });
+        if (horizontal) {
+          layout.yaxis.tickmode = 'array';
+          layout.yaxis.tickvals = horizontal.y;
+          layout.yaxis.ticktext = horizontal.y.map(function (v) { return quebrar(v, 15); });
+          layout.margin.l = 14;
+          layout.margin.r = 6;
+          if (el) {
+            var altura = horizontal.y.length * 34 + 80;
+            if (altura > 330) { el.style.height = altura + 'px'; el.dataset.alturaCelular = '1'; }
+            else if (el.dataset.alturaCelular) { el.style.height = ''; delete el.dataset.alturaCelular; }
+          }
+        }
+
+        // Eixo X com muitas categorias (dias, horas): menos rótulos e na horizontal
+        var vertical = data.find(function (tr) { return Array.isArray(tr.x) && tr.orientation !== 'h' && tr.type !== 'pie'; });
+        if (vertical && vertical.x.length > 9) {
+          layout.xaxis.nticks = 7;
+          layout.xaxis.tickangle = 0;
+          // Pula os primeiros dias sem nenhum acesso para as barras ganharem largura
+          var primeiro = vertical.x.length;
+          data.forEach(function (tr) {
+            if (!Array.isArray(tr.y)) return;
+            var i = tr.y.findIndex(function (v) { return Number(v) > 0; });
+            if (i >= 0 && i < primeiro) primeiro = i;
+          });
+          (layout.shapes || []).forEach(function (sh) {
+            var i = vertical.x.indexOf(sh.x0);
+            if (i >= 0 && i < primeiro) primeiro = i;
+          });
+          var ehCategoria = typeof vertical.x[0] === 'string' && isNaN(Date.parse(vertical.x[0]));
+          if (ehCategoria && primeiro > 3 && primeiro < vertical.x.length) {
+            layout.xaxis.range = [primeiro - 1.5, vertical.x.length - 0.5];
+          }
+        }
+
+        data.forEach(function (tr) {
+          if (tr.type === 'pie') {
+            tr.textinfo = 'percent';
+            tr.textposition = 'inside';
+            tr.textfont = fonteMenor(tr.textfont, 11);
+            layout.showlegend = true;
+            layout.legend = { orientation: 'h', x: 0, y: -0.02, yanchor: 'top', font: { size: 11 } };
+            layout.margin = { t: 8, r: 8, b: 8, l: 8 };
+          } else if (tr.textposition === 'outside' || tr.text) {
+            tr.textfont = fonteMenor(tr.textfont, 10);
+            tr.cliponaxis = false;
+          }
+        });
+
+        if (layout.legend && !data.some(function (tr) { return tr.type === 'pie'; })) {
+          layout.legend = Object.assign({}, layout.legend, { font: fonteMenor(layout.legend.font, 10) });
+        }
+        if (Array.isArray(layout.annotations)) {
+          layout.annotations = layout.annotations.map(function (a) {
+            var b = Object.assign({}, a);
+            b.font = fonteMenor(a.font, 10);
+            if (b.xref === 'paper' && typeof b.text === 'string') {
+              b.text = b.text.split('<br>').map(function (l) { return quebrar(l, 30); }).join('<br>');
+              b.borderpad = Math.min(b.borderpad || 4, 6);
+            }
+            return b;
+          });
+        }
+        return { data: data, layout: layout, config: config };
+      }
+
+      ['newPlot', 'react'].forEach(function (nome) {
+        var original = Plotly[nome];
+        Plotly[nome] = function (alvo, data, layout, config) {
+          if (data && !Array.isArray(data) && data.data) {
+            config = data.config; layout = data.layout; data = data.data;
+          }
+          var r = adaptar(alvo, data, layout, config);
+          return original.call(this, alvo, r.data, r.layout, r.config);
+        };
+      });
+
+      // Ao girar o aparelho ou cruzar o limite de tela, redesenha tudo no formato certo
+      var eraPequena = telaPequena.matches;
+      function aoMudarTela() {
+        if (telaPequena.matches !== eraPequena && typeof window.renderAll === 'function') {
+          eraPequena = telaPequena.matches;
+          window.renderAll();
+        }
+      }
+      if (telaPequena.addEventListener) telaPequena.addEventListener('change', aoMudarTela);
+      else if (telaPequena.addListener) telaPequena.addListener(aoMudarTela);
+      window.addEventListener('orientationchange', function () {
+        setTimeout(function () { window.dispatchEvent(new Event('resize')); }, 350);
+      });
+    })();
+  </script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            bordo: '#57160E',
+            terracota: '#D94423',
+            dourado: '#F2BF5E',
+            creme: '#F2EBDC',
+            preto: '#14100E',
+          },
+          fontFamily: {
+            display: ['"Archivo Black"', 'sans-serif'],
+            sans: ['"Archivo"', 'sans-serif'],
+            mono: ['"Space Mono"', 'monospace'],
+          },
+          boxShadow: {
+            brutal: '6px 6px 0px 0px #14100E',
+            'brutal-sm': '4px 4px 0px 0px #14100E',
+            'brutal-lg': '8px 8px 0px 0px #14100E',
+            'brutal-gold': '6px 6px 0px 0px #F2BF5E',
+            'brutal-terra': '6px 6px 0px 0px #D94423',
+          }
+        }
+      }
+    };
+  </script>
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+    body {
+      background-color: #F2EBDC;
+      color: #14100E;
+      font-family: 'Archivo', sans-serif;
+      overflow-x: hidden;
+      background-image: radial-gradient(#14100E 0.65px, transparent 0.65px);
+      background-size: 24px 24px;
+    }
+    .brutal-card {
+      background-color: #F2EBDC;
+      border: 3px solid #14100E;
+      box-shadow: 6px 6px 0px 0px #14100E;
+    }
+    .brutal-card-white {
+      background-color: #FAF6EE;
+      border: 3px solid #14100E;
+      box-shadow: 6px 6px 0px 0px #14100E;
+    }
+    .brutal-btn {
+      border: 3px solid #14100E;
+      box-shadow: 4px 4px 0px 0px #14100E;
+      transition: transform 0.12s ease, box-shadow 0.12s ease, background-color 0.12s ease;
+    }
+    .brutal-btn:hover {
+      transform: translate(-2px, -2px);
+      box-shadow: 6px 6px 0px 0px #14100E;
+    }
+    .brutal-btn:active {
+      transform: translate(2px, 2px);
+      box-shadow: 2px 2px 0px 0px #14100E;
+    }
+    .brutal-btn-active {
+      background-color: #14100E !important;
+      color: #F2BF5E !important;
+    }
+    .hero-stripe {
+      background: repeating-linear-gradient(
+        -45deg,
+        #F2BF5E,
+        #F2BF5E 18px,
+        #D94423 18px,
+        #D94423 36px
+      );
+    }
+    /* Custom scrollbar */
+    ::-webkit-scrollbar {
+      width: 10px;
+      height: 10px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #F2EBDC;
+      border-left: 2px solid #14100E;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #57160E;
+      border: 2px solid #14100E;
+    }
+    .js-plotly-plot .plotly .modebar {
+      top: 4px !important;
+      right: 4px !important;
+    }
+
+    /* ================= Celular e toque (Android e iOS) ================= */
+    html {
+      -webkit-text-size-adjust: 100%;
+      text-size-adjust: 100%;
+    }
+    body { -webkit-tap-highlight-color: rgba(242, 191, 94, 0.35); }
+    p, h1, h2, h3, li { overflow-wrap: break-word; }
+    code { overflow-wrap: anywhere; word-break: break-word; }
+    .js-plotly-plot, .plot-container, .svg-container { max-width: 100%; }
+    select { border-radius: 0; }
+
+    /* Em telas de toque o efeito de hover não fica preso no botão */
+    @media (hover: none) {
+      .brutal-btn:hover { transform: none; box-shadow: 4px 4px 0px 0px #14100E; }
+      .brutal-btn:active { transform: translate(2px, 2px); box-shadow: 2px 2px 0px 0px #14100E; }
+    }
+
+    /* Áreas seguras (entalhe, ilha dinâmica, barra de gestos) */
+    body > header.sticky { padding-top: env(safe-area-inset-top); }
+    body > footer { padding-bottom: env(safe-area-inset-bottom); }
+    #toast-container {
+      bottom: calc(1.25rem + env(safe-area-inset-bottom)) !important;
+      right: calc(1.25rem + env(safe-area-inset-right)) !important;
+    }
+    @media (orientation: landscape) and (max-height: 520px) {
+      body > header > div, body > header > nav > div, main.max-w-7xl,
+      body > section > div.max-w-7xl, body > footer > div {
+        padding-left: max(1.5rem, env(safe-area-inset-left)) !important;
+        padding-right: max(1.5rem, env(safe-area-inset-right)) !important;
+      }
+      body > header.sticky { position: relative; }
+    }
+
+    /* Navegação por seções no celular */
+    .nav-celular { scrollbar-width: none; -webkit-overflow-scrolling: touch; }
+    .nav-celular::-webkit-scrollbar { display: none; }
+    .nav-celular a { display: inline-flex; align-items: center; min-height: 40px; }
+    @media (max-width: 767px) {
+      main section[id^="sec-"] { scroll-margin-top: calc(124px + env(safe-area-inset-top)); }
+    }
+
+    @media (max-width: 639px) {
+      /* iOS dá zoom em campos com letra menor que 16px */
+      select, input[type="date"], input[type="text"] {
+        font-size: 16px !important;
+        min-height: 44px;
+        width: 100%;
+      }
+      .brutal-btn { min-height: 44px; }
+
+      /* Botões de alternância dividem a largura */
+      #btn-daily-mode, #btn-cumul-mode, #btn-geo-region, #btn-geo-city,
+      #btn-acq-first, #btn-acq-sessions, .checklist-filter {
+        flex: 1 1 0;
+        justify-content: center;
+        text-align: center;
+        line-height: 1.25;
+      }
+      .flex:has(> #btn-daily-mode), .flex:has(> #btn-geo-region),
+      .flex:has(> #btn-acq-first), .flex:has(> .checklist-filter),
+      .flex:has(> .flex > #btn-geo-region) {
+        width: 100%;
+        align-self: stretch;
+        flex-wrap: nowrap;
+      }
+      .flex:has(> label[for="csv-upload"]) { width: 100%; }
+      .flex:has(> label[for="csv-upload"]) > * { flex: 1 1 100%; justify-content: center; }
+
+      /* Cartões e seções mais enxutos */
+      main section.brutal-card-white {
+        padding: 1.1rem 0.9rem 1.25rem;
+        box-shadow: 4px 4px 0px 0px #14100E;
+      }
+      main > section:first-child { padding: 1.1rem 0.9rem; }
+      main.max-w-7xl { padding-left: 0.85rem; padding-right: 1.1rem; }
+      main section .p-4 { padding: 0.75rem; }
+      main section .p-6 { padding: 1rem; }
+      main section .p-2:has(> .js-plotly-plot), main section .p-2:has(> [id^="chart-"]) { padding: 0.25rem; }
+
+      /* Indicadores em duas colunas */
+      #kpi-grid { gap: 0.75rem; }
+      #kpi-grid > div { padding: 0.75rem; box-shadow: 4px 4px 0px 0px #14100E; }
+      #kpi-grid > div > .flex.items-center.justify-between > span:last-child { display: none; }
+      #kpi-grid .font-display.text-4xl { font-size: 2rem; line-height: 1.1; }
+      #kpi-grid .font-mono.text-xs.uppercase { font-size: 0.68rem; }
+
+      /* Cabeçalhos com selo e data quebram linha */
+      .flex.items-center.justify-between:has(> h3) { flex-wrap: wrap; gap: 0.4rem; }
+      #chk-hide-bots { width: 24px; height: 24px; }
+
+      /* Tabelas de antes e depois cabem na tela */
+      #sec-01 table th, #sec-01 table td { padding: 0.35rem 0.25rem !important; font-size: 0.64rem; }
+
+      /* Checklist vira lista de cartões */
+      #sec-06 .overflow-x-auto { overflow: visible; }
+      #sec-06 table thead { display: none; }
+      #sec-06 table, #checklist-tbody, #checklist-tbody tr { display: block; width: 100%; }
+      #checklist-tbody tr { padding: 0.9rem 0.85rem; }
+      #checklist-tbody td { display: block; border: 0 !important; padding: 0 !important; }
+      #checklist-tbody td:nth-child(1), #checklist-tbody td:nth-child(2) { display: inline; }
+      #checklist-tbody td:nth-child(1) { margin-right: 0.4rem; }
+      #checklist-tbody td:nth-child(3) { margin: 0.55rem 0 0.6rem; }
+      #checklist-tbody td:nth-child(4)::before,
+      #checklist-tbody td:nth-child(5)::before {
+        display: block;
+        font-family: 'Space Mono', monospace;
+        font-size: 0.68rem;
+        font-weight: 700;
+        text-transform: uppercase;
+        color: #57160E;
+        margin-bottom: 0.15rem;
+      }
+      #checklist-tbody td:nth-child(4)::before { content: "Situação na base atual"; }
+      #checklist-tbody td:nth-child(5) { margin-top: 0.6rem; }
+      #checklist-tbody td:nth-child(5)::before { content: "Como conseguir"; }
+
+      /* Avisos flutuantes ocupam a largura */
+      #toast-container {
+        left: calc(0.75rem + env(safe-area-inset-left)) !important;
+        right: calc(0.75rem + env(safe-area-inset-right)) !important;
+        max-width: none !important;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .brutal-btn, .brutal-btn:hover, .brutal-btn:active { transition: none; }
+      html { scroll-behavior: auto; }
+    }
+  </style>
+</head>
+<body class="antialiased selection:bg-dourado selection:text-preto">
+
+  <!-- Toast / Message Box (substitui alert) -->
+  <div id="toast-container" class="fixed bottom-5 right-5 z-50 flex flex-col gap-3 max-w-md pointer-events-none"></div>
+
+  <!-- 1. BARRA SUPERIOR FIXA INSTITUCIONAL -->
+  <header class="sticky top-0 z-40 bg-preto text-creme border-b-4 border-dourado">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-3">
+      <div class="flex items-center gap-3 min-w-0">
+        <span class="inline-flex items-center px-2.5 py-1 bg-dourado text-preto font-mono font-bold text-xs sm:text-sm uppercase tracking-wider border-2 border-creme shrink-0">
+          ESPOCC · GT Dados
+        </span>
+        <span class="font-display text-sm sm:text-base tracking-tight truncate text-creme">
+          Campanha Voz Sem Alvo
+        </span>
+      </div>
+
+      <nav class="hidden md:flex items-center gap-4 font-mono text-xs">
+        <a href="#sec-01" class="hover:text-dourado transition-colors">01.TEMPO</a>
+        <a href="#sec-02" class="hover:text-dourado transition-colors">02.TERRITÓRIO</a>
+        <a href="#sec-03" class="hover:text-dourado transition-colors">03.CANAIS</a>
+        <a href="#sec-04" class="hover:text-dourado transition-colors">04.ENGAJAMENTO</a>
+        <a href="#sec-05" class="hover:text-dourado transition-colors">05.PERFIL</a>
+        <a href="#sec-06" class="hover:text-dourado transition-colors">06.CHECKLIST</a>
+      </nav>
+
+      <a href="https://espocc.org.br/vozsemalvo" target="_blank" rel="noopener noreferrer"
+         class="inline-flex items-center gap-2 px-3 py-1.5 bg-terracota hover:bg-dourado hover:text-preto text-creme font-mono font-bold text-xs sm:text-sm border-2 border-creme transition-colors shrink-0">
+        <span class="hidden sm:inline">espocc.org.br/vozsemalvo</span><span class="sm:hidden">Site</span>
+        <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+          <path stroke-linecap="square" stroke-linejoin="miter" d="M7 17L17 7M17 7H8M17 7V16" />
+        </svg>
+      </a>
+    </div>
+    <nav class="nav-celular md:hidden overflow-x-auto border-t-2 border-dourado/30" aria-label="Seções do painel">
+      <div class="flex gap-1 px-3 py-1 font-mono text-xs font-bold whitespace-nowrap w-max">
+        <a href="#sec-01" class="px-3 active:text-dourado">01.TEMPO</a>
+        <a href="#sec-02" class="px-3 active:text-dourado">02.TERRITÓRIO</a>
+        <a href="#sec-03" class="px-3 active:text-dourado">03.CANAIS</a>
+        <a href="#sec-04" class="px-3 active:text-dourado">04.ENGAJAMENTO</a>
+        <a href="#sec-05" class="px-3 active:text-dourado">05.PERFIL</a>
+        <a href="#sec-06" class="px-3 active:text-dourado">06.CHECKLIST</a>
+      </div>
+    </nav>
+  </header>
+
+  <!-- 2. HERO BORDÔ PROFUNDO -->
+  <section class="relative bg-bordo text-creme border-b-4 border-preto overflow-hidden">
+    <!-- Faixa diagonal dourada/terracota decorativa -->
+    <div class="hero-stripe h-5 w-full border-b-4 border-preto"></div>
+    <div class="hidden lg:block absolute -right-24 top-12 w-96 h-14 hero-stripe rotate-45 border-y-4 border-preto opacity-95 pointer-events-none"></div>
+
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 sm:py-12 relative z-10">
+      <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-8">
+        <div class="max-w-3xl">
+          <div class="inline-flex items-center gap-2 px-3 py-1 bg-dourado text-preto font-mono font-bold text-xs uppercase tracking-widest border-2 border-preto shadow-brutal-sm mb-4">
+            <span class="w-2.5 h-2.5 bg-terracota border border-preto inline-block"></span>
+            Monitoramento &amp; Inteligência Territorial
+          </div>
+          <h1 class="font-display text-3xl sm:text-4xl lg:text-5xl leading-tight tracking-tight text-creme drop-shadow-[3px_3px_0px_#14100E]">
+            Voz Sem Alvo — Reinventando a Política <span class="text-dourado">· Painel de Acessos</span>
+          </h1>
+          <p class="mt-3 font-sans text-sm sm:text-base text-creme/90 max-w-2xl">
+            ESPOCC / Observatório de Favelas · Janela analítica:
+            <span id="periodo-badge" class="font-mono font-bold text-dourado bg-preto/60 px-2 py-0.5 border border-dourado/50">21/10/2026 a 17/11/2026</span>
+          </p>
+        </div>
+
+        <!-- Controles de Upload e Restauração de CSV -->
+        <div class="flex flex-wrap items-center gap-3 shrink-0">
+          <label for="csv-upload" class="brutal-btn cursor-pointer bg-dourado text-preto font-mono font-bold text-xs sm:text-sm px-4 py-3 inline-flex items-center gap-2">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+              <path stroke-linecap="square" d="M4 16v3h16v-3M12 4v11M7 9l5-5 5 5"/>
+            </svg>
+            <span>Carregar CSVs do GA4</span>
+            <input id="csv-upload" type="file" accept=".csv,text/csv" multiple class="hidden" />
+          </label>
+
+          <button id="btn-restore-base" type="button" class="brutal-btn bg-creme text-preto font-mono font-bold text-xs sm:text-sm px-4 py-3 inline-flex items-center gap-2">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+              <path stroke-linecap="square" d="M3 12a9 9 0 1 0 3-6.7L3 8m0-5v5h5"/>
+            </svg>
+            <span>Restaurar base atual</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- 5 KPIs PRINCIPAIS -->
+      <div id="kpi-grid" class="grid grid-cols-2 lg:grid-cols-5 gap-4">
+        <!-- KPI 1 -->
+        <div class="bg-creme text-preto border-3 border-preto p-4 shadow-brutal flex flex-col justify-between">
+          <div class="flex items-center justify-between gap-2">
+            <span class="font-mono text-xs font-bold uppercase text-bordo">Pessoas acessaram</span>
+            <span class="px-1.5 py-0.5 bg-dourado border border-preto font-mono text-[10px] font-bold">GA4</span>
+          </div>
+          <div class="my-2 flex items-baseline gap-2">
+            <span id="kpi-users" class="font-display text-4xl text-preto">62</span>
+            <span class="font-mono text-xs text-preto/70">usuários</span>
+          </div>
+          <div id="kpi-bots-note" class="mt-1 px-2 py-1 bg-terracota/15 border-2 border-terracota text-bordo font-mono text-[11px] font-bold">
+            ⚠ 6 robôs de preview (56 humanos)
+          </div>
+        </div>
+
+        <!-- KPI 2 -->
+        <div class="bg-creme text-preto border-3 border-preto p-4 shadow-brutal flex flex-col justify-between">
+          <div class="flex items-center justify-between gap-2">
+            <span class="font-mono text-xs font-bold uppercase text-bordo">Tempo médio</span>
+            <span class="px-1.5 py-0.5 bg-creme border border-preto font-mono text-[10px] font-bold">ENGAJ.</span>
+          </div>
+          <div class="my-2 flex items-baseline gap-2">
+            <span id="kpi-avg-time" class="font-display text-4xl text-preto">16 s</span>
+          </div>
+          <p class="font-sans text-xs text-preto/80">
+            Média na página inicial Framer (16,10 s)
+          </p>
+        </div>
+
+        <!-- KPI 3 -->
+        <div class="bg-creme text-preto border-3 border-preto p-4 shadow-brutal flex flex-col justify-between">
+          <div class="flex items-center justify-between gap-2">
+            <span class="font-mono text-xs font-bold uppercase text-bordo">Páginas / pessoa</span>
+            <span class="px-1.5 py-0.5 bg-creme border border-preto font-mono text-[10px] font-bold">VIEWS</span>
+          </div>
+          <div class="my-2 flex items-baseline gap-2">
+            <span id="kpi-views-per-user" class="font-display text-4xl text-preto">1,9</span>
+          </div>
+          <p id="kpi-views-sub" class="font-sans text-xs text-preto/80">
+            115 visualizações totais registradas
+          </p>
+        </div>
+
+        <!-- KPI 4 -->
+        <div class="bg-creme text-preto border-3 border-preto p-4 shadow-brutal flex flex-col justify-between">
+          <div class="flex items-center justify-between gap-2">
+            <span class="font-mono text-xs font-bold uppercase text-bordo">Interações / pessoa</span>
+            <span class="px-1.5 py-0.5 bg-creme border border-preto font-mono text-[10px] font-bold">EVENTOS</span>
+          </div>
+          <div class="my-2 flex items-baseline gap-2">
+            <span id="kpi-events-per-user" class="font-display text-4xl text-preto">6,9</span>
+          </div>
+          <p id="kpi-events-sub" class="font-sans text-xs text-preto/80">
+            425 eventos (scroll, cliques, page_view)
+          </p>
+        </div>
+
+        <!-- KPI 5 -->
+        <div class="col-span-2 lg:col-span-1 bg-creme text-preto border-3 border-preto p-4 shadow-brutal flex flex-col justify-between">
+          <div class="flex items-center justify-between gap-2">
+            <span class="font-mono text-xs font-bold uppercase text-bordo">Taxa de rejeição</span>
+            <span class="px-1.5 py-0.5 bg-terracota text-creme border border-preto font-mono text-[10px] font-bold">BOUNCE</span>
+          </div>
+          <div class="my-2 flex items-baseline gap-2">
+            <span id="kpi-bounce" class="font-display text-4xl text-terracota">70%</span>
+          </div>
+          <p class="font-sans text-xs text-preto/80">
+            Saída sem 2ª página no domínio Framer
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- MAIN CONTAINER -->
+  <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 space-y-10">
+
+    <!-- 3. CARD ESCURO DE LEITURA RÁPIDA DOS DADOS -->
+    <section aria-labelledby="quick-read-title" class="bg-preto text-creme border-4 border-preto shadow-brutal-terra p-6 sm:p-8">
+      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-4 mb-6 border-b-2 border-dourado/40">
+        <div class="flex items-center gap-3">
+          <span class="px-2.5 py-1 bg-terracota text-creme font-mono font-bold text-xs uppercase border-2 border-creme">
+            Síntese Executiva
+          </span>
+          <h2 id="quick-read-title" class="font-display text-xl sm:text-2xl text-dourado">
+            Leitura Rápida dos Dados
+          </h2>
+        </div>
+        <span class="font-mono text-xs text-creme/70">Recalculado automaticamente com a base ativa</span>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-5">
+        <!-- Insight 1: Território RJ -->
+        <div class="bg-bordo/60 border-2 border-dourado p-4 flex flex-col justify-between">
+          <div>
+            <div class="font-mono text-xs font-bold text-dourado uppercase tracking-wider mb-2">
+              01 · Território RJ
+            </div>
+            <p id="insight-territory" class="font-sans text-sm leading-relaxed text-creme">
+              <strong>72%</strong> do público humano está no estado do Rio de Janeiro (<strong>57%</strong> concentrado na capital, 30 pessoas), com presença na Baixada (Belford Roxo, Nova Iguaçu) e Leste Fluminense (Niterói, Maricá).
+            </p>
+          </div>
+          <div class="mt-3 pt-2 border-t border-creme/15 font-mono text-[11px] text-dourado">
+            Base humana validada: 56 usuários
+          </div>
+        </div>
+
+        <!-- Insight 2: Ritmo & Retenção -->
+        <div class="bg-bordo/60 border-2 border-dourado p-4 flex flex-col justify-between">
+          <div>
+            <div class="font-mono text-xs font-bold text-dourado uppercase tracking-wider mb-2">
+              02 · Ritmo &amp; Retenção
+            </div>
+            <p id="insight-rhythm" class="font-sans text-sm leading-relaxed text-creme">
+              Acessos começaram efetivamente em <strong>04/11</strong>, atingindo pico em <strong>14/11</strong> com <strong>13 pessoas</strong> (10 novas + 3 retornos). No total, houve <strong>16 retornos</strong> em dias seguintes.
+            </p>
+          </div>
+          <div class="mt-3 pt-2 border-t border-creme/15 font-mono text-[11px] text-dourado">
+            Dias 0000–0013 zerados (pré-lançamento)
+          </div>
+        </div>
+
+        <!-- Insight 3: Aquisição & Dark Social -->
+        <div class="bg-bordo/60 border-2 border-dourado p-4 flex flex-col justify-between">
+          <div>
+            <div class="font-mono text-xs font-bold text-dourado uppercase tracking-wider mb-2">
+              03 · Aquisição &amp; Dark Social
+            </div>
+            <p id="insight-acquisition" class="font-sans text-sm leading-relaxed text-creme">
+              <strong>71%</strong> (44 de 62) chegaram por link direto — típico de compartilhamento em <strong>WhatsApp</strong>, grupos e QR Codes sem UTM. Instagram e Facebook somam <strong>23%</strong> (14 pessoas).
+            </p>
+          </div>
+          <div class="mt-3 pt-2 border-t border-creme/15 font-mono text-[11px] text-dourado">
+            Tráfego orgânico Google: 3 novos / 7 sessões
+          </div>
+        </div>
+
+        <!-- Insight 4: Qualidade & Game -->
+        <div class="bg-bordo/60 border-2 border-dourado p-4 flex flex-col justify-between">
+          <div>
+            <div class="font-mono text-xs font-bold text-dourado uppercase tracking-wider mb-2">
+              04 · Qualidade &amp; Game
+            </div>
+            <p id="insight-quality" class="font-sans text-sm leading-relaxed text-creme">
+              Identificados <strong>6 acessos de datacenters</strong> (Ashburn, Prineville, Lulea, Forest City — crawlers de preview da Meta/Google). Apenas a landing <strong>"Espocc"</strong> possui tag; o game no Netlify está sem GA4.
+            </p>
+          </div>
+          <div class="mt-3 pt-2 border-t border-creme/15 font-mono text-[11px] text-dourado">
+            Ponto cego crítico após clique para jogar
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. SEÇÃO 01 — QUANDO AS PESSOAS CHEGARAM -->
+    <section id="sec-01" class="brutal-card-white p-6 sm:p-8 scroll-mt-20">
+      <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-4 pb-5 mb-6 border-b-3 border-preto">
+        <div>
+          <span class="inline-block px-2.5 py-0.5 bg-bordo text-creme font-mono font-bold text-xs uppercase mb-2">
+            Seção 01 · Evolução Temporal
+          </span>
+          <h2 class="font-display text-2xl sm:text-3xl text-preto">
+            Quando as pessoas chegaram
+          </h2>
+          <p class="font-sans text-sm text-preto/80 mt-1">
+            Série diária de novos visitantes e retornos (21/10/2026 a 17/11/2026) com marcos de divulgação e análise Antes vs Depois.
+          </p>
+        </div>
+
+        <!-- Toggle Por dia vs Acumulado -->
+        <div class="flex items-center gap-2 self-start lg:self-auto">
+          <button id="btn-daily-mode" type="button" class="brutal-btn brutal-btn-active bg-creme text-preto font-mono font-bold text-xs px-3.5 py-2">
+            Por dia (empilhado)
+          </button>
+          <button id="btn-cumul-mode" type="button" class="brutal-btn bg-creme text-preto font-mono font-bold text-xs px-3.5 py-2">
+            Acumulado (degraus)
+          </button>
+        </div>
+      </div>
+
+      <!-- Seletores de Marco Temporal -->
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-4 mb-6 bg-creme border-2 border-preto p-4">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+          <label for="select-marco-divulgacao" class="font-mono text-xs font-bold uppercase flex items-center gap-2">
+            <span class="w-3 h-3 bg-terracota border border-preto inline-block"></span>
+            Marco 1 · Início da divulgação:
+          </label>
+          <select id="select-marco-divulgacao" class="bg-white border-2 border-preto font-mono text-xs font-bold px-3 py-2 focus:outline-none focus:bg-dourado/30"></select>
+        </div>
+
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+          <label for="select-marco-cripto" class="font-mono text-xs font-bold uppercase flex items-center gap-2">
+            <span class="w-3 h-3 bg-bordo border border-preto inline-block"></span>
+            Marco 2 · Marco cripto / ativação:
+          </label>
+          <select id="select-marco-cripto" class="bg-white border-2 border-preto font-mono text-xs font-bold px-3 py-2 focus:outline-none focus:bg-dourado/30"></select>
+        </div>
+      </div>
+
+      <!-- Gráfico Diário Principal -->
+      <div class="border-2 border-preto bg-white p-2 mb-6">
+        <div id="chart-daily" class="w-full h-[360px] sm:h-[400px]"></div>
+      </div>
+
+      <!-- Tabelas Comparativas Antes vs Depois dos Marcos -->
+      <div class="grid grid-cols-1 lg:grid-cols-2 gap-6 mb-8">
+        <!-- Comparativo Marco 1 -->
+        <div class="border-2 border-preto bg-creme p-4">
+          <div class="flex items-center justify-between mb-3">
+            <h3 class="font-display text-base text-preto flex items-center gap-2">
+              <span class="px-2 py-0.5 bg-terracota text-creme font-mono text-xs">MARCO 1</span>
+              <span>Antes vs Depois · Início da divulgação</span>
+            </h3>
+            <span id="label-marco-1" class="font-mono text-xs font-bold text-bordo">04/11/2026</span>
+          </div>
+          <div class="overflow-x-auto">
+            <table class="w-full text-left border-collapse font-mono text-xs">
+              <thead>
+                <tr class="bg-preto text-creme">
+                  <th class="p-2 border border-preto">Período</th>
+                  <th class="p-2 border border-preto text-right">Dias</th>
+                  <th class="p-2 border border-preto text-right">Novas</th>
+                  <th class="p-2 border border-preto text-right">Média/dia</th>
+                  <th class="p-2 border border-preto text-right">Voltaram</th>
+                </tr>
+              </thead>
+              <tbody id="tbody-marco-1" class="bg-white"></tbody>
+            </table>
+          </div>
+        </div>
+
+        <!-- Comparativo Marco 2 -->
+        <div class="border-2 border-preto bg-creme p-4">
+          <div class="flex items-center justify-between mb-3">
+            <h3 class="font-display text-base text-preto flex items-center gap-2">
+              <span class="px-2 py-0.5 bg-bordo text-dourado font-mono text-xs">MARCO 2</span>
+              <span>Antes vs Depois · Marco cripto</span>
+            </h3>
+            <span id="label-marco-2" class="font-mono text-xs font-bold text-bordo">13/11/2026</span>
+          </div>
+          <div class="overflow-x-auto">
+            <table class="w-full text-left border-collapse font-mono text-xs">
+              <thead>
+                <tr class="bg-preto text-creme">
+                  <th class="p-2 border border-preto">Período</th>
+                  <th class="p-2 border border-preto text-right">Dias</th>
+                  <th class="p-2 border border-preto text-right">Novas</th>
+                  <th class="p-2 border border-preto text-right">Média/dia</th>
+                  <th class="p-2 border border-preto text-right">Voltaram</th>
+                </tr>
+              </thead>
+              <tbody id="tbody-marco-2" class="bg-white"></tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+
+      <!-- Gráfico de Horário dos Acessos -->
+      <div class="border-2 border-preto bg-creme p-4">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-3">
+          <div>
+            <h3 class="font-display text-lg text-preto">Horário dos acessos (00h às 23h)</h3>
+            <p id="hourly-caption" class="font-sans text-xs text-preto/75">
+              A exportação padrão de Visão Geral do GA4 não inclui quebra horária; faça upload do relatório "Hora" para preencher automaticamente.
+            </p>
+          </div>
+          <span id="hourly-badge" class="px-2.5 py-1 bg-dourado border-2 border-preto font-mono text-[11px] font-bold self-start">
+            Aguardando CSV horário
+          </span>
+        </div>
+        <div class="bg-white border-2 border-preto p-2">
+          <div id="chart-hourly" class="w-full h-[250px]"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. SEÇÃO 02 — DE ONDE ACESSAM -->
+    <section id="sec-02" class="brutal-card-white p-6 sm:p-8 scroll-mt-20">
+      <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-4 pb-5 mb-6 border-b-3 border-preto">
+        <div>
+          <span class="inline-block px-2.5 py-0.5 bg-terracota text-creme font-mono font-bold text-xs uppercase mb-2">
+            Seção 02 · Geografia &amp; Alcance Territorial
+          </span>
+          <h2 class="font-display text-2xl sm:text-3xl text-preto">
+            De onde acessam
+          </h2>
+          <p class="font-sans text-sm text-preto/80 mt-1">
+            Distribuição territorial por região fluminense/nacional e separação de tráfego automatizado de servidores.
+          </p>
+        </div>
+
+        <div class="flex flex-wrap items-center gap-3">
+          <!-- Toggle Por região vs Por cidade -->
+          <div class="flex items-center gap-2">
+            <button id="btn-geo-region" type="button" class="brutal-btn brutal-btn-active bg-creme text-preto font-mono font-bold text-xs px-3.5 py-2">
+              Por região
+            </button>
+            <button id="btn-geo-city" type="button" class="brutal-btn bg-creme text-preto font-mono font-bold text-xs px-3.5 py-2">
+              Por cidade
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Filtro Checkbox + Aviso sobre Datacenters -->
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-4 mb-6">
+        <div class="lg:col-span-5 bg-dourado/35 border-2 border-preto p-4 flex items-center">
+          <label class="inline-flex items-start gap-3 cursor-pointer select-none">
+            <input id="chk-hide-bots" type="checkbox" checked class="mt-1 w-5 h-5 accent-bordo border-2 border-preto cursor-pointer" />
+            <div>
+              <span class="font-mono font-bold text-xs sm:text-sm text-preto block">
+                Esconder prováveis robôs (datacenters)
+              </span>
+              <span class="font-sans text-xs text-preto/80">
+                Filtra 6 usuários originados em servidores de nuvem sem população local de campanha.
+              </span>
+            </div>
+          </label>
+        </div>
+
+        <div class="lg:col-span-7 bg-bordo text-creme border-2 border-preto p-4 flex items-start gap-3">
+          <span class="px-2 py-0.5 bg-dourado text-preto font-mono font-bold text-xs shrink-0 mt-0.5">NOTA TÉCNICA</span>
+          <p class="font-sans text-xs sm:text-sm leading-relaxed">
+            <strong>Por que existem acessos nos EUA e Suécia?</strong> Cidades como <strong>Ashburn</strong> (AWS/Meta), <strong>Prineville</strong> (Meta), <strong>Forest City</strong> (Meta) e <strong>Luleå</strong> (Suécia, datacenter Meta) correspondem a robôs que geram a miniatura (link preview) quando alguém cola o link da campanha no WhatsApp, Instagram ou Facebook.
+          </p>
+        </div>
+      </div>
+
+      <!-- Gráfico Principal de Território -->
+      <div class="border-2 border-preto bg-white p-2 mb-6">
+        <div id="chart-geo-main" class="w-full h-[380px]"></div>
+      </div>
+
+      <!-- Gráficos de Estados e Países -->
+      <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+        <div class="border-2 border-preto bg-creme p-4">
+          <h3 class="font-display text-lg text-preto mb-1">Distribuição por Estados (UF)</h3>
+          <p class="font-sans text-xs text-preto/75 mb-3">Consolidado a partir das cidades identificadas no GA4</p>
+          <div class="bg-white border-2 border-preto p-2">
+            <div id="chart-states" class="w-full h-[290px]"></div>
+          </div>
+        </div>
+
+        <div class="border-2 border-preto bg-creme p-4">
+          <h3 class="font-display text-lg text-preto mb-1">Distribuição por Países</h3>
+          <p class="font-sans text-xs text-preto/75 mb-3">Brasil (público real) vs EUA e Suécia (servidores de preview)</p>
+          <div class="bg-white border-2 border-preto p-2">
+            <div id="chart-countries" class="w-full h-[290px]"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 6. SEÇÃO 03 — POR ONDE CHEGARAM -->
+    <section id="sec-03" class="brutal-card-white p-6 sm:p-8 scroll-mt-20">
+      <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-4 pb-5 mb-6 border-b-3 border-preto">
+        <div>
+          <span class="inline-block px-2.5 py-0.5 bg-bordo text-creme font-mono font-bold text-xs uppercase mb-2">
+            Seção 03 · Origem &amp; Canais de Aquisição
+          </span>
+          <h2 class="font-display text-2xl sm:text-3xl text-preto">
+            Por onde chegaram
+          </h2>
+          <p class="font-sans text-sm text-preto/80 mt-1">
+            Agrupamento inteligente das origens/mídias brutas do GA4 em canais legíveis para a comunicação.
+          </p>
+        </div>
+
+        <!-- Alternância Primeira visita vs Todas as sessões -->
+        <div class="flex items-center gap-2 self-start lg:self-auto">
+          <button id="btn-acq-first" type="button" class="brutal-btn brutal-btn-active bg-creme text-preto font-mono font-bold text-xs px-3.5 py-2">
+            Primeira visita (62 pessoas)
+          </button>
+          <button id="btn-acq-sessions" type="button" class="brutal-btn bg-creme text-preto font-mono font-bold text-xs px-3.5 py-2">
+            Todas as sessões (90 sessões)
+          </button>
+        </div>
+      </div>
+
+      <!-- Aviso Dark Social e UTM -->
+      <div class="bg-dourado/30 border-2 border-preto p-4 mb-6 flex flex-col sm:flex-row items-start gap-3">
+        <span class="px-2.5 py-1 bg-preto text-dourado font-mono font-bold text-xs uppercase shrink-0">
+          DARK SOCIAL &amp; UTM
+        </span>
+        <p class="font-sans text-xs sm:text-sm text-preto leading-relaxed">
+          Quando alguém envia o link pelo <strong>WhatsApp</strong>, Telegram, DM do Instagram ou QR Code impresso sem parâmetros na URL, o navegador não envia cabeçalho de referência e o GA4 classifica como <code class="bg-white px-1.5 py-0.5 border border-preto font-mono text-xs">(direct) / (none)</code>. Para separar WhatsApp, bio do Instagram e materiais de rua nos próximos relatórios, use links parametrizados como <code class="bg-white px-1.5 py-0.5 border border-preto font-mono text-xs">?utm_source=whatsapp&amp;utm_medium=social&amp;utm_campaign=vozsemalvo</code>.
+        </p>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+        <!-- Gráfico de Canais Agrupados -->
+        <div class="lg:col-span-7 border-2 border-preto bg-creme p-4">
+          <div class="flex items-center justify-between mb-2">
+            <h3 id="acq-chart-title" class="font-display text-lg text-preto">Canais agrupados — Primeira visita</h3>
+            <span id="acq-total-badge" class="font-mono text-xs font-bold bg-white border border-preto px-2 py-0.5">Total: 62</span>
+          </div>
+          <div class="bg-white border-2 border-preto p-2">
+            <div id="chart-acquisition" class="w-full h-[330px]"></div>
+          </div>
+        </div>
+
+        <!-- Gráfico de Dispositivos -->
+        <div class="lg:col-span-5 border-2 border-preto bg-creme p-4 flex flex-col justify-between">
+          <div>
+            <div class="flex items-center justify-between mb-2">
+              <h3 class="font-display text-lg text-preto">Dispositivos (Mobile vs Desktop)</h3>
+              <span id="device-badge" class="font-mono text-[11px] font-bold bg-dourado border border-preto px-2 py-0.5">
+                Aguardando CSV
+              </span>
+            </div>
+            <p id="device-caption" class="font-sans text-xs text-preto/75 mb-3">
+              Relatório "Categoria do dispositivo" não está nesta exportação resumida; suba o CSV de Tecnologia/Dispositivos para visualizar.
+            </p>
+          </div>
+          <div class="bg-white border-2 border-preto p-2">
+            <div id="chart-devices" class="w-full h-[270px]"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 7. SEÇÃO 04 — QUANTO TEMPO FICARAM -->
+    <section id="sec-04" class="brutal-card-white p-6 sm:p-8 scroll-mt-20">
+      <div class="pb-5 mb-6 border-b-3 border-preto">
+        <span class="inline-block px-2.5 py-0.5 bg-terracota text-creme font-mono font-bold text-xs uppercase mb-2">
+          Seção 04 · Engajamento &amp; Arquitetura de Rastreamento
+        </span>
+        <h2 class="font-display text-2xl sm:text-3xl text-preto">
+          Quanto tempo ficaram
+        </h2>
+        <p class="font-sans text-sm text-preto/80 mt-1">
+          Métricas de interação na página inicial e diagnóstico técnico da transição entre o site institucional (Framer) e o game (Netlify).
+        </p>
+      </div>
+
+      <!-- 3 KPIs Claros -->
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-5 mb-6">
+        <div class="bg-creme border-3 border-preto p-5 shadow-brutal-sm">
+          <span class="font-mono text-xs font-bold uppercase text-bordo">Tempo médio ativo</span>
+          <div id="sec4-kpi-time" class="font-display text-4xl sm:text-5xl text-preto my-2">16 s</div>
+          <p class="font-sans text-xs text-preto/80">
+            Tempo médio em que a aba esteve em primeiro plano na página <strong>"Espocc"</strong> (16,10 segundos).
+          </p>
+        </div>
+
+        <div class="bg-creme border-3 border-preto p-5 shadow-brutal-sm">
+          <span class="font-mono text-xs font-bold uppercase text-bordo">Total de interações</span>
+          <div id="sec4-kpi-events" class="font-display text-4xl sm:text-5xl text-preto my-2">425</div>
+          <p class="font-sans text-xs text-preto/80">
+            Eventos automáticos disparados (visualizações, rolagens de página e cliques de saída).
+          </p>
+        </div>
+
+        <div class="bg-creme border-3 border-preto p-5 shadow-brutal-sm">
+          <span class="font-mono text-xs font-bold uppercase text-bordo">Visualizações de tela</span>
+          <div id="sec4-kpi-views" class="font-display text-4xl sm:text-5xl text-preto my-2">115</div>
+          <p class="font-sans text-xs text-preto/80">
+            Total de carregamentos da única página monitorada atualmente (<code class="font-mono">Espocc</code>).
+          </p>
+        </div>
+      </div>
+
+      <!-- Diagnóstico Ponto Cego Netlify vs Framer -->
+      <div class="bg-bordo text-creme border-3 border-preto p-6 shadow-brutal">
+        <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 pb-4 mb-4 border-b-2 border-dourado/40">
+          <div class="flex items-center gap-3">
+            <span class="px-3 py-1 bg-terracota text-creme font-mono font-bold text-xs uppercase border-2 border-creme">
+              DIAGNÓSTICO CRÍTICO
+            </span>
+            <h3 class="font-display text-xl text-dourado">
+              Ponto cego de medição: Landing Page (Framer) → Game (Netlify)
+            </h3>
+          </div>
+          <span class="font-mono text-xs text-dourado">100% do tráfego medido está em 1 página</span>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-3 gap-4 items-center">
+          <div class="bg-preto/60 border-2 border-dourado p-4">
+            <div class="font-mono text-xs font-bold text-dourado mb-1">1. PORTA DE ENTRADA (FRAMER)</div>
+            <div class="font-display text-lg text-creme mb-1">espocc.org.br/vozsemalvo</div>
+            <p class="font-sans text-xs text-creme/85">
+              Possui tag do GA4 ativa. Registra os 62 usuários e 16 s médios — tempo compatível com ler a chamada e clicar no botão <strong>"Jogar"</strong>.
+            </p>
+          </div>
+
+          <div class="bg-terracota/25 border-2 border-terracota p-4">
+            <div class="font-mono text-xs font-bold text-dourado mb-1">2. RUPTURA DE DOMÍNIO</div>
+            <div class="font-display text-lg text-creme mb-1">Redirecionamento externo</div>
+            <p class="font-sans text-xs text-creme/85">
+              Quando o usuário clica para iniciar o jogo, ele sai do Framer para a hospedagem no <strong>Netlify</strong>. Para o GA4, a sessão termina ali (gerando 70% de rejeição aparente).
+            </p>
+          </div>
+
+          <div class="bg-preto/60 border-2 border-creme/40 p-4">
+            <div class="font-mono text-xs font-bold text-terracota mb-1">3. PONTO CEGO (NETLIFY)</div>
+            <div class="font-display text-lg text-creme mb-1">Ambiente do Game sem Tag</div>
+            <p class="font-sans text-xs text-creme/85">
+              Todo o tempo real jogando, escolhas de narrativa e conclusões acontecem no Netlify sem envio de eventos ao GA4. <strong>Solução:</strong> instalar o mesmo ID <code class="text-dourado">G-XXXX</code> no HTML do game e ativar medição entre domínios.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 8. SEÇÃO 05 — QUEM ACESSOU -->
+    <section id="sec-05" class="brutal-card-white p-6 sm:p-8 scroll-mt-20">
+      <div class="pb-5 mb-6 border-b-3 border-preto">
+        <span class="inline-block px-2.5 py-0.5 bg-bordo text-creme font-mono font-bold text-xs uppercase mb-2">
+          Seção 05 · Retenção &amp; Perfil Demográfico
+        </span>
+        <h2 class="font-display text-2xl sm:text-3xl text-preto">
+          Quem acessou
+        </h2>
+        <p class="font-sans text-sm text-preto/80 mt-1">
+          Comparativo entre primeiras visitas e retornos em dias posteriores, além dos recortes demográficos (Faixa Etária e Gênero).
+        </p>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+        <!-- Gráfico Primeira visita vs Voltaram outro dia -->
+        <div class="border-2 border-preto bg-creme p-4 flex flex-col justify-between">
+          <div>
+            <div class="flex items-center justify-between mb-1">
+              <h3 class="font-display text-lg text-preto">Primeira visita vs Retorno</h3>
+              <span class="px-2 py-0.5 bg-dourado border border-preto font-mono text-[11px] font-bold">DISPONÍVEL</span>
+            </div>
+            <p class="font-sans text-xs text-preto/75 mb-3">
+              62 pessoas fizeram a primeira visita; 16 retornos foram registrados ao longo do período.
+            </p>
+          </div>
+          <div class="bg-white border-2 border-preto p-2">
+            <div id="chart-retention" class="w-full h-[270px]"></div>
+          </div>
+        </div>
+
+        <!-- Gráfico Faixa Etária -->
+        <div class="border-2 border-preto bg-creme p-4 flex flex-col justify-between">
+          <div>
+            <div class="flex items-center justify-between mb-1">
+              <h3 class="font-display text-lg text-preto">Faixa Etária</h3>
+              <span id="age-badge" class="px-2 py-0.5 bg-terracota text-creme border border-preto font-mono text-[11px] font-bold">GOOGLE SIGNALS</span>
+            </div>
+            <p id="age-caption" class="font-sans text-xs text-preto/75 mb-3">
+              Requer ativação do Google Signals no GA4 e volume mínimo para evitar limite de privacidade (thresholding).
+            </p>
+          </div>
+          <div class="bg-white border-2 border-preto p-2">
+            <div id="chart-age" class="w-full h-[270px]"></div>
+          </div>
+        </div>
+
+        <!-- Gráfico Gênero -->
+        <div class="border-2 border-preto bg-creme p-4 flex flex-col justify-between">
+          <div>
+            <div class="flex items-center justify-between mb-1">
+              <h3 class="font-display text-lg text-preto">Gênero</h3>
+              <span id="gender-badge" class="px-2 py-0.5 bg-terracota text-creme border border-preto font-mono text-[11px] font-bold">GOOGLE SIGNALS</span>
+            </div>
+            <p id="gender-caption" class="font-sans text-xs text-preto/75 mb-3">
+              Não exportado na base atual; habilite coleta de dados demográficos no GA4 ou colete no início do game.
+            </p>
+          </div>
+          <div class="bg-white border-2 border-preto p-2">
+            <div id="chart-gender" class="w-full h-[270px]"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 9. SEÇÃO 06 — O QUE AINDA FALTA MEDIR (13 DIMENSÕES) -->
+    <section id="sec-06" class="brutal-card-white p-6 sm:p-8 scroll-mt-20">
+      <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-4 pb-5 mb-6 border-b-3 border-preto">
+        <div>
+          <span class="inline-block px-2.5 py-0.5 bg-preto text-dourado font-mono font-bold text-xs uppercase mb-2">
+            Seção 06 · Plano de Instrumentação GT Dados
+          </span>
+          <h2 class="font-display text-2xl sm:text-3xl text-preto">
+            O que ainda falta medir (13 Dimensões ESPOCC)
+          </h2>
+          <p class="font-sans text-sm text-preto/80 mt-1">
+            Checklist completo das 13 dimensões planejadas pela equipe, status atual na base e roteiro prático de implementação.
+          </p>
+        </div>
+
+        <!-- Filtro de Status -->
+        <div class="flex flex-wrap items-center gap-2">
+          <button type="button" data-filter="all" class="checklist-filter brutal-btn brutal-btn-active bg-creme text-preto font-mono font-bold text-xs px-3 py-2">
+            Todas (13)
+          </button>
+          <button type="button" data-filter="Disponível" class="checklist-filter brutal-btn bg-creme text-preto font-mono font-bold text-xs px-3 py-2">
+            Disponível (6)
+          </button>
+          <button type="button" data-filter="Falta" class="checklist-filter brutal-btn bg-creme text-preto font-mono font-bold text-xs px-3 py-2">
+            Falta (7)
+          </button>
+        </div>
+      </div>
+
+      <div class="overflow-x-auto border-3 border-preto">
+        <table class="w-full text-left border-collapse">
+          <thead>
+            <tr class="bg-preto text-creme font-mono text-xs uppercase">
+              <th class="p-3.5 border-r border-creme/20 w-12">#</th>
+              <th class="p-3.5 border-r border-creme/20 min-w-[200px]">Dimensão Planejada</th>
+              <th class="p-3.5 border-r border-creme/20 w-36">Status</th>
+              <th class="p-3.5 border-r border-creme/20 min-w-[220px]">Situação na Base Atual</th>
+              <th class="p-3.5 min-w-[300px]">Como conseguir (GA4 / Site / Game)</th>
+            </tr>
+          </thead>
+          <tbody id="checklist-tbody" class="divide-y-2 divide-preto font-sans text-sm bg-white"></tbody>
+        </table>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- FOOTER INSTITUCIONAL -->
+  <footer class="bg-preto text-creme border-t-4 border-dourado mt-12">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
+      <div>
+        <div class="font-display text-lg text-dourado">ESPOCC · Observatório de Favelas</div>
+        <p class="font-mono text-xs text-creme/80 mt-1">
+          Campanha Voz Sem Alvo — Reinventando a Política · Painel de Inteligência de Dados
+        </p>
+      </div>
+      <div class="font-mono text-xs text-creme/70">
+        Fonte: Google Analytics 4 (Propriedade: ESPOCC TECH) · Processamento local no navegador
+      </div>
+    </div>
+  </footer>
+
+  <!-- CSV ORIGINAL EMBUTIDO -->
+  <script id="embedded-ga4-csv" type="text/plain">
+# ----------------------------------------
+# Comportamento do usuário
+# Conta: Voz Sem Alvo
+# Propriedade: ESPOCC TECH
+# ----------------------------------------
+#  
+# Data de início: 20261021
+# Data de término: 20261117
+Usuários ativos,Novos usuários,Tempo médio de engajamento dos usuários ativos on-line,Contagem de eventos
+62,62,16.096774193548388,425
+
+#  
+# Data de início: 20261021
+# Data de término: 20261117
+Título da página e classe da tela,Visualizações,Usuários ativos,Contagem de eventos,Taxa de rejeição
+Espocc,115,62,425,0.7
+
+#  
+# Data de início: 20261021
+# Data de término: 20261117
+Primera origem / mídia do usuário,Usuários ativos
+(direct) / (none),44
+ig / social,5
+facebook.com / referral,4
+google / organic,3
+m.facebook.com / referral,2
+instagram.com / referral,1
+l.facebook.com / referral,1
+l.instagram.com / referral,1
+linktr.ee / referral,1
+
+#  
+# Data de início: 20261021
+# Data de término: 20261117
+Origem / mídia da sessão,Sessões
+(direct) / (none),68
+google / organic,7
+ig / social,5
+facebook.com / referral,4
+m.facebook.com / referral,2
+instagram.com / referral,1
+l.facebook.com / referral,1
+l.instagram.com / referral,1
+linktr.ee / referral,1
+
+#  
+# Data de início: 20261021
+# Data de término: 20261117
+Nº dia,new,returning
+0000,0,0
+0001,0,0
+0002,0,0
+0003,0,0
+0004,0,0
+0005,0,0
+0006,0,0
+0007,0,0
+0008,0,0
+0009,0,0
+0010,0,0
+0011,0,0
+0012,0,0
+0013,0,0
+0014,6,0
+0015,9,1
+0016,5,1
+0017,0,0
+0018,4,1
+0019,1,1
+0020,3,2
+0021,2,1
+0022,2,3
+0023,5,1
+0024,10,3
+0025,8,0
+0026,5,2
+0027,2,0
+
+# How does activity on your platforms compare?
+# Data de início: 20261021
+# Data de término: 20261117
+Plataforma,Eventos principais
+
+
+#  
+# Data de início: 20261021
+# Data de término: 20261117
+Cidade,Usuários ativos
+Rio de Janeiro,30
+Belford Roxo,2
+Goiania,2
+Lajeado,2
+Lulea,2
+Niteroi,2
+Nova Iguacu,2
+Prineville,2
+Sao Paulo,2
+Angra dos Reis,1
+Apucarana,1
+Ashburn,1
+Atlanta,1
+Bage,1
+Curitiba,1
+Forest City,1
+Marica,1
+Recife,1
+Sao Jose dos Campos,1
+Sete Lagoas,1
+Springfield,1
+Taboao da Serra,1
+
+#  
+# Data de início: 20261021
+# Data de término: 20261117
+Nome do público-alvo,Usuários ativos
+All Users,62
+  </script>
+
+  <script>
+    // =========================================================================
+    // CONFIGURAÇÃO DE CORES E ESTILOS PLOTLY
+    // =========================================================================
+    const PALETTE = {
+      bordo: '#57160E',
+      terracota: '#D94423',
+      dourado: '#F2BF5E',
+      creme: '#F2EBDC',
+      preto: '#14100E',
+      cinza: '#78716C',
+      verdeOliva: '#3F6212'
+    };
+
+    const PLOTLY_CONFIG = {
+      responsive: true,
+      displayModeBar: true,
+      modeBarButtonsToRemove: ['lasso2d', 'select2d', 'autoScale2d'],
+      displaylogo: false
+    };
+
+    const BASE_LAYOUT = {
+      font: { family: 'Archivo, sans-serif', color: PALETTE.preto, size: 12 },
+      paper_bgcolor: 'rgba(0,0,0,0)',
+      plot_bgcolor: '#FFFFFF',
+      margin: { t: 28, r: 20, b: 48, l: 52 },
+      hoverlabel: {
+        bgcolor: PALETTE.preto,
+        bordercolor: PALETTE.dourado,
+        font: { family: 'Space Mono, monospace', color: PALETTE.creme, size: 12 }
+      }
+    };
+
+    // =========================================================================
+    // DICIONÁRIO GEOGRÁFICO (CIDADES -> REGIÃO, ESTADO, PAÍS, ROBÔ)
+    // =========================================================================
+    const GEO_DICTIONARY = {
+      'rio de janeiro': { label: 'Rio de Janeiro', region: 'Rio de Janeiro (capital)', state: 'RJ', country: 'Brasil', isBot: false },
+      'belford roxo': { label: 'Belford Roxo', region: 'Região Metropolitana (RJ)', state: 'RJ', country: 'Brasil', isBot: false },
+      'niteroi': { label: 'Niterói', region: 'Região Metropolitana (RJ)', state: 'RJ', country: 'Brasil', isBot: false },
+      'nova iguacu': { label: 'Nova Iguaçu', region: 'Região Metropolitana (RJ)', state: 'RJ', country: 'Brasil', isBot: false },
+      'marica': { label: 'Maricá', region: 'Região Metropolitana (RJ)', state: 'RJ', country: 'Brasil', isBot: false },
+      'angra dos reis': { label: 'Angra dos Reis', region: 'Interior do RJ', state: 'RJ', country: 'Brasil', isBot: false },
+      'sao paulo': { label: 'São Paulo', region: 'Outros estados', state: 'SP', country: 'Brasil', isBot: false },
+      'sao jose dos campos': { label: 'São José dos Campos', region: 'Outros estados', state: 'SP', country: 'Brasil', isBot: false },
+      'taboao da serra': { label: 'Taboão da Serra', region: 'Outros estados', state: 'SP', country: 'Brasil', isBot: false },
+      'goiania': { label: 'Goiânia', region: 'Outros estados', state: 'GO', country: 'Brasil', isBot: false },
+      'lajeado': { label: 'Lajeado', region: 'Outros estados', state: 'RS', country: 'Brasil', isBot: false },
+      'bage': { label: 'Bagé', region: 'Outros estados', state: 'RS', country: 'Brasil', isBot: false },
+      'apucarana': { label: 'Apucarana', region: 'Outros estados', state: 'PR', country: 'Brasil', isBot: false },
+      'curitiba': { label: 'Curitiba', region: 'Outros estados', state: 'PR', country: 'Brasil', isBot: false },
+      'recife': { label: 'Recife', region: 'Outros estados', state: 'PE', country: 'Brasil', isBot: false },
+      'sete lagoas': { label: 'Sete Lagoas', region: 'Outros estados', state: 'MG', country: 'Brasil', isBot: false },
+      // Datacenters / Crawlers conhecidos
+      'lulea': { label: 'Luleå (Datacenter)', region: 'Provável robô datacenter', state: 'Norrbotten (SE)', country: 'Suécia', isBot: true },
+      'prineville': { label: 'Prineville (Datacenter)', region: 'Provável robô datacenter', state: 'Oregon (EUA)', country: 'Estados Unidos', isBot: true },
+      'ashburn': { label: 'Ashburn (Datacenter)', region: 'Provável robô datacenter', state: 'Virginia (EUA)', country: 'Estados Unidos', isBot: true },
+      'forest city': { label: 'Forest City (Datacenter)', region: 'Provável robô datacenter', state: 'North Carolina (EUA)', country: 'Estados Unidos', isBot: true },
+      // Exterior humano / provável VPN/diáspora
+      'atlanta': { label: 'Atlanta', region: 'Exterior', state: 'Georgia (EUA)', country: 'Estados Unidos', isBot: false },
+      'springfield': { label: 'Springfield', region: 'Exterior', state: 'EUA', country: 'Estados Unidos', isBot: false }
+    };
+
+    function normalizeKey(str) {
+      return (str || '')
+        .toLowerCase()
+        .normalize('NFD')
+        .replace(/[\u0300-\u036f]/g, '')
+        .trim();
+    }
+
+    function classifyCity(rawCity, count) {
+      const key = normalizeKey(rawCity);
+      if (GEO_DICTIONARY[key]) {
+        return { ...GEO_DICTIONARY[key], count };
+      }
+      return {
+        label: rawCity,
+        region: 'Outros / Não mapeado',
+        state: 'Outro',
+        country: 'Não identificado',
+        isBot: false,
+        count
+      };
+    }
+
+    // =========================================================================
+    // CHECKLIST DAS 13 DIMENSÕES PLANEJADAS PELA ESPOCC
+    // =========================================================================
+    const CHECKLIST_13 = [
+      {
+        id: 1,
+        dimensao: 'Volume de usuários ativos e novos',
+        status: 'Disponível',
+        situacao: '62 usuários ativos / 62 novos registrados no período.',
+        como: 'Já exportado no bloco "Visão geral" do GA4. Manter exportação semanal.'
+      },
+      {
+        id: 2,
+        dimensao: 'Visualizações de página e eventos gerais',
+        status: 'Disponível',
+        situacao: '115 visualizações e 425 eventos na página "Espocc".',
+        como: 'Já ativo via tag padrão do GA4 no Framer.'
+      },
+      {
+        id: 3,
+        dimensao: 'Série temporal diária (novos vs retornos)',
+        status: 'Disponível',
+        situacao: 'Série de 28 dias (Nº dia 0000 a 0027) com picos mapeados.',
+        como: 'Disponível no GA4. Para datas absolutas diretas no CSV, exportar relatório "Aquisição de usuários" com dimensão "Data".'
+      },
+      {
+        id: 4,
+        dimensao: 'Origem e mídia de aquisição (canais)',
+        status: 'Disponível',
+        situacao: '71% direto (Dark Social) e 23% Meta (IG/FB) mapeados.',
+        como: 'Adotar links com parâmetros UTM (?utm_source=whatsapp, etc.) nas peças da ESPOCC para separar WhatsApp de acesso direto.'
+      },
+      {
+        id: 5,
+        dimensao: 'Território e cidade de acesso',
+        status: 'Disponível',
+        situacao: '22 cidades mapeadas, com separação de 6 robôs de datacenter.',
+        como: 'Exportar relatório "Detalhes demográficos > Cidade" no GA4 e aplicar o filtro de datacenters deste painel.'
+      },
+      {
+        id: 6,
+        dimensao: 'Taxa de rejeição e tempo médio na landing',
+        status: 'Disponível',
+        situacao: '16 s médios e 70% de rejeição na página de entrada.',
+        como: 'Já coletado. Será recalibrado automaticamente assim que o game no Netlify compartilhar o mesmo ID GA4.'
+      },
+      {
+        id: 7,
+        dimensao: 'Horário de pico dos acessos (00h–23h)',
+        status: 'Falta',
+        situacao: 'Não incluído no CSV de visão geral exportado.',
+        como: 'No GA4: Explorar > Criar análise livre > Dimensão "Hora" + Métrica "Usuários ativos" > Exportar CSV e subir neste painel.'
+      },
+      {
+        id: 8,
+        dimensao: 'Dispositivos (Mobile vs Desktop vs Tablet)',
+        status: 'Falta',
+        situacao: 'Ausente no arquivo atual (essencial para otimizar UI do game).',
+        como: 'No GA4: Relatórios > Tecnologia > Detalhes técnicos > selecionar "Categoria do dispositivo" > Exportar CSV.'
+      },
+      {
+        id: 9,
+        dimensao: 'Faixa etária do público',
+        status: 'Falta',
+        situacao: 'Bloqueado por limite de privacidade (amostra < limiar Google).',
+        como: 'Ativar Google Signals em Administrador > Coleta de dados. Como alternativa imediata, incluir pergunta opcional de idade na tela inicial do game.'
+      },
+      {
+        id: 10,
+        dimensao: 'Identidade de gênero',
+        status: 'Falta',
+        situacao: 'Não disponível na base exportada (Google Signals / threshold).',
+        como: 'Habilitar Google Signals no GA4 ou inserir campo opcional auto-declarado no cadastro/perfil do personagem no game.'
+      },
+      {
+        id: 11,
+        dimensao: 'Raça / Cor e território popular (favela/periferia)',
+        status: 'Falta',
+        situacao: 'O Google Analytics não coleta dados étnico-raciais por política.',
+        como: 'Criar micro-formulário voluntário dentro do game (Netlify) ou pós-jogo via Tally/Typeform integrado com disparo de evento GA4.'
+      },
+      {
+        id: 12,
+        dimensao: 'Funil dentro do Game (início, fases e conclusão)',
+        status: 'Falta',
+        situacao: 'Ponto cego total: o domínio Netlify não possui a tag do GA4.',
+        como: 'Inserir o snippet gtag.js (mesmo Measurement ID do Framer) no index.html do Netlify, configurar "Domínios vinculados" no GA4 e disparar eventos customizados (game_start, fase_concluida, game_complete).'
+      },
+      {
+        id: 13,
+        dimensao: 'Cliques no botão "Jogar" (taxa de passagem)',
+        status: 'Falta',
+        situacao: 'Medido apenas indiretamente pelos cliques de saída genéricos.',
+        como: 'No GA4: habilitar "Eventos aprimorados > Cliques de saída" ou criar evento personalizado clique_jogar no botão CTA do Framer.'
+      }
+    ];
+
+    // =========================================================================
+    // ESTADO GLOBAL DA APLICAÇÃO
+    // =========================================================================
+    let appState = {
+      startDate: '20261021',
+      endDate: '20261117',
+      overview: {
+        activeUsers: 62,
+        newUsers: 62,
+        avgEngagementSec: 16.096774193548388,
+        eventCount: 425
+      },
+      pages: [
+        { title: 'Espocc', views: 115, users: 62, events: 425, bounceRate: 0.7 }
+      ],
+      firstSource: [],
+      sessionSource: [],
+      daily: [],
+      cities: [],
+      hourly: [],     // opcional via upload extra
+      devices: [],    // opcional via upload extra
+      age: [],        // opcional via upload extra
+      gender: [],     // opcional via upload extra
+      ui: {
+        dailyMode: 'daily',       // 'daily' | 'cumulative'
+        marco1Idx: 14,            // 04/11/2026 (dia 0014)
+        marco2Idx: 23,            // 13/11/2026 (dia 0023)
+        geoMode: 'region',        // 'region' | 'city'
+        hideBots: true,
+        acqMode: 'first',         // 'first' | 'sessions'
+        checklistFilter: 'all'
+      }
+    };
+
+    // =========================================================================
+    // UTILITÁRIOS DE DATA E FORMATAÇÃO
+    // =========================================================================
+    function parseYYYYMMDD(str) {
+      if (!str || str.length !== 8) return new Date(2026, 9, 21);
+      const y = parseInt(str.slice(0, 4), 10);
+      const m = parseInt(str.slice(4, 6), 10) - 1;
+      const d = parseInt(str.slice(6, 8), 10);
+      return new Date(y, m, d);
+    }
+
+    function formatDateBR(dateObj, withYear = false) {
+      const dd = String(dateObj.getDate()).padStart(2, '0');
+      const mm = String(dateObj.getMonth() + 1).padStart(2, '0');
+      if (!withYear) return `${dd}/${mm}`;
+      return `${dd}/${mm}/${dateObj.getFullYear()}`;
+    }
+
+    function addDays(dateObj, days) {
+      const copy = new Date(dateObj.getTime());
+      copy.setDate(copy.getDate() + days);
+      return copy;
+    }
+
+    function formatNumberBR(num, decimals = 0) {
+      return Number(num).toLocaleString('pt-BR', {
+        minimumFractionDigits: decimals,
+        maximumFractionDigits: decimals
+      });
+    }
+
+    function showToast(title, message, type = 'info') {
+      const container = document.getElementById('toast-container');
+      const el = document.createElement('div');
+      const bgClass = type === 'error' ? 'bg-terracota text-creme' : (type === 'success' ? 'bg-dourado text-preto' : 'bg-preto text-creme');
+      el.className = `pointer-events-auto border-3 border-preto shadow-brutal p-4 ${bgClass} transition-all duration-200`;
+      el.innerHTML = `
+        <div class="flex items-start justify-between gap-3">
+          <div>
+            <div class="font-mono font-bold text-xs uppercase">${title}</div>
+            <div class="font-sans text-xs mt-1 leading-snug">${message}</div>
+          </div>
+          <button type="button" class="font-mono font-bold text-xs px-1.5 py-0.5 border border-current" onclick="this.parentElement.parentElement.remove()">X</button>
+        </div>
+      `;
+      container.appendChild(el);
+      setTimeout(() => {
+        if (el.parentElement) el.remove();
+      }, 5500);
+    }
+
+    // =========================================================================
+    // PARSER ROBUSTO DE CSV DO GOOGLE ANALYTICS 4 (BLOCOS MÚLTIPLOS)
+    // =========================================================================
+    function splitCSVLine(line) {
+      const result = [];
+      let current = '';
+      let inQuotes = false;
+      for (let i = 0; i < line.length; i++) {
+        const ch = line[i];
+        if (ch === '"') {
+          inQuotes = !inQuotes;
+        } else if (ch === ',' && !inQuotes) {
+          result.push(current.trim());
+          current = '';
+        } else {
+          current += ch;
+        }
+      }
+      result.push(current.trim());
+      return result;
+    }
+
+    function parseGA4CsvText(csvText, targetState) {
+      const lines = csvText.replace(/\r\n/g, '\n').split('\n');
+      let currentHeaders = null;
+      let blocksParsed = 0;
+
+      for (let i = 0; i < lines.length; i++) {
+        const raw = lines[i].trim();
+        if (!raw) {
+          currentHeaders = null;
+          continue;
+        }
+
+        // Comentários de metadados do GA4
+        if (raw.startsWith('#')) {
+          const startMatch = raw.match(/Data de início:\s*(\d{8})/i);
+          const endMatch = raw.match(/Data de término:\s*(\d{8})/i);
+          if (startMatch) targetState.startDate = startMatch[1];
+          if (endMatch) targetState.endDate = endMatch[1];
+          currentHeaders = null;
+          continue;
+        }
+
+        const cols = splitCSVLine(raw);
+
+        // Identificação de linha de cabeçalho
+        if (!currentHeaders) {
+          currentHeaders = cols;
+          const h0 = normalizeKey(cols[0]);
+          const h1 = normalizeKey(cols[1] || '');
+
+          if (h0.includes('usuarios ativos') && h1.includes('novos usuarios')) {
+            blocksParsed++;
+          } else if (h0.includes('titulo da pagina')) {
+            targetState.pages = [];
+            blocksParsed++;
+          } else if (h0.includes('primera origem') || h0.includes('primeira origem')) {
+            targetState.firstSource = [];
+            blocksParsed++;
+          } else if (h0.includes('origem / midia da sessao')) {
+            targetState.sessionSource = [];
+            blocksParsed++;
+          } else if (h0.includes('nº dia') || h0 === 'data' || h0 === 'date') {
+            targetState.daily = [];
+            blocksParsed++;
+          } else if (h0 === 'cidade' || h0 === 'city') {
+            targetState.cities = [];
+            blocksParsed++;
+          } else if (h0 === 'hora' || h0 === 'hour') {
+            targetState.hourly = [];
+            blocksParsed++;
+          } else if (h0.includes('categoria do dispositivo') || h0.includes('device category')) {
+            targetState.devices = [];
+            blocksParsed++;
+          } else if (h0 === 'idade' || h0 === 'age') {
+            targetState.age = [];
+            blocksParsed++;
+          } else if (h0 === 'genero' || h0 === 'gender') {
+            targetState.gender = [];
+            blocksParsed++;
+          }
+          continue;
+        }
+
+        // Linhas de dados pertencentes ao cabeçalho atual
+        const h0 = normalizeKey(currentHeaders[0]);
+        const h1 = normalizeKey(currentHeaders[1] || '');
+
+        if (h0.includes('usuarios ativos') && h1.includes('novos usuarios')) {
+          targetState.overview = {
+            activeUsers: parseFloat(cols[0]) || 0,
+            newUsers: parseFloat(cols[1]) || 0,
+            avgEngagementSec: parseFloat(cols[2]) || 0,
+            eventCount: parseFloat(cols[3]) || 0
+          };
+        } else if (h0.includes('titulo da pagina')) {
+          targetState.pages.push({
+            title: cols[0],
+            views: parseFloat(cols[1]) || 0,
+            users: parseFloat(cols[2]) || 0,
+            events: parseFloat(cols[3]) || 0,
+            bounceRate: parseFloat(cols[4]) || 0
+          });
+        } else if (h0.includes('primera origem') || h0.includes('primeira origem')) {
+          targetState.firstSource.push({
+            sourceMedium: cols[0],
+            users: parseFloat(cols[1]) || 0
+          });
+        } else if (h0.includes('origem / midia da sessao')) {
+          targetState.sessionSource.push({
+            sourceMedium: cols[0],
+            sessions: parseFloat(cols[1]) || 0
+          });
+        } else if (h0.includes('nº dia') || h0 === 'data' || h0 === 'date') {
+          targetState.daily.push({
+            dayCode: cols[0],
+            newUsers: parseFloat(cols[1]) || 0,
+            returningUsers: parseFloat(cols[2]) || 0
+          });
+        } else if (h0 === 'cidade' || h0 === 'city') {
+          targetState.cities.push({
+            city: cols[0],
+            users: parseFloat(cols[1]) || 0
+          });
+        } else if (h0 === 'hora' || h0 === 'hour') {
+          targetState.hourly.push({
+            hour: cols[0],
+            users: parseFloat(cols[1]) || 0
+          });
+        } else if (h0.includes('categoria do dispositivo') || h0.includes('device category')) {
+          targetState.devices.push({
+            device: cols[0],
+            users: parseFloat(cols[1]) || 0
+          });
+        } else if (h0 === 'idade' || h0 === 'age') {
+          targetState.age.push({
+            bracket: cols[0],
+            users: parseFloat(cols[1]) || 0
+          });
+        } else if (h0 === 'genero' || h0 === 'gender') {
+          targetState.gender.push({
+            gender: cols[0],
+            users: parseFloat(cols[1]) || 0
+          });
+        }
+      }
+
+      return blocksParsed;
+    }
+
+    function loadDefaultEmbeddedCSV() {
+      const rawCsv = document.getElementById('embedded-ga4-csv').textContent;
+      const freshState = {
+        startDate: '20261021',
+        endDate: '20261117',
+        overview: { activeUsers: 0, newUsers: 0, avgEngagementSec: 0, eventCount: 0 },
+        pages: [],
+        firstSource: [],
+        sessionSource: [],
+        daily: [],
+        cities: [],
+        hourly: [],
+        devices: [],
+        age: [],
+        gender: [],
+        ui: {
+          dailyMode: 'daily',
+          marco1Idx: 14,
+          marco2Idx: 23,
+          geoMode: 'region',
+          hideBots: true,
+          acqMode: 'first',
+          checklistFilter: 'all'
+        }
+      };
+      parseGA4CsvText(rawCsv, freshState);
+      appState = freshState;
+      document.getElementById('chk-hide-bots').checked = true;
+      populateDateSelectors();
+      renderAll();
+    }
+
+    // =========================================================================
+    // AGRUPAMENTO DE CANAIS (AQUISIÇÃO)
+    // =========================================================================
+    function groupChannelName(sourceMedium) {
+      const s = normalizeKey(sourceMedium);
+      if (s.includes('(direct)') || s.includes('(none)')) {
+        return 'Direto (inclui WhatsApp / QR)';
+      }
+      if (s.includes('ig /') || s.includes('instagram')) {
+        return 'Instagram';
+      }
+      if (s.includes('facebook')) {
+        return 'Facebook';
+      }
+      if (s.includes('google') && s.includes('organic')) {
+        return 'Busca no Google';
+      }
+      if (s.includes('linktr.ee')) {
+        return 'Linktree';
+      }
+      return `Outros (${sourceMedium})`;
+    }
+
+    function aggregateChannels(items, valueKey) {
+      const map = new Map();
+      items.forEach(item => {
+        const ch = groupChannelName(item.sourceMedium);
+        map.set(ch, (map.get(ch) || 0) + item[valueKey]);
+      });
+      return Array.from(map.entries())
+        .map(([channel, value]) => ({ channel, value }))
+        .sort((a, b) => b.value - a.value);
+    }
+
+    // =========================================================================
+    // ATUALIZAÇÃO DE KPIS E LEITURA RÁPIDA DINÂMICA
+    // =========================================================================
+    function updateKPIsAndInsights() {
+      const ov = appState.overview;
+      const totalViews = appState.pages.reduce((acc, p) => acc + p.views, 0);
+      const avgBounce = appState.pages.length
+        ? appState.pages.reduce((acc, p) => acc + p.bounceRate, 0) / appState.pages.length
+        : 0.7;
+
+      const classifiedCities = appState.cities.map(c => classifyCity(c.city, c.users));
+      const botUsers = classifiedCities.filter(c => c.isBot).reduce((acc, c) => acc + c.count, 0);
+      const humanUsers = Math.max(0, ov.activeUsers - botUsers);
+
+      const viewsPerUser = ov.activeUsers > 0 ? totalViews / ov.activeUsers : 0;
+      const eventsPerUser = ov.activeUsers > 0 ? ov.eventCount / ov.activeUsers : 0;
+
+      // Período no Hero
+      const dStart = parseYYYYMMDD(appState.startDate);
+      const dEnd = parseYYYYMMDD(appState.endDate);
+      document.getElementById('periodo-badge').textContent = `${formatDateBR(dStart, true)} a ${formatDateBR(dEnd, true)}`;
+
+      // KPIs Hero
+      document.getElementById('kpi-users').textContent = formatNumberBR(ov.activeUsers);
+      document.getElementById('kpi-bots-note').textContent = `⚠ ${botUsers} robôs de preview (${humanUsers} humanos)`;
+      document.getElementById('kpi-avg-time').textContent = `${Math.round(ov.avgEngagementSec)} s`;
+      document.getElementById('kpi-views-per-user').textContent = formatNumberBR(viewsPerUser, 1);
+      document.getElementById('kpi-views-sub').textContent = `${formatNumberBR(totalViews)} visualizações totais registradas`;
+      document.getElementById('kpi-events-per-user').textContent = formatNumberBR(eventsPerUser, 1);
+      document.getElementById('kpi-events-sub').textContent = `${formatNumberBR(ov.eventCount)} eventos (scroll, cliques, page_view)`;
+      document.getElementById('kpi-bounce').textContent = `${Math.round(avgBounce * 100)}%`;
+
+      // KPIs Seção 04
+      document.getElementById('sec4-kpi-time').textContent = `${Math.round(ov.avgEngagementSec)} s`;
+      document.getElementById('sec4-kpi-events').textContent = formatNumberBR(ov.eventCount);
+      document.getElementById('sec4-kpi-views').textContent = formatNumberBR(totalViews);
+
+      // Leitura Rápida - Insight 1: Território RJ
+      const humanCities = classifiedCities.filter(c => !c.isBot);
+      const totalHumanGeo = humanCities.reduce((acc, c) => acc + c.count, 0) || 1;
+      const rjStateUsers = humanCities.filter(c => c.state === 'RJ').reduce((acc, c) => acc + c.count, 0);
+      const rjCapitalUsers = humanCities.filter(c => c.region === 'Rio de Janeiro (capital)').reduce((acc, c) => acc + c.count, 0);
+      const pctRJ = Math.round((rjStateUsers / totalHumanGeo) * 100);
+      const pctCap = Math.round((rjCapitalUsers / totalHumanGeo) * 100);
+
+      document.getElementById('insight-territory').innerHTML = `
+        <strong>${pctRJ}%</strong> do público humano está no estado do Rio de Janeiro (<strong>${pctCap}%</strong> concentrado na capital, ${rjCapitalUsers} pessoas), com presença na Baixada (Belford Roxo, Nova Iguaçu) e Leste Fluminense (Niterói, Maricá).
+      `;
+
+      // Leitura Rápida - Insight 2: Ritmo & Retenção
+      let peakDay = { dateStr: '-', total: 0, newU: 0, retU: 0 };
+      let firstActiveDate = '-';
+      let totalReturning = 0;
+
+      appState.daily.forEach((d, idx) => {
+        const dt = addDays(dStart, idx);
+        const tot = d.newUsers + d.returningUsers;
+        totalReturning += d.returningUsers;
+        if (tot > 0 && firstActiveDate === '-') {
+          firstActiveDate = formatDateBR(dt);
+        }
+        if (tot >= peakDay.total && tot > 0) {
+          peakDay = { dateStr: formatDateBR(dt), total: tot, newU: d.newUsers, retU: d.returningUsers };
+        }
+      });
+
+      document.getElementById('insight-rhythm').innerHTML = `
+        Acessos começaram efetivamente em <strong>${firstActiveDate}</strong>, atingindo pico em <strong>${peakDay.dateStr}</strong> com <strong>${peakDay.total} pessoas</strong> (${peakDay.newU} novas + ${peakDay.retU} retornos). No total, houve <strong>${totalReturning} retornos</strong> em dias seguintes.
+      `;
+
+      // Leitura Rápida - Insight 3: Aquisição & Dark Social
+      const channels = aggregateChannels(appState.firstSource, 'users');
+      const totalFirst = channels.reduce((acc, c) => acc + c.value, 0) || 1;
+      const directVal = (channels.find(c => c.channel.startsWith('Direto')) || { value: 0 }).value;
+      const metaVal = channels
+        .filter(c => c.channel === 'Instagram' || c.channel === 'Facebook')
+        .reduce((acc, c) => acc + c.value, 0);
+      const pctDirect = Math.round((directVal / totalFirst) * 100);
+      const pctMeta = Math.round((metaVal / totalFirst) * 100);
+
+      document.getElementById('insight-acquisition').innerHTML = `
+        <strong>${pctDirect}%</strong> (${directVal} de ${totalFirst}) chegaram por link direto — típico de compartilhamento em <strong>WhatsApp</strong>, grupos e QR Codes sem UTM. Instagram e Facebook somam <strong>${pctMeta}%</strong> (${metaVal} pessoas).
+      `;
+
+      // Leitura Rápida - Insight 4: Qualidade & Game
+      document.getElementById('insight-quality').innerHTML = `
+        Identificados <strong>${botUsers} acessos de datacenters</strong> (Ashburn, Prineville, Lulea, Forest City — crawlers de preview da Meta/Google). Apenas a landing <strong>"Espocc"</strong> possui tag; o game no Netlify está sem GA4.
+      `;
+    }
+
+    // =========================================================================
+    // SEÇÃO 01: SELETORES DE DATA, GRÁFICO DIÁRIO, TABELAS E HORÁRIO
+    // =========================================================================
+    function populateDateSelectors() {
+      const dStart = parseYYYYMMDD(appState.startDate);
+      const sel1 = document.getElementById('select-marco-divulgacao');
+      const sel2 = document.getElementById('select-marco-cripto');
+      sel1.innerHTML = '';
+      sel2.innerHTML = '';
+
+      appState.daily.forEach((d, idx) => {
+        const dt = addDays(dStart, idx);
+        const label = `${formatDateBR(dt, true)} (Dia ${d.dayCode})`;
+        const opt1 = new Option(label, idx);
+        const opt2 = new Option(label, idx);
+        sel1.add(opt1);
+        sel2.add(opt2);
+      });
+
+      const maxIdx = Math.max(0, appState.daily.length - 1);
+      appState.ui.marco1Idx = Math.min(appState.ui.marco1Idx, maxIdx);
+      appState.ui.marco2Idx = Math.min(appState.ui.marco2Idx, maxIdx);
+
+      sel1.value = appState.ui.marco1Idx;
+      sel2.value = appState.ui.marco2Idx;
+    }
+
+    function computeBeforeAfter(marcoIdx) {
+      const totalDays = appState.daily.length;
+      const beforeSlice = appState.daily.slice(0, marcoIdx);
+      const afterSlice = appState.daily.slice(marcoIdx);
+
+      const sumStats = (arr) => {
+        const days = arr.length;
+        const novas = arr.reduce((a, b) => a + b.newUsers, 0);
+        const voltaram = arr.reduce((a, b) => a + b.returningUsers, 0);
+        const media = days > 0 ? novas / days : 0;
+        return { days, novas, media, voltaram };
+      };
+
+      return {
+        before: sumStats(beforeSlice),
+        after: sumStats(afterSlice),
+        total: sumStats(appState.daily)
+      };
+    }
+
+    function renderComparisonTables() {
+      const dStart = parseYYYYMMDD(appState.startDate);
+
+      const renderTable = (marcoIdx, labelId, tbodyId) => {
+        const dt = addDays(dStart, marcoIdx);
+        document.getElementById(labelId).textContent = `A partir de ${formatDateBR(dt, true)}`;
+        const stats = computeBeforeAfter(marcoIdx);
+        const tbody = document.getElementById(tbodyId);
+        tbody.innerHTML = `
+          <tr class="border-b border-preto/20">
+            <td class="p-2 border border-preto font-bold text-preto/75">Antes do marco</td>
+            <td class="p-2 border border-preto text-right">${stats.before.days}</td>
+            <td class="p-2 border border-preto text-right font-bold">${stats.before.novas}</td>
+            <td class="p-2 border border-preto text-right">${formatNumberBR(stats.before.media, 2)}</td>
+            <td class="p-2 border border-preto text-right">${stats.before.voltaram}</td>
+          </tr>
+          <tr class="bg-dourado/25 border-b border-preto/20">
+            <td class="p-2 border border-preto font-bold text-bordo">A partir do marco</td>
+            <td class="p-2 border border-preto text-right">${stats.after.days}</td>
+            <td class="p-2 border border-preto text-right font-bold text-bordo">${stats.after.novas}</td>
+            <td class="p-2 border border-preto text-right font-bold">${formatNumberBR(stats.after.media, 2)}</td>
+            <td class="p-2 border border-preto text-right font-bold">${stats.after.voltaram}</td>
+          </tr>
+          <tr class="bg-creme font-bold">
+            <td class="p-2 border border-preto">Total do período</td>
+            <td class="p-2 border border-preto text-right">${stats.total.days}</td>
+            <td class="p-2 border border-preto text-right">${stats.total.novas}</td>
+            <td class="p-2 border border-preto text-right">${formatNumberBR(stats.total.media, 2)}</td>
+            <td class="p-2 border border-preto text-right">${stats.total.voltaram}</td>
+          </tr>
+        `;
+      };
+
+      renderTable(appState.ui.marco1Idx, 'label-marco-1', 'tbody-marco-1');
+      renderTable(appState.ui.marco2Idx, 'label-marco-2', 'tbody-marco-2');
+    }
+
+    function renderSection01Charts() {
+      const dStart = parseYYYYMMDD(appState.startDate);
+      const dates = appState.daily.map((_, idx) => formatDateBR(addDays(dStart, idx)));
+      const newUsers = appState.daily.map(d => d.newUsers);
+      const retUsers = appState.daily.map(d => d.returningUsers);
+
+      const m1Date = dates[appState.ui.marco1Idx] || dates[0];
+      const m2Date = dates[appState.ui.marco2Idx] || dates[0];
+
+      let traces = [];
+      let barmode = 'stack';
+
+      if (appState.ui.dailyMode === 'daily') {
+        traces = [
+          {
+            x: dates,
+            y: newUsers,
+            name: 'Primeira visita (Novas)',
+            type: 'bar',
+            marker: { color: PALETTE.bordo, line: { color: PALETTE.preto, width: 1.5 } }
+          },
+          {
+            x: dates,
+            y: retUsers,
+            name: 'Voltaram (Retorno)',
+            type: 'bar',
+            marker: { color: PALETTE.dourado, line: { color: PALETTE.preto, width: 1.5 } }
+          }
+        ];
+      } else {
+        let cumNew = 0;
+        let cumTotal = 0;
+        const cumNewArr = [];
+        const cumTotalArr = [];
+        appState.daily.forEach(d => {
+          cumNew += d.newUsers;
+          cumTotal += (d.newUsers + d.returningUsers);
+          cumNewArr.push(cumNew);
+          cumTotalArr.push(cumTotal);
+        });
+
+        traces = [
+          {
+            x: dates,
+            y: cumTotalArr,
+            name: 'Acessos acumulados (Novos + Retornos)',
+            type: 'scatter',
+            mode: 'lines+markers',
+            line: { shape: 'hv', color: PALETTE.terracota, width: 3.5 },
+            marker: { size: 7, color: PALETTE.terracota, line: { color: PALETTE.preto, width: 1.5 } }
+          },
+          {
+            x: dates,
+            y: cumNewArr,
+            name: 'Pessoas únicas acumuladas',
+            type: 'scatter',
+            mode: 'lines+markers',
+            line: { shape: 'hv', color: PALETTE.bordo, width: 3 },
+            marker: { size: 6, color: PALETTE.dourado, line: { color: PALETTE.preto, width: 1.5 } }
+          }
+        ];
+      }
+
+      const shapes = [
+        {
+          type: 'line',
+          x0: m1Date,
+          x1: m1Date,
+          y0: 0,
+          y1: 1,
+          yref: 'paper',
+          line: { color: PALETTE.terracota, width: 2.5, dash: 'dash' }
+        },
+        {
+          type: 'line',
+          x0: m2Date,
+          x1: m2Date,
+          y0: 0,
+          y1: 1,
+          yref: 'paper',
+          line: { color: PALETTE.preto, width: 2.5, dash: 'dot' }
+        }
+      ];
+
+      const annotations = [
+        {
+          x: m1Date,
+          y: 1.03,
+          yref: 'paper',
+          text: `▲ Início divulgação (${m1Date})`,
+          showarrow: false,
+          font: { family: 'Space Mono, monospace', size: 11, color: PALETTE.terracota },
+          xanchor: 'left'
+        },
+        {
+          x: m2Date,
+          y: 0.92,
+          yref: 'paper',
+          text: `▲ Marco cripto (${m2Date})`,
+          showarrow: false,
+          font: { family: 'Space Mono, monospace', size: 11, color: PALETTE.preto },
+          xanchor: 'right'
+        }
+      ];
+
+      const layout = {
+        ...BASE_LAYOUT,
+        barmode,
+        margin: { t: 38, r: 20, b: 56, l: 48 },
+        legend: { orientation: 'h', y: -0.18, x: 0, font: { family: 'Space Mono, monospace', size: 11 } },
+        xaxis: {
+          tickangle: -45,
+          tickfont: { family: 'Space Mono, monospace', size: 10 },
+          gridcolor: '#E5DEC9'
+        },
+        yaxis: {
+          title: 'Pessoas / Acessos',
+          gridcolor: '#E5DEC9',
+          zerolinecolor: PALETTE.preto
+        },
+        shapes,
+        annotations
+      };
+
+      Plotly.newPlot('chart-daily', traces, layout, PLOTLY_CONFIG);
+      renderComparisonTables();
+      renderHourlyChart();
+    }
+
+    function renderHourlyChart() {
+      const hasHourly = appState.hourly && appState.hourly.length > 0;
+      const badge = document.getElementById('hourly-badge');
+      const caption = document.getElementById('hourly-caption');
+
+      if (hasHourly) {
+        badge.textContent = 'Dados carregados';
+        badge.className = 'px-2.5 py-1 bg-dourado border-2 border-preto font-mono text-[11px] font-bold self-start';
+        caption.textContent = 'Distribuição horária dos acessos carregada do relatório do GA4.';
+
+        const hours = appState.hourly.map(h => `${String(h.hour).padStart(2, '0')}h`);
+        const vals = appState.hourly.map(h => h.users);
+
+        Plotly.newPlot('chart-hourly', [{
+          x: hours,
+          y: vals,
+          type: 'bar',
+          marker: { color: PALETTE.terracota, line: { color: PALETTE.preto, width: 1.5 } }
+        }], {
+          ...BASE_LAYOUT,
+          margin: { t: 20, r: 20, b: 40, l: 45 },
+          xaxis: { tickfont: { family: 'Space Mono, monospace', size: 10 } },
+          yaxis: { title: 'Usuários', gridcolor: '#E5DEC9' }
+        }, PLOTLY_CONFIG);
+      } else {
+        badge.textContent = 'Aguardando CSV horário';
+        const hours = Array.from({ length: 24 }, (_, i) => `${String(i).padStart(2, '0')}h`);
+        const zeros = Array(24).fill(0);
+
+        Plotly.newPlot('chart-hourly', [{
+          x: hours,
+          y: zeros,
+          type: 'bar',
+          marker: { color: '#D6CFC2' }
+        }], {
+          ...BASE_LAYOUT,
+          margin: { t: 20, r: 20, b: 40, l: 45 },
+          xaxis: { tickfont: { family: 'Space Mono, monospace', size: 10 } },
+          yaxis: { range: [0, 10], gridcolor: '#E5DEC9' },
+          annotations: [{
+            x: 0.5,
+            y: 0.55,
+            xref: 'paper',
+            yref: 'paper',
+            text: '<b>Dimensão "Hora" ausente neste CSV</b><br>Exporte o relatório por Hora no GA4 e clique em "Carregar CSVs do GA4" no topo.',
+            showarrow: false,
+            font: { family: 'Space Mono, monospace', size: 12, color: PALETTE.bordo },
+            bgcolor: PALETTE.creme,
+            bordercolor: PALETTE.preto,
+            borderwidth: 2,
+            borderpad: 10
+          }]
+        }, PLOTLY_CONFIG);
+      }
+    }
+
+    // =========================================================================
+    // SEÇÃO 02: TERRITÓRIO (REGIÃO, CIDADE, ESTADOS, PAÍSES)
+    // =========================================================================
+    function renderSection02Charts() {
+      const classified = appState.cities.map(c => classifyCity(c.city, c.users));
+      const filtered = appState.ui.hideBots ? classified.filter(c => !c.isBot) : classified;
+
+      // 1. Gráfico Principal: Por região ou Por cidade
+      let labels = [];
+      let values = [];
+      let colors = [];
+
+      if (appState.ui.geoMode === 'region') {
+        const regionOrder = [
+          'Rio de Janeiro (capital)',
+          'Região Metropolitana (RJ)',
+          'Interior do RJ',
+          'Outros estados',
+          'Exterior',
+          'Provável robô datacenter'
+        ];
+        const map = new Map();
+        filtered.forEach(item => {
+          map.set(item.region, (map.get(item.region) || 0) + item.count);
+        });
+
+        const sorted = Array.from(map.entries()).sort((a, b) => b[1] - a[1]);
+        labels = sorted.map(s => s[0]).reverse();
+        values = sorted.map(s => s[1]).reverse();
+        colors = labels.map(reg => {
+          if (reg.includes('capital')) return PALETTE.bordo;
+          if (reg.includes('Metropolitana') || reg.includes('Interior')) return PALETTE.terracota;
+          if (reg.includes('Outros estados')) return PALETTE.dourado;
+          if (reg.includes('robô')) return PALETTE.cinza;
+          return PALETTE.preto;
+        });
+      } else {
+        const sorted = [...filtered].sort((a, b) => b.count - a.count);
+        labels = sorted.map(s => `${s.label} (${s.state})`).reverse();
+        values = sorted.map(s => s.count).reverse();
+        colors = sorted.map(s => s.isBot ? PALETTE.cinza : (s.state === 'RJ' ? PALETTE.bordo : PALETTE.terracota)).reverse();
+      }
+
+      const totalShown = values.reduce((a, b) => a + b, 0) || 1;
+      const textLabels = values.map(v => `${v} (${Math.round((v / totalShown) * 100)}%)`);
+
+      Plotly.newPlot('chart-geo-main', [{
+        y: labels,
+        x: values,
+        text: textLabels,
+        textposition: 'outside',
+        type: 'bar',
+        orientation: 'h',
+        marker: { color: colors, line: { color: PALETTE.preto, width: 1.5 } }
+      }], {
+        ...BASE_LAYOUT,
+        margin: { t: 24, r: 75, b: 42, l: appState.ui.geoMode === 'region' ? 210 : 195 },
+        xaxis: { title: 'Pessoas (Usuários ativos)', gridcolor: '#E5DEC9', range: [0, Math.max(...values, 5) * 1.22] },
+        yaxis: { automargin: true, tickfont: { family: 'Archivo, sans-serif', size: 12 } }
+      }, PLOTLY_CONFIG);
+
+      // 2. Gráfico de Estados (UF)
+      const stateMap = new Map();
+      filtered.forEach(item => {
+        stateMap.set(item.state, (stateMap.get(item.state) || 0) + item.count);
+      });
+      const stateEntries = Array.from(stateMap.entries()).sort((a, b) => b[1] - a[1]);
+
+      Plotly.newPlot('chart-states', [{
+        x: stateEntries.map(s => s[0]),
+        y: stateEntries.map(s => s[1]),
+        text: stateEntries.map(s => s[1]),
+        textposition: 'outside',
+        type: 'bar',
+        marker: {
+          color: stateEntries.map(s => s[0] === 'RJ' ? PALETTE.bordo : PALETTE.dourado),
+          line: { color: PALETTE.preto, width: 1.5 }
+        }
+      }], {
+        ...BASE_LAYOUT,
+        margin: { t: 24, r: 16, b: 48, l: 42 },
+        xaxis: { tickfont: { family: 'Space Mono, monospace', size: 11 } },
+        yaxis: { gridcolor: '#E5DEC9', range: [0, Math.max(...stateEntries.map(s => s[1]), 5) * 1.2] }
+      }, PLOTLY_CONFIG);
+
+      // 3. Gráfico de Países (sempre mostra todos para evidenciar Brasil vs Datacenters ou respeita filtro)
+      const countryMap = new Map();
+      filtered.forEach(item => {
+        countryMap.set(item.country, (countryMap.get(item.country) || 0) + item.count);
+      });
+      const countryEntries = Array.from(countryMap.entries()).sort((a, b) => b[1] - a[1]);
+
+      Plotly.newPlot('chart-countries', [{
+        labels: countryEntries.map(c => c[0]),
+        values: countryEntries.map(c => c[1]),
+        type: 'pie',
+        hole: 0.48,
+        textinfo: 'label+value+percent',
+        textfont: { family: 'Space Mono, monospace', size: 11 },
+        marker: {
+          colors: [PALETTE.bordo, PALETTE.terracota, PALETTE.dourado, PALETTE.cinza],
+          line: { color: PALETTE.preto, width: 2 }
+        }
+      }], {
+        ...BASE_LAYOUT,
+        margin: { t: 20, r: 20, b: 20, l: 20 },
+        showlegend: false
+      }, PLOTLY_CONFIG);
+    }
+
+    // =========================================================================
+    // SEÇÃO 03: AQUISIÇÃO & DISPOSITIVOS
+    // =========================================================================
+    function renderSection03Charts() {
+      const isFirst = appState.ui.acqMode === 'first';
+      const rawList = isFirst ? appState.firstSource : appState.sessionSource;
+      const valKey = isFirst ? 'users' : 'sessions';
+
+      const aggregated = aggregateChannels(rawList, valKey);
+      const total = aggregated.reduce((a, b) => a + b.value, 0) || 1;
+
+      document.getElementById('acq-chart-title').textContent = isFirst
+        ? 'Canais agrupados — Primeira visita'
+        : 'Canais agrupados — Todas as sessões';
+      document.getElementById('acq-total-badge').textContent = `Total: ${total}`;
+
+      const rev = [...aggregated].reverse();
+      const channelColors = rev.map(item => {
+        if (item.channel.startsWith('Direto')) return PALETTE.bordo;
+        if (item.channel === 'Instagram') return PALETTE.terracota;
+        if (item.channel === 'Facebook') return PALETTE.dourado;
+        if (item.channel === 'Busca no Google') return PALETTE.preto;
+        return PALETTE.cinza;
+      });
+
+      Plotly.newPlot('chart-acquisition', [{
+        y: rev.map(r => r.channel),
+        x: rev.map(r => r.value),
+        text: rev.map(r => `${r.value} (${Math.round((r.value / total) * 100)}%)`),
+        textposition: 'outside',
+        type: 'bar',
+        orientation: 'h',
+        marker: { color: channelColors, line: { color: PALETTE.preto, width: 1.5 } }
+      }], {
+        ...BASE_LAYOUT,
+        margin: { t: 20, r: 80, b: 40, l: 215 },
+        xaxis: {
+          title: isFirst ? 'Usuários' : 'Sessões',
+          gridcolor: '#E5DEC9',
+          range: [0, Math.max(...rev.map(r => r.value), 5) * 1.24]
+        },
+        yaxis: { automargin: true }
+      }, PLOTLY_CONFIG);
+
+      // Dispositivos
+      const hasDevices = appState.devices && appState.devices.length > 0;
+      const devBadge = document.getElementById('device-badge');
+      const devCap = document.getElementById('device-caption');
+
+      if (hasDevices) {
+        devBadge.textContent = 'Carregado';
+        devCap.textContent = 'Proporção de acessos por categoria de dispositivo.';
+        Plotly.newPlot('chart-devices', [{
+          labels: appState.devices.map(d => d.device),
+          values: appState.devices.map(d => d.users),
+          type: 'pie',
+          hole: 0.45,
+          marker: {
+            colors: [PALETTE.terracota, PALETTE.bordo, PALETTE.dourado],
+            line: { color: PALETTE.preto, width: 2 }
+          }
+        }], { ...BASE_LAYOUT, margin: { t: 20, r: 20, b: 20, l: 20 } }, PLOTLY_CONFIG);
+      } else {
+        devBadge.textContent = 'Aguardando CSV';
+        Plotly.newPlot('chart-devices', [{
+          x: ['Mobile', 'Desktop', 'Tablet'],
+          y: [0, 0, 0],
+          type: 'bar',
+          marker: { color: '#D6CFC2' }
+        }], {
+          ...BASE_LAYOUT,
+          margin: { t: 20, r: 20, b: 36, l: 36 },
+          yaxis: { range: [0, 10], gridcolor: '#E5DEC9' },
+          annotations: [{
+            x: 0.5,
+            y: 0.55,
+            xref: 'paper',
+            yref: 'paper',
+            text: '<b>Sem CSV de Dispositivos</b><br>Suba o relatório de Tecnologia<br>do GA4 para preencher.',
+            showarrow: false,
+            font: { family: 'Space Mono, monospace', size: 11, color: PALETTE.bordo },
+            bgcolor: PALETTE.creme,
+            bordercolor: PALETTE.preto,
+            borderwidth: 2,
+            borderpad: 8
+          }]
+        }, PLOTLY_CONFIG);
+      }
+    }
+
+    // =========================================================================
+    // SEÇÃO 05: QUEM ACESSOU (RETENÇÃO, FAIXA ETÁRIA, GÊNERO)
+    // =========================================================================
+    function renderSection05Charts() {
+      const totalNew = appState.daily.reduce((a, b) => a + b.newUsers, 0) || appState.overview.newUsers;
+      const totalRet = appState.daily.reduce((a, b) => a + b.returningUsers, 0);
+
+      // 1. Primeira visita vs Voltaram outro dia
+      Plotly.newPlot('chart-retention', [{
+        x: ['Primeira visita', 'Voltaram outro dia'],
+        y: [totalNew, totalRet],
+        text: [`${totalNew} visitas`, `${totalRet} retornos`],
+        textposition: 'outside',
+        type: 'bar',
+        marker: {
+          color: [PALETTE.bordo, PALETTE.dourado],
+          line: { color: PALETTE.preto, width: 2 }
+        }
+      }], {
+        ...BASE_LAYOUT,
+        margin: { t: 24, r: 20, b: 42, l: 42 },
+        yaxis: { gridcolor: '#E5DEC9', range: [0, Math.max(totalNew, totalRet, 10) * 1.24] }
+      }, PLOTLY_CONFIG);
+
+      // 2. Faixa Etária
+      if (appState.age && appState.age.length > 0) {
+        document.getElementById('age-badge').textContent = 'DISPONÍVEL';
+        document.getElementById('age-badge').className = 'px-2 py-0.5 bg-dourado text-preto border border-preto font-mono text-[11px] font-bold';
+        Plotly.newPlot('chart-age', [{
+          x: appState.age.map(a => a.bracket),
+          y: appState.age.map(a => a.users),
+          type: 'bar',
+          marker: { color: PALETTE.terracota, line: { color: PALETTE.preto, width: 1.5 } }
+        }], { ...BASE_LAYOUT, margin: { t: 20, r: 16, b: 42, l: 40 } }, PLOTLY_CONFIG);
+      } else {
+        Plotly.newPlot('chart-age', [{
+          x: ['18–24', '25–34', '35–44', '45–54', '55+'],
+          y: [0, 0, 0, 0, 0],
+          type: 'bar',
+          marker: { color: '#D6CFC2' }
+        }], {
+          ...BASE_LAYOUT,
+          margin: { t: 20, r: 16, b: 42, l: 36 },
+          yaxis: { range: [0, 10], gridcolor: '#E5DEC9' },
+          annotations: [{
+            x: 0.5,
+            y: 0.55,
+            xref: 'paper',
+            yref: 'paper',
+            text: '<b>Dado indisponível no GA4</b><br>Ative Google Signals ou<br>colete no início do game.',
+            showarrow: false,
+            font: { family: 'Space Mono, monospace', size: 11, color: PALETTE.bordo },
+            bgcolor: PALETTE.creme,
+            bordercolor: PALETTE.preto,
+            borderwidth: 2,
+            borderpad: 8
+          }]
+        }, PLOTLY_CONFIG);
+      }
+
+      // 3. Gênero
+      if (appState.gender && appState.gender.length > 0) {
+        document.getElementById('gender-badge').textContent = 'DISPONÍVEL';
+        document.getElementById('gender-badge').className = 'px-2 py-0.5 bg-dourado text-preto border border-preto font-mono text-[11px] font-bold';
+        Plotly.newPlot('chart-gender', [{
+          labels: appState.gender.map(g => g.gender),
+          values: appState.gender.map(g => g.users),
+          type: 'pie',
+          hole: 0.45,
+          marker: { colors: [PALETTE.bordo, PALETTE.terracota, PALETTE.dourado], line: { color: PALETTE.preto, width: 2 } }
+        }], { ...BASE_LAYOUT, margin: { t: 20, r: 16, b: 20, l: 16 } }, PLOTLY_CONFIG);
+      } else {
+        Plotly.newPlot('chart-gender', [{
+          x: ['Feminino', 'Masculino', 'Não-binário / Outro'],
+          y: [0, 0, 0],
+          type: 'bar',
+          marker: { color: '#D6CFC2' }
+        }], {
+          ...BASE_LAYOUT,
+          margin: { t: 20, r: 16, b: 42, l: 36 },
+          yaxis: { range: [0, 10], gridcolor: '#E5DEC9' },
+          annotations: [{
+            x: 0.5,
+            y: 0.55,
+            xref: 'paper',
+            yref: 'paper',
+            text: '<b>Dado indisponível no GA4</b><br>Habilite Google Signals ou<br>formulário opcional no game.',
+            showarrow: false,
+            font: { family: 'Space Mono, monospace', size: 11, color: PALETTE.bordo },
+            bgcolor: PALETTE.creme,
+            bordercolor: PALETTE.preto,
+            borderwidth: 2,
+            borderpad: 8
+          }]
+        }, PLOTLY_CONFIG);
+      }
+    }
+
+    // =========================================================================
+    // SEÇÃO 06: TABELA CHECKLIST DAS 13 DIMENSÕES
+    // =========================================================================
+    function renderChecklistTable() {
+      const tbody = document.getElementById('checklist-tbody');
+      const filter = appState.ui.checklistFilter;
+
+      // Atualiza status dinamicamente se o usuário subir CSVs extras (hora, dispositivo, idade, gênero)
+      const dynamicItems = CHECKLIST_13.map(item => {
+        if (item.id === 7 && appState.hourly.length > 0) {
+          return { ...item, status: 'Disponível', situacao: 'Carregado via CSV adicional do GA4.' };
+        }
+        if (item.id === 8 && appState.devices.length > 0) {
+          return { ...item, status: 'Disponível', situacao: 'Carregado via CSV adicional do GA4.' };
+        }
+        if (item.id === 9 && appState.age.length > 0) {
+          return { ...item, status: 'Disponível', situacao: 'Carregado via CSV adicional do GA4.' };
+        }
+        if (item.id === 10 && appState.gender.length > 0) {
+          return { ...item, status: 'Disponível', situacao: 'Carregado via CSV adicional do GA4.' };
+        }
+        return item;
+      });
+
+      const filtered = filter === 'all'
+        ? dynamicItems
+        : dynamicItems.filter(i => i.status === filter);
+
+      tbody.innerHTML = filtered.map(item => {
+        const isAvailable = item.status === 'Disponível';
+        const badgeHTML = isAvailable
+          ? `<span class="inline-flex items-center gap-1.5 px-2.5 py-1 bg-dourado text-preto border-2 border-preto font-mono font-bold text-xs">✓ Disponível</span>`
+          : `<span class="inline-flex items-center gap-1.5 px-2.5 py-1 bg-terracota text-creme border-2 border-preto font-mono font-bold text-xs">✕ Falta</span>`;
+
+        return `
+          <tr class="hover:bg-creme/70 transition-colors">
+            <td class="p-3.5 border-r border-preto font-mono font-bold text-xs text-bordo">${String(item.id).padStart(2, '0')}</td>
+            <td class="p-3.5 border-r border-preto font-bold text-preto">${item.dimensao}</td>
+            <td class="p-3.5 border-r border-preto">${badgeHTML}</td>
+            <td class="p-3.5 border-r border-preto text-preto/85 text-xs sm:text-sm">${item.situacao}</td>
+            <td class="p-3.5 text-preto text-xs sm:text-sm leading-relaxed">${item.como}</td>
+          </tr>
+        `;
+      }).join('');
+    }
+
+    // =========================================================================
+    // RENDERIZAÇÃO COMPLETA E EVENT LISTENERS
+    // =========================================================================
+    function renderAll() {
+      updateKPIsAndInsights();
+      renderSection01Charts();
+      renderSection02Charts();
+      renderSection03Charts();
+      renderSection05Charts();
+      renderChecklistTable();
+    }
+
+    document.addEventListener('DOMContentLoaded', () => {
+      // Carrega base embutida
+      loadDefaultEmbeddedCSV();
+
+      // Upload de múltiplos arquivos CSV
+      document.getElementById('csv-upload').addEventListener('change', async (e) => {
+        const files = Array.from(e.target.files || []);
+        if (!files.length) return;
+
+        let totalBlocks = 0;
+        for (const file of files) {
+          try {
+            const text = await file.text();
+            totalBlocks += parseGA4CsvText(text, appState);
+          } catch (err) {
+            showToast('Erro ao ler arquivo', `Não foi possível processar ${file.name}.`, 'error');
+          }
+        }
+
+        if (totalBlocks > 0) {
+          populateDateSelectors();
+          renderAll();
+          showToast(
+            'Base atualizada com sucesso',
+            `${files.length} arquivo(s) processado(s) e ${totalBlocks} tabela(s) do GA4 integrada(s).`,
+            'success'
+          );
+        } else {
+          showToast(
+            'Formato não reconhecido',
+            'Nenhum cabeçalho padrão do Google Analytics 4 foi identificado nos CSVs enviados.',
+            'error'
+          );
+        }
+        e.target.value = '';
+      });
+
+      // Restaurar base original
+      document.getElementById('btn-restore-base').addEventListener('click', () => {
+        loadDefaultEmbeddedCSV();
+        showToast('Base original restaurada', 'Dados oficiais de 21/10/2026 a 17/11/2026 recarregados.', 'info');
+      });
+
+      // Seção 01: Toggles Por dia vs Acumulado
+      const btnDaily = document.getElementById('btn-daily-mode');
+      const btnCumul = document.getElementById('btn-cumul-mode');
+      btnDaily.addEventListener('click', () => {
+        appState.ui.dailyMode = 'daily';
+        btnDaily.classList.add('brutal-btn-active');
+        btnCumul.classList.remove('brutal-btn-active');
+        renderSection01Charts();
+      });
+      btnCumul.addEventListener('click', () => {
+        appState.ui.dailyMode = 'cumulative';
+        btnCumul.classList.add('brutal-btn-active');
+        btnDaily.classList.remove('brutal-btn-active');
+        renderSection01Charts();
+      });
+
+      // Seção 01: Seletores de marcos
+      document.getElementById('select-marco-divulgacao').addEventListener('change', (e) => {
+        appState.ui.marco1Idx = parseInt(e.target.value, 10) || 0;
+        renderSection01Charts();
+      });
+      document.getElementById('select-marco-cripto').addEventListener('change', (e) => {
+        appState.ui.marco2Idx = parseInt(e.target.value, 10) || 0;
+        renderSection01Charts();
+      });
+
+      // Seção 02: Toggles Região vs Cidade & Checkbox Datacenters
+      const btnRegion = document.getElementById('btn-geo-region');
+      const btnCity = document.getElementById('btn-geo-city');
+      btnRegion.addEventListener('click', () => {
+        appState.ui.geoMode = 'region';
+        btnRegion.classList.add('brutal-btn-active');
+        btnCity.classList.remove('brutal-btn-active');
+        renderSection02Charts();
+      });
+      btnCity.addEventListener('click', () => {
+        appState.ui.geoMode = 'city';
+        btnCity.classList.add('brutal-btn-active');
+        btnRegion.classList.remove('brutal-btn-active');
+        renderSection02Charts();
+      });
+
+      document.getElementById('chk-hide-bots').addEventListener('change', (e) => {
+        appState.ui.hideBots = e.target.checked;
+        renderSection02Charts();
+      });
+
+      // Seção 03: Primeira visita vs Todas as sessões
+      const btnAcqFirst = document.getElementById('btn-acq-first');
+      const btnAcqSessions = document.getElementById('btn-acq-sessions');
+      btnAcqFirst.addEventListener('click', () => {
+        appState.ui.acqMode = 'first';
+        btnAcqFirst.classList.add('brutal-btn-active');
+        btnAcqSessions.classList.remove('brutal-btn-active');
+        renderSection03Charts();
+      });
+      btnAcqSessions.addEventListener('click', () => {
+        appState.ui.acqMode = 'sessions';
+        btnAcqSessions.classList.add('brutal-btn-active');
+        btnAcqFirst.classList.remove('brutal-btn-active');
+        renderSection03Charts();
+      });
+
+      // Seção 06: Filtros do checklist
+      document.querySelectorAll('.checklist-filter').forEach(btn => {
+        btn.addEventListener('click', () => {
+          document.querySelectorAll('.checklist-filter').forEach(b => b.classList.remove('brutal-btn-active'));
+          btn.classList.add('brutal-btn-active');
+          appState.ui.checklistFilter = btn.dataset.filter;
+          renderChecklistTable();
+        });
+      });
+
+      // Responsividade explícita dos gráficos Plotly no resize
+      window.addEventListener('resize', () => {
+        const chartIds = [
+          'chart-daily', 'chart-hourly', 'chart-geo-main',
+          'chart-states', 'chart-countries', 'chart-acquisition',
+          'chart-devices', 'chart-retention', 'chart-age', 'chart-gender'
+        ];
+        chartIds.forEach(id => {
+          const el = document.getElementById(id);
+          if (el && el.data) Plotly.Plots.resize(el);
+        });
+      });
+    });
+  </script>
+</body>
+</html>

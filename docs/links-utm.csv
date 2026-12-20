@@ -1,0 +1,7 @@
+canal,utm_source,utm_medium,utm_campaign,link
+Instagram (bio),instagram,bio,portfolio_v2,https://maregil.netlify.app/?utm_source=instagram&utm_medium=bio&utm_campaign=portfolio_v2
+LinkedIn (perfil ou post),linkedin,social,lancamento,https://maregil.netlify.app/?utm_source=linkedin&utm_medium=social&utm_campaign=lancamento
+WhatsApp (contatos e grupos),whatsapp,mensagem,feedback_amigos,https://maregil.netlify.app/?utm_source=whatsapp&utm_medium=mensagem&utm_campaign=feedback_amigos
+Currículo (PDF),curriculo,pdf,vagas_ti,https://maregil.netlify.app/?utm_source=curriculo&utm_medium=pdf&utm_campaign=vagas_ti
+Assinatura de email (sugestão),email,assinatura,portfolio_v2,https://maregil.netlify.app/?utm_source=email&utm_medium=assinatura&utm_campaign=portfolio_v2
+QR Code impresso (sugestão),qrcode,impresso,portfolio_v2,https://maregil.netlify.app/?utm_source=qrcode&utm_medium=impresso&utm_campaign=portfolio_v2

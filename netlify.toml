@@ -1,0 +1,99 @@
+# Netlify: publicação, cabeçalhos de segurança e cache do portfólio
+# Documentação: https://docs.netlify.com/routing/headers/
+
+[build]
+  publish = "."
+
+# ---------------------------------------------------------------------------
+# Segurança em todas as respostas
+# ---------------------------------------------------------------------------
+[[headers]]
+  for = "/*"
+  [headers.values]
+    X-Frame-Options = "DENY"
+    X-Content-Type-Options = "nosniff"
+    Referrer-Policy = "strict-origin-when-cross-origin"
+    Permissions-Policy = "camera=(), microphone=(), geolocation=(), payment=(), usb=(), interest-cohort=()"
+    Strict-Transport-Security = "max-age=31536000; includeSubDomains"
+
+# ---------------------------------------------------------------------------
+# Content-Security-Policy do portfólio (só documentos HTML precisam dela)
+#   - scripts: apenas os arquivos do próprio site; GA4 e Clarity entram SÓ
+#     depois do aceite (js/telemetry.js), mas os domínios precisam estar aqui
+#   - estilos inline liberados: o HTML usa alguns atributos style (amostras
+#     de cor e sprites); scripts inline continuam proibidos
+#   - data: em img-src: cursor RGB é desenhado em SVG pelo próprio site
+#   - form-action 'self': o feedback é enviado para o Netlify Forms do site
+# ---------------------------------------------------------------------------
+[[headers]]
+  for = "/"
+  [headers.values]
+    Content-Security-Policy = "default-src 'self'; script-src 'self' https://www.googletagmanager.com https://www.clarity.ms https://*.clarity.ms https://c.bing.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: https://www.google-analytics.com https://www.googletagmanager.com https://*.clarity.ms https://c.bing.com; connect-src 'self' https://www.google-analytics.com https://*.google-analytics.com https://*.analytics.google.com https://www.googletagmanager.com https://*.clarity.ms https://c.bing.com; frame-ancestors 'none'; form-action 'self'; base-uri 'self'; object-src 'none'; upgrade-insecure-requests"
+    Cache-Control = "public, max-age=0, must-revalidate"
+
+[[headers]]
+  for = "/index.html"
+  [headers.values]
+    Content-Security-Policy = "default-src 'self'; script-src 'self' https://www.googletagmanager.com https://www.clarity.ms https://*.clarity.ms https://c.bing.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: https://www.google-analytics.com https://www.googletagmanager.com https://*.clarity.ms https://c.bing.com; connect-src 'self' https://www.google-analytics.com https://*.google-analytics.com https://*.analytics.google.com https://www.googletagmanager.com https://*.clarity.ms https://c.bing.com; frame-ancestors 'none'; form-action 'self'; base-uri 'self'; object-src 'none'; upgrade-insecure-requests"
+    Cache-Control = "public, max-age=0, must-revalidate"
+
+# Painel Voz Sem Alvo: usa Tailwind e Plotly por CDN e scripts inline,
+# por isso tem política própria (o Plotly precisa de 'unsafe-eval')
+[[headers]]
+  for = "/painel-voz-sem-alvo.html"
+  [headers.values]
+    Content-Security-Policy = "default-src 'self'; script-src 'self' 'unsafe-inline' 'unsafe-eval' https://cdn.tailwindcss.com https://cdn.plot.ly; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: blob:; connect-src 'self'; frame-ancestors 'none'; base-uri 'self'; object-src 'none'"
+
+# ---------------------------------------------------------------------------
+# Cache
+#   assets/: 1 ano e imutável. Ao trocar uma imagem, troque também o NOME do
+#   arquivo (ex.: -v2), senão quem já visitou continua vendo a antiga.
+#   css/, js/ e data/: sempre revalida (os nomes não mudam a cada versão).
+# ---------------------------------------------------------------------------
+[[headers]]
+  for = "/assets/*"
+  [headers.values]
+    Cache-Control = "public, max-age=31536000, immutable"
+
+[[headers]]
+  for = "/css/*"
+  [headers.values]
+    Cache-Control = "public, max-age=0, must-revalidate"
+
+[[headers]]
+  for = "/js/*"
+  [headers.values]
+    Cache-Control = "public, max-age=0, must-revalidate"
+
+[[headers]]
+  for = "/data/*"
+  [headers.values]
+    Cache-Control = "public, max-age=0, must-revalidate"
+
+# ---------------------------------------------------------------------------
+# Arquivos de trabalho que não fazem parte do site público
+# (úteis se a pasta for publicada arrastando-a para o Netlify)
+# ---------------------------------------------------------------------------
+[[redirects]]
+  from = "/scripts/*"
+  to = "/404.html"
+  status = 404
+  force = true
+
+[[redirects]]
+  from = "/originais/*"
+  to = "/404.html"
+  status = 404
+  force = true
+
+[[redirects]]
+  from = "/inventario-fotos.csv"
+  to = "/404.html"
+  status = 404
+  force = true
+
+[[redirects]]
+  from = "/docs/*"
+  to = "/404.html"
+  status = 404
+  force = true

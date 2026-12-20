@@ -1,0 +1,67 @@
+/* tokens.css: design tokens (cores, fontes, cortes, cursores e geometria), um único :root.
+   Portfólio Cyberfavela · Gil Santana. Ordem de carga: tokens, base, components, sections. */
+
+:root {
+  --bg: #070707;
+  --bg-deep: #050505;
+  --surface: #121212;
+  --surface-alt: #1A1A1A;
+  --ink-light: #F4F1EA;
+  --ink-muted: #C9C5BC;
+  --line: #2C2C29;
+  --ease-editorial: cubic-bezier(0.22, 0.7, 0.2, 1);
+  --line-strong: #45453F;
+  --focus: var(--accent-neon);
+  --cur-normal: url("../assets/cursors/future-normal.png") 6 4, default;
+  --cur-link: url("../assets/cursors/future-link.png") 12 5, pointer;
+  --cur-text: url("../assets/cursors/future-text.png") 15 14, text;
+  --cur-zoom-in: url("../assets/cursors/future-zoom-in.png") 15 15, zoom-in;
+  --cur-zoom-out: url("../assets/cursors/future-zoom-out.png") 15 15, zoom-out;
+  --cur-left: url("../assets/cursors/future-left.png") 9 15, pointer;
+  --cur-right: url("../assets/cursors/future-right.png") 23 14, pointer;
+  --cur-up: url("../assets/cursors/future-up.png") 16 4, pointer;
+  --cur-not-allowed: url("../assets/cursors/future-not-allowed.png") 6 4, not-allowed;
+  --cur-help: url("../assets/cursors/future-help.png") 6 4, help;
+  --cur-move: url("../assets/cursors/future-move.png") 16 16, move;
+  --mandala-img: url("../assets/img/decorativas/mandala.webp");
+  --glyph-sankofa: url("../assets/icons/glifo-sankofa.webp");
+  --glyph-aya: url("../assets/icons/glifo-aya.webp");
+  --glyph-odo: url("../assets/icons/glifo-odo.webp");
+  --obsidian: #070707;
+  --charcoal: #121212;
+  --ochre: #F2A900;
+  --terracotta: #B8292F;
+  --forest: #1E8C45;
+  --ivory: #F4F1EA;
+  --accent: #B8292F;
+  --accent-deep: #8E1F24;
+  --accent-neon: #F2A900;
+  --accent-soft: #B8B3A7;
+  --paper: #F4F1EA;
+  --ink: #070707;
+  --ink-soft: #1A1A1A;
+  --accent-glow: rgba(242, 169, 0, 0.32);
+  --palha: #F4F1EA;
+  --sol: #F2A900;
+  --cobre: #B8292F;
+  --terra: #8E1F24;
+  --caatinga: #1E8C45;
+  --tri-verde: #1E8C45;
+  --tri-vermelho: #B8292F;
+  --tri-amarelo: #F2A900;
+  --cut-sm: none;
+  --cut-md: none;
+  --cut-lg: none;
+  --font-name: "Space Grotesk", "Inter", sans-serif;
+  --font-brand: "Space Grotesk", "Inter", sans-serif;
+  --font-ui: "Space Grotesk", "Inter", sans-serif;
+  --font-editorial: "Inter", system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, monospace;
+  --ease: cubic-bezier(0.22, 1, 0.36, 1);
+  --ochre-text: var(--ochre);
+  --radius-lg: 24px;
+  --radius-md: 16px;
+  --radius-sm: 12px;
+  --header-h: 72px;
+  --nav-space: 0px;
+}

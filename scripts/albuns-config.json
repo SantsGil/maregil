@@ -1,0 +1,62 @@
+[
+ {
+  "id": "registros-culturais",
+  "slug_antigo": "registros",
+  "titulo": "Registros culturais e arte urbana",
+  "descricao": "Atos, intervenções, grafite e roteiros culturais: arte urbana, memória e encontros registrados em campo.",
+  "url": "",
+  "url_rotulo": "",
+  "capa_indice": 3,
+  "secao": "fotografias"
+ },
+ {
+  "id": "voz-sem-alvo",
+  "slug_antigo": "voz-sem-alvo",
+  "titulo": "Voz Sem Alvo",
+  "descricao": "Apresentações e bastidores da campanha Voz Sem Alvo, da Escola Popular de Comunicação Crítica.",
+  "url": "https://espocc.org.br/vozsemalvo",
+  "url_rotulo": "Acessar site da campanha Voz Sem Alvo",
+  "capa_indice": 0,
+  "secao": "fotografias"
+ },
+ {
+  "id": "retratos",
+  "slug_antigo": "retratos",
+  "titulo": "Retratos",
+  "descricao": "Retratos e autorretratos: rostos, luz e silhuetas.",
+  "url": "",
+  "url_rotulo": "",
+  "capa_indice": 0,
+  "secao": "fotografias"
+ },
+ {
+  "id": "olhar-documental",
+  "slug_antigo": "olhar-documental",
+  "titulo": "Olhar documental",
+  "descricao": "O cotidiano, o esporte, os espaços e os objetos do território vistos de perto.",
+  "url": "",
+  "url_rotulo": "",
+  "capa_indice": 1,
+  "secao": "fotografias"
+ },
+ {
+  "id": "territorio-paisagem",
+  "slug_antigo": "territorio",
+  "titulo": "Território e paisagem",
+  "descricao": "Paisagens, quadras, piscinas e horizontes do território.",
+  "url": "",
+  "url_rotulo": "",
+  "capa_indice": 2,
+  "secao": "fotografias"
+ },
+ {
+  "id": "teto",
+  "slug_antigo": "",
+  "titulo": "Em Campo · Construção Emergencial TETO Brasil",
+  "descricao": "Registros da minha última participação na construção de moradia emergencial com a equipe do TETO Brasil — do preparo do terreno à cobertura final e roda de partilha com a família. Clique em qualquer foto para ampliar.",
+  "url": "",
+  "url_rotulo": "",
+  "capa_indice": 0,
+  "secao": "atuacao"
+ }
+]

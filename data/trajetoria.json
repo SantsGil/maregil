@@ -1,0 +1,123 @@
+{
+  "experiencias": [
+    {
+      "nome": "TETO Brasil (Desde 2016)",
+      "tipo": "Voluntariado & Impacto Social",
+      "papel": "Construção Emergencial, Pesquisas ECO, Captação e Logística",
+      "pontos": [
+        "Atuação voluntária desde 2016 em mutirões de construção de moradias de emergência no Rio de Janeiro (incluindo Quilombo da Gamboa e Jardim Gramacho), Paraná e Minas Gerais.",
+        "Aplicação de levantamentos socioeconômicos comunitários (ECO – Escutando as Comunidades) e campanhas de mobilização e captação de recursos (Coleta TETO).",
+        "Apoio em logística de projetos e análise de dados de campo para mapeamento de demandas territoriais."
+      ]
+    },
+    {
+      "nome": "ESPOCC & Fotografia Documental",
+      "tipo": "Comunicação Popular & Arte",
+      "papel": "Observatório de Favelas · Projeto Olhares Negros · Guiadas Suburbanas",
+      "pontos": [
+        "Formação na Escola Popular de Comunicação Crítica (ESPOCC – Observatório de Favelas, 2026), integrando a trilha de Tecnologia e o GT Dados e Narrativa.",
+        {
+          "partes": [
+            "Desenvolvimento do site interativo da campanha ",
+            {
+              "href": "https://espocc.org.br/vozsemalvo",
+              "texto": "Voz Sem Alvo (espocc.org.br/vozsemalvo)"
+            },
+            " e painel analítico de acessos e engajamento."
+          ]
+        },
+        "Fotógrafo documental mobile formado pela Casa Preta da Maré (Projeto Olhares Negros), com exposição autoral e cobertura fotográfica cultural (Rota do Samba – Guiadas Suburbanas)."
+      ]
+    },
+    {
+      "nome": "Atento (Produto Unimed)",
+      "tipo": "Experiência Profissional · 9 meses",
+      "papel": "Especialista de Relacionamento com o Cliente 1 (UnimedRio e Unimed FERJ)",
+      "pontos": [
+        "Atendimento especializado a beneficiários para agendamentos, atualizações cadastrais, orientações de planos e suporte técnico básico.",
+        "Operação integrada nos sistemas TopSaúde, TOTS Saúde, Symphony, Beedoo, WFM, Excel e Word com foco em resolutividade."
+      ]
+    },
+    {
+      "nome": "Stone Co.",
+      "tipo": "Experiência Profissional · 12 meses",
+      "papel": "Analista de Relacionamento com o Cliente / Analista de Suporte N1",
+      "pontos": [
+        "Suporte técnico e relacionamento multicanal (chat, WhatsApp e telefone) utilizando Salesforce, Jira e Oráculo.",
+        "Acompanhamento de KPIs operacionais e construção de dashboards gerenciais em Excel/CSV e Google Data Studio."
+      ]
+    },
+    {
+      "nome": "Blu Pagamentos",
+      "tipo": "Estágio em Tecnologia · Jan–Ago 2022",
+      "papel": "Estagiário Desenvolvedor Ruby on Rails & Product Ops (Antifraude)",
+      "pontos": [
+        "Atuação no time de Antifraude de Conta Digital com investigação de bugs, análise de logs, consultas SQL e apoio em deploys.",
+        "Elaboração de documentação técnica, tradução e localização de termos de sistema (PT-BR) e participação em ritos de alinhamento técnico."
+      ]
+    },
+    {
+      "nome": "Laboratórios Servier",
+      "tipo": "Experiência Profissional",
+      "papel": "Operações de Frota e Transporte Corporativo",
+      "pontos": [
+        "Gestão operacional de vans fretadas para colaboradores, planejamento de rotas, controle de frequência e inclusão de benefícios para estagiários.",
+        "Processamento de pagamentos, interface com fornecedores e análise de dados para redução de custos usando JDE, TOTVS RM Labore, Excel e Access."
+      ]
+    }
+  ],
+  "competencias": [
+    {
+      "icone": "dados",
+      "titulo": "Análise de Dados & BI",
+      "descricao": "SQL, Excel Intermediário, Google Sheets, Google Data Studio, Power BI básico e indicadores/KPIs."
+    },
+    {
+      "icone": "sistemas",
+      "titulo": "Sistemas, Web & Dev",
+      "descricao": "Análise de sistemas, investigação de logs/bugs, Ruby on Rails, HTML/CSS, Figma e Framer."
+    },
+    {
+      "icone": "seguranca",
+      "titulo": "Segurança & Infraestrutura",
+      "descricao": "Formação em Cibersegurança (KODIE Academy) e fundamentos de infraestrutura de dados e IA (ITS Rio)."
+    },
+    {
+      "icone": "fotografia",
+      "titulo": "Fotografia & Narrativa",
+      "descricao": "Fotografia documental mobile, comunicação crítica comunitária e visualização de dados."
+    }
+  ],
+  "formacao": [
+    {
+      "quando": "Em andamento",
+      "curso": "Pós-graduação (MBA) em Gestão de TI",
+      "descricao": "Universidade Veiga de Almeida (UVA). Especialização em governança, indicadores e gestão tecnológica."
+    },
+    {
+      "quando": "Jul 2026 – Jan 2027",
+      "curso": "Formação em Cibersegurança",
+      "descricao": "KODIE Academy. Programa intensivo de 7 meses focado em segurança da informação e defesa cibernética."
+    },
+    {
+      "quando": "Jul – Dez 2026",
+      "curso": "ESPOCC – Escola Popular de Comunicação Crítica",
+      "descricao": "Observatório de Favelas (200h). Trilha de Tecnologia e GT Dados e Narrativa."
+    },
+    {
+      "quando": "Concluído · 2024",
+      "curso": "Análise e Desenvolvimento de Sistemas (ADS)",
+      "descricao": "Universidade Veiga de Almeida (UVA). Graduação tecnológica."
+    },
+    {
+      "quando": "Formação Técnica",
+      "curso": "Técnico em Administração & Técnico em Logística",
+      "descricao": "Técnico em Administração (SENAI) e Técnico em Logística (SENAC)."
+    },
+    {
+      "quando": "Complementares",
+      "curso": "Desenvolvimento, Dados, Fotografia e Idiomas",
+      "descricao": "Desenvolvimento Web (Resilia); Infraestrutura de Dados e IA (ITS Rio); Fotografia Mobile – Projeto Olhares Negros (Casa Preta da Maré); Inglês Módulo 2 (CLAC/UFRJ)."
+    }
+  ]
+}
