@@ -1,131 +1,95 @@
-# Portfólio Cyberfavela · Gil Santana
+# Portfólio · Gil Santana
 
-URL de produção: https://maregil.netlify.app
-Autor: Gil Santana · Analista de Sistemas | Suporte Técnico e Dados | Fotógrafo Documental
-**Versão da arquitetura:** 2.0 (modular)
+🌐 **Acesse em produção:** [maregil.netlify.app](https://maregil.netlify.app)  
+💼 **LinkedIn:** [linkedin.com/in/gilsants](https://www.linkedin.com/in/gilsants/)  
+👤 **Autor:** Gil Santana — Analista de Sistemas (ADS) · Graduando em Gestão de TI · Fotógrafo Documental  
+📦 **Versão atual:** `2.0` (Arquitetura Modular)
 
-## 1. Visão geral
+---
 
-Site de portfólio pessoal com estética Cyberfavela (paletas Água, Caatinga, Terra e Palha). Reúne apresentação profissional, projetos de tecnologia e comunicação crítica (como a campanha Voz Sem Alvo / ESPOCC), atuação voluntária (TETO Brasil), galeria fotográfica documental, um espaço cultural interativo e uma arte em Canvas 2D (hélice cósmica afro-brasileira) que acompanha a rolagem.
+## 1. Sobre o projeto
 
-Feito sem frameworks: HTML5 semântico, CSS3 com design tokens, JavaScript em ES Modules e dados em JSON. Acessibilidade alinhada à WCAG 2.1 AA e ao Guia de Boas Práticas para Acessibilidade Digital (gov.br).
+Este portfólio é um projeto vivo que conecta **tecnologia, comunicação crítica, fotografia documental e memória afro-brasileira e indígena**.
+
+Ele nasceu originalmente como **produto de conclusão de curso na ESPOCC (Escola Popular de Comunicação Crítica)** e evoluiu como continuidade prática da minha graduação em **Análise e Desenvolvimento de Sistemas (ADS)** — agora também orientado pela minha formação em andamento em **Gestão da Tecnologia da Informação (Gestão de TI)**, com foco em governança, performance, acessibilidade, segurança e boas práticas de entrega.
+
+A direção visual e conceitual do site propõe uma rota autoral baseada em referências nacionais e contracoloniais:
+
+* **Identidade visual territorial:** 4 paletas intercambiáveis inspiradas em cores e paisagens brasileiras e indígenas (*Água*, *Caatinga*, *Terra* e *Palha*), combinadas a símbolos **Adinkra** e elementos vetoriais abstratos de matriz afro-brasileira.
+* **Movimento helicoidal (*começo, meio e começo*):** arte generativa em Canvas 2D com perspectiva 3D que acompanha a rolagem da página, inspirada na circularidade e nas confluências do pensamento de **Nêgo Bispo**.
+* **Projetos & Comunicação Crítica:** portfólio técnico, painel completo da campanha *Voz Sem Alvo* (ESPOCC) e iniciativas de impacto social como o voluntariado na *TETO Brasil*.
+* **Fotografia Documental & Universo Cultural:** galeria interativa com Lightbox acessível e espaço autoral de referências culturais.
+
+---
 
 ## 2. Stack e decisões de arquitetura
 
-* **Interface:** HTML5 semântico, CSS3 em 4 arquivos com variáveis (custom properties), JavaScript vanilla (ES Modules) e Canvas 2D (`js/cosmic-helix.js`).
-* **Dados:** `data/albuns.json`, `data/projetos.json` e `data/trajetoria.json`. O conteúdo fica separado do código.
-* **Mídia:** WebP em duas resoluções (`thumbs/` para a grade e `full/` só ao abrir a foto), gerado por `scripts/otimizar_albuns.py`.
-* **Hospedagem:** Netlify, com segurança e cache declarados em `netlify.toml`.
+Construído propositalmente **sem frameworks**, priorizando controle total de performance, semântica e manutenibilidade:
 
-### Estrutura
+* **Front-end:** HTML5 semântico, CSS3 modular com Design Tokens (`custom properties`), JavaScript Vanilla em ES Modules e Canvas 2D.
+* **Desacoplamento de dados:** projetos, trajetória e álbuns fotográficos gerenciados via arquivos JSON em `data/`.
+* **Otimização de mídia:** imagens servidas em **WebP** em duas resoluções (`thumbs/` para a grade e `full/` sob demanda no Lightbox).
+* **Hospedagem e entrega:** deploy contínuo na **Netlify**, com cabeçalhos de segurança e política de cache declarados em `netlify.toml`.
+
+### Estrutura do repositório
 
 ```text
-portfolio-gil-santana/
-├── index.html               HTML enxuto, sem Base64 (64 KB; antes 7,95 MB)
-├── 404.html                 página de erro no visual do site
-├── painel-voz-sem-alvo.html painel completo da campanha (aberto pelo resumo em Projetos)
-├── netlify.toml             CSP, cabeçalhos de segurança, cache e bloqueio de pastas internas
-├── robots.txt, sitemap.xml
-├── css/
-│   ├── tokens.css           um único :root (antes eram 5)
-│   ├── base.css             fundação, cabeçalho legado, hero, painéis e Sobre
-│   ├── components.css       carrossel, modal, abas, lightbox, galeria, TETO, Universo, cursores, selos
-│   └── sections.css         camada Cyberfavela, cores de fundo, ajustes da v2, LGPD e Feedback
-├── js/
-│   ├── main.js              ponto de entrada (type="module")
-│   ├── utils.js             utilitários e criação segura de elementos (sem innerHTML)
-│   ├── a11y.js              tamanho do texto, contraste, pausa de animações, cor de fundo
-│   ├── nav.js               menu no nome, atalhos eMAG, Ajustes, Ver só arte, seção atual
-│   ├── gallery.js           álbuns via JSON e Lightbox com foco preso
-│   ├── carousel.js          projetos via JSON, filtros e modal de detalhes
-│   ├── trajetoria.js        competências, formação e trajetória via JSON
-│   ├── universo.js          painel Universo Cultural
-│   ├── cosmic-helix.js      engine Canvas 2D (pausa com a aba inativa)
-│   ├── cursor.js            cursores Future, RGB (SVG gerado) e padrão
-│   ├── contato.js           email, telefone e WhatsApp montados no navegador
-│   ├── consent.js           consentimento LGPD e modal Privacidade & Cookies
-│   ├── telemetry.js         GA4 e Clarity só depois do aceite
-│   ├── feedback.js          formulário com Netlify Forms
-│   └── tema-inicial.js      aplica a cor salva antes do primeiro desenho
-├── data/                    albuns.json, projetos.json, trajetoria.json
-├── assets/
-│   ├── icons/               favicon, ícones das competências, glifos Adinkra, camadas da mandala
-│   ├── cursors/             cursor Future
-│   ├── sprites/             pixel art do Universo (WebP sem perdas)
-│   └── img/                 perfil, og-cover, projetos (SVG), albuns/<album>/{thumbs,full}, teto/{thumbs,full}
-├── scripts/
-│   ├── extrair_base64.py    extração única do monólito antigo
-│   ├── otimizar_albuns.py   pipeline WebP + data/albuns.json (use sempre que mudar fotos)
-│   ├── albuns-config.json   título, descrição, link e capa de cada álbum
-│   └── conversao/           registro da conversão v1 para v2 (não rodar de novo)
-├── originais/               fotos originais extraídas (fora do Git; guarde o backup)
-├── inventario-fotos.csv     curadoria das fotos
-└── docs/                    roteiro de QA, métricas e links UTM
+maregil/
+├── index.html                  # Página principal (HTML enxuto e semântico)
+├── painel-voz-sem-alvo.html    # Painel completo da campanha Voz Sem Alvo (ESPOCC)
+├── 404.html                    # Página de erro personalizada
+├── netlify.toml                # CSP, cabeçalhos HTTP de segurança e regras de cache
+├── robots.txt / sitemap.xml    # Indexação e SEO técnico
+├── css/                        # Tokens de design, base, componentes e seções
+├── js/                         # Módulos ES6 (navegação, galeria, a11y, Canvas 2D, LGPD, feedback)
+├── data/                       # Conteúdo desacoplado (projetos, trajetória e álbuns em JSON)
+├── assets/                     # Ícones, glifos Adinkra, sprites, cursores e imagens WebP
+└── scripts/                    # Pipeline em Python para otimização de imagens
 ```
 
-### Como testar no computador
+---
 
-Os módulos e os arquivos JSON não funcionam abrindo o `index.html` com dois cliques (o navegador bloqueia por segurança). Use um servidor local:
+## 3. Acessibilidade, segurança e privacidade (LGPD)
+
+Projetado desde a base seguindo princípios de qualidade de software, governança e inclusão digital:
+
+* **Acessibilidade (WCAG 2.1 AA e eMAG):** links de salto (`Alt + 1`, `Alt + 2`, `Alt + 4`), painel de ajustes salvos no navegador (texto de 100% a 150%, alto contraste, pausa de animações, troca de tema e cursor), suporte a `prefers-reduced-motion`, foco preso em modais com fechamento via `Esc` e alvos de toque mínimos de `44 × 44 px`.
+* **Segurança Front-end e HTTP:** construção segura de DOM sem `innerHTML`, proteção de dados de contato no navegador, remoção de metadados EXIF das fotografias e cabeçalhos rígidos (`CSP`, `HSTS`, `X-Frame-Options`, `X-Content-Type-Options`, `Referrer-Policy` e `Permissions-Policy`).
+* **Privacidade e LGPD:** telemetria condicionada a consentimento prévio explícito (*opt-in*), respeito a sinais *Global Privacy Control (GPC)* e *Do Not Track*, formulário de feedback assíncrono com identificação opcional e mascaramento de dados sensíveis.
+
+---
+
+## 4. Evolução de performance (v1 → v2)
+
+Na refatoração da versão `1.0` (monólito com imagens em Base64) para a versão `2.0` (arquitetura modular + WebP), os ganhos medidos com **Lighthouse 12** foram:
+
+| Métrica | v1.0 (Monólito Base64) | v2.0 (Modular + WebP) | Ganho |
+| :--- | :---: | :---: | :---: |
+| **Tamanho do `index.html`** | 7,95 MB | 64 KB | **99% menor** |
+| **Peso total da primeira visita** | 7.760 KiB | 752 KiB | **90% menor** |
+| **Lighthouse Desempenho (Celular)** | 32 | 88 – 93 | **+56 pts** |
+| **Lighthouse Desempenho (Desktop)** | 56 | 98 – 99 | **+43 pts** |
+| **Lighthouse Acessibilidade** | 97 | **100** | **+3 pts** |
+| **Lighthouse Boas Práticas** | 96 | **100** | **+4 pts** |
+| **Lighthouse SEO** | 91 | **100** | **+9 pts** |
+| **First Contentful Paint (Celular)** | 40,2 s | 2,1 – 2,5 s | **~16× mais rápido** |
+| **Largest Contentful Paint (Celular)** | 40,7 s | 2,3 – 3,1 s | **~14× mais rápido** |
+
+---
+
+## 5. Executar localmente
+
+Por utilizar **ES Modules** e leitura de arquivos **JSON** via `fetch`, execute o projeto por meio de um servidor HTTP local:
 
 ```bash
-python3 -m http.server 8000
-# abra http://localhost:8000
+python -m http.server 8000
+# Acesse http://localhost:8000
 ```
 
-## 3. Como adicionar ou atualizar fotos
+---
 
-1. Guarde os originais fora do repositório ou em `originais/albuns/<album>/` (essa pasta não vai para o Git).
-2. No `inventario-fotos.csv`, preencha uma linha por foto: `album`, `arquivo_gerado` (caminho do original), `texto_alt_atual`, `legenda_atual`, `autoral_ou_copia` (`autoral`, `terceiro` ou `remover`), `credito` e `ano`.
-3. Rode `python3 scripts/otimizar_albuns.py` (precisa de Pillow).
-4. Confira os arquivos em `assets/img/albuns/<album>/thumbs/` e `full/` e os textos em `data/albuns.json`.
-5. Teste com o servidor local e abra a foto no Lightbox.
+## 6. Histórico de versões e contato
 
-Para criar ou renomear um álbum, edite `scripts/albuns-config.json`. Fotos marcadas como `terceiro` mostram o crédito na grade e no Lightbox.
-
-**[VALIDAR] Curadoria pendente:** as 51 fotos estão com `autoral_ou_copia` em branco. O site continua mostrando todas até você marcar.
-
-## 4. Acessibilidade
-
-* Links de salto (Alt + 1 conteúdo, Alt + 2 menu, Alt + 4 rodapé), seguindo o padrão eMAG.
-* Painel de Ajustes: texto de 100% a 150%, alto contraste, pausa de animações, 4 cores de fundo e 3 cursores, com as escolhas salvas no navegador.
-* `prefers-reduced-motion` respeitado; a arte pausa sozinha quando a aba fica inativa.
-* Lightbox, modal de projetos, painel Universo e modal de Privacidade com foco preso, Esc para fechar e retorno do foco ao botão de origem.
-* Alvos de toque de 44 × 44 px, contraste mínimo de 4,5:1 em todas as cores, sem rolagem horizontal em 320 px mesmo com texto a 150%.
-
-## 5. Segurança, telemetria ética e LGPD
-
-* **Sem `innerHTML`:** a interface é montada com `createElement` e `textContent` (`h()` em `js/utils.js`).
-* **Contato protegido:** o HTML não traz email nem telefone em texto puro; `js/contato.js` monta os links no navegador.
-* **Feedback:** Netlify Forms com envio assíncrono, campo isca contra robôs, mensagem de até 600 caracteres e identificação opcional.
-* **Métricas só com consentimento (consentimento prévio):** GA4 e Microsoft Clarity só são carregados depois de "Aceitar métricas", e só depois da abertura. "Apenas essenciais" tem o mesmo peso visual. Sinais GPC e Do Not Track valem como recusa. Revogar apaga os cookies das ferramentas e recarrega a página.
-* **Mascaramento:** o formulário tem `data-clarity-mask="true"`. No painel do Clarity, use o modo Strict ou Balanced.
-* **Cabeçalhos HTTP:** CSP, X-Frame-Options, X-Content-Type-Options, Referrer-Policy, Permissions-Policy e HSTS em `netlify.toml`.
-* **Fotos sem EXIF:** o pipeline remove GPS, modelo do aparelho e data.
-
-### Para ligar as métricas
-
-1. Crie as contas gratuitas no Google Analytics 4 e no Microsoft Clarity.
-2. Cole os IDs no topo de `js/telemetry.js` (`GA4_ID` e `CLARITY_ID`). Com os dois vazios, nada é carregado e o aviso de privacidade não aparece.
-3. Publique e faça o checklist de `docs/qa.md`.
-
-## 6. Performance: antes e depois
-
-Medido com Lighthouse 12 (celular com rede e processador simulados; computador sem limitação), mesmo servidor local para as duas versões. As fontes do Google foram bloqueadas no ambiente de medição, igualmente nas duas versões.
-
-| Métrica | Antes (monólito Base64) | Depois (modular + WebP) | Ganho |
-|---|---|---|---|
-| Tamanho do index.html | 7,95 MB | 64 KB | 99% menor |
-| Peso total da primeira visita | 7.760 KiB | 752 KiB | 90% menor |
-| Lighthouse Desempenho (celular) | 32 | 88 a 93 (pico isolado de 76) | +56 |
-| Lighthouse Desempenho (computador) | 56 | 98 a 99 | +43 |
-| Lighthouse Acessibilidade | 97 | 100 | +3 |
-| Lighthouse Boas Práticas | 96 | 100 | +4 |
-| Lighthouse SEO | 91 | 100 | +9 |
-| Primeira pintura (celular) | 40,2 s | 2,1 a 2,5 s | |
-| Maior pintura (celular) | 40,7 s | 2,3 a 3,1 s | |
-
-O desempenho no celular varia por causa da abertura animada no processador lento simulado. O próximo ganho viria de uma qualidade adaptativa da arte em aparelhos lentos.
-
-## 7. Changelog
-
-Veja `CHANGELOG.md`.
+* **Changelog:** as mudanças detalhadas entre versões estão registradas em [`CHANGELOG.md`](./CHANGELOG.md).
+* **LinkedIn:** [linkedin.com/in/gilsants](https://www.linkedin.com/in/gilsants/)
+* **Portfólio online:** [maregil.netlify.app](https://maregil.netlify.app)
