@@ -11,7 +11,7 @@
 
 Este portfólio é um projeto vivo que conecta **tecnologia, comunicação crítica, fotografia documental e memória afro-brasileira e indígena**.
 
-Ele nasceu originalmente como **produto de conclusão de curso na ESPOCC (Escola Popular de Comunicação Crítica)** e evoluiu como continuidade prática da minha graduação em **Análise e Desenvolvimento de Sistemas (ADS)** — agora também orientado pela minha formação em andamento em **Gestão da Tecnologia da Informação (Gestão de TI)**, com foco em governança, performance, acessibilidade, segurança e boas práticas de entrega.
+Ele nasceu originalmente como **produto de conclusão de curso na ESPOCC (Escola Popular de Comunicação Crítica)** e evoluiu como continuidade prática da minha graduação em **ADS** — agora também orientado pela minha formação em andamento em **Gestão da Tecnologia da Informação (Gestão de TI)**, com foco em governança, performance, acessibilidade, segurança e boas práticas de entrega.
 
 A direção visual e conceitual do site propõe uma rota autoral baseada em referências nacionais e contracoloniais:
 
